@@ -229,6 +229,7 @@ export default function AdminPortal() {
   }
 
   async function handleDeleteBeheerder(id: string) {
+    if (!window.confirm('Deze beheerder permanent verwijderen?')) return
     await supabase.from('klanten').update({ beheerder_id: null, beheerder_naam: null }).eq('beheerder_id', id)
     await supabase.from('beheerders').delete().eq('id', id)
     await loadBeheerders()
@@ -252,6 +253,7 @@ export default function AdminPortal() {
   }
 
   async function handleDeleteOrphan(id: string) {
+    if (!window.confirm('Dit account permanent verwijderen?')) return
     const { data: { session } } = await supabase.auth.getSession()
     await fetch('/api/admin-orphan-users', {
       method: 'DELETE',
@@ -344,6 +346,7 @@ export default function AdminPortal() {
   }
 
   async function handleDeleteKlant(klant: Klant) {
+    if (!window.confirm(`Klant ${klant.naam || klant.email} met alle gegevens permanent verwijderen?`)) return
     try {
       const { data: { session } } = await supabase.auth.getSession()
       const res = await fetch("/api/delete-user", {
@@ -461,6 +464,7 @@ export default function AdminPortal() {
   }
 
   async function handleDeleteRapport(userId: string, boekjaar: string, verenigingId?: string | null) {
+    if (!window.confirm(`Rapport en betaalregel van boekjaar ${boekjaar} permanent verwijderen?`)) return
     const { data: { session } } = await supabase.auth.getSession()
     const res = await fetch('/api/admin-delete-vereniging', {
       method: 'DELETE',
@@ -500,7 +504,7 @@ export default function AdminPortal() {
           .nav-padding { padding: 0 16px !important; }
           .admin-main-padding { padding: 16px !important; }
           .admin-layout { flex-direction: column !important; }
-          .admin-sidebar { width: 100% !important; min-width: unset !important; max-width: unset !important; }
+          .admin-sidebar { position: fixed !important; inset: 0 !important; z-index: 300 !important; width: 100% !important; min-width: unset !important; max-width: unset !important; overflow-y: auto; background: #EAF1FF; padding: 12px; box-sizing: border-box; }
           .admin-sidebar-inner { position: static !important; max-height: none !important; }
           .tab-row { flex-wrap: wrap !important; }
           .tab-btn { flex: 1 1 auto !important; min-width: 120px !important; text-align: center; }
@@ -683,7 +687,7 @@ export default function AdminPortal() {
                     </div>
                     <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                       <button onClick={() => { setBewerkKlant(geselecteerdeKlant); setBewerkData({ naam: geselecteerdeKlant!.naam, telefoon: geselecteerdeKlant!.telefoon, adres: (geselecteerdeKlant as any).adres || '', postcode: (geselecteerdeKlant as any).postcode || '', plaats: (geselecteerdeKlant as any).plaats || '' }); setAdminProfielHuisnummer(haalHuisnummerUitAdres((geselecteerdeKlant as any).adres)) }} style={{ background: '#EAF1FF', color: '#2F5BFF', border: '1px solid #C7D6FF', padding: '5px 10px', borderRadius: '12px', cursor: 'pointer', fontSize: '0.78rem', fontWeight: '600', fontFamily: 'Outfit, sans-serif' }}>Bewerken</button>
-                      <button onClick={() => handleDeleteKlant(geselecteerdeKlant!)} style={{ background: '#fee2e2', color: '#991b1b', border: 'none', padding: '5px 10px', borderRadius: '12px', cursor: 'pointer', fontSize: '0.78rem', fontWeight: '600', fontFamily: 'Outfit, sans-serif' }}></button>
+                      <button onClick={() => handleDeleteKlant(geselecteerdeKlant!)} style={{ background: '#fee2e2', color: '#991b1b', border: 'none', padding: '5px 10px', borderRadius: '12px', cursor: 'pointer', fontSize: '0.78rem', fontWeight: '600', fontFamily: 'Outfit, sans-serif' }}>Verwijderen</button>
                     </div>
                   </div>
                   <div style={{ padding: '20px 24px' }}>
@@ -728,6 +732,7 @@ export default function AdminPortal() {
                                   style={{ background: '#EAF1FF', border: '1px solid #C7D6FF', color: '#2F5BFF', padding: '3px 8px', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem', fontFamily: 'Outfit, sans-serif', fontWeight: '600' }}
                                 >Bewerken</button>
                                 <button onClick={async () => {
+                                  if (!window.confirm(`Vereniging ${v.naam} permanent verwijderen?`)) return
                                   const { data: { session } } = await supabase.auth.getSession()
                                   const res = await fetch('/api/admin-delete-vereniging', {
                                     method: 'DELETE',
@@ -739,7 +744,7 @@ export default function AdminPortal() {
                                   } else {
                                     alert('Verwijderen mislukt')
                                   }
-                                }} style={{ background: '#fee2e2', color: '#991b1b', border: 'none', padding: '5px 10px', borderRadius: '12px', cursor: 'pointer', fontSize: '0.78rem', fontWeight: '600', fontFamily: 'Outfit, sans-serif' }}></button>
+                                }} style={{ background: '#fee2e2', color: '#991b1b', border: 'none', padding: '5px 10px', borderRadius: '12px', cursor: 'pointer', fontSize: '0.78rem', fontWeight: '600', fontFamily: 'Outfit, sans-serif' }}>Verwijderen</button>
                               </div>
 
                               <div style={{ borderTop: '1px solid #e2e8f0', paddingTop: '10px' }}>
@@ -752,7 +757,7 @@ export default function AdminPortal() {
                                         <span style={{ fontWeight: '700', fontSize: '0.86rem', color: '#10204D' }}>Boekjaar {r.boekjaar}</span>
                                         <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
                                           <span style={{ background: r.betaald ? '#dcfce7' : '#fef3c7', color: r.betaald ? '#166534' : '#92400e', padding: '2px 8px', borderRadius: '12px', fontSize: '0.72rem', fontWeight: '600' }}>{r.betaald ? '✓ Betaald' : 'Onbetaald'}</span>
-                                          <button onClick={() => handleDeleteRapport(r.user_id, r.boekjaar, r.vereniging_id)} style={{ background: '#fee2e2', color: '#991b1b', border: 'none', padding: '3px 7px', borderRadius: '12px', cursor: 'pointer', fontSize: '0.75rem', fontWeight: '600', fontFamily: 'Outfit, sans-serif' }} title="Rapport verwijderen"></button>
+                                          <button onClick={() => handleDeleteRapport(r.user_id, r.boekjaar, r.vereniging_id)} style={{ background: '#fee2e2', color: '#991b1b', border: 'none', padding: '3px 7px', borderRadius: '12px', cursor: 'pointer', fontSize: '0.75rem', fontWeight: '600', fontFamily: 'Outfit, sans-serif' }} title="Rapport verwijderen">Verwijderen</button>
                                         </div>
                                       </div>
                                       {r.rapport_tekst ? (
@@ -965,11 +970,11 @@ export default function AdminPortal() {
                           </td>
                           <td style={{ padding: '12px 16px', textAlign: 'right' }}>
                             <div style={{ display: 'flex', gap: '6px', justifyContent: 'flex-end' }}>
-                              <button onClick={() => { setBewerkBeheerder(b.id); setBeheerderForm({ naam: b.naam, slug: b.slug, fee_bedrag: String(b.fee_bedrag) }) }} style={{ background: '#EAF1FF', color: '#2F5BFF', border: 'none', padding: '5px 10px', borderRadius: '12px', cursor: 'pointer', fontSize: '0.78rem', fontWeight: '600', fontFamily: 'Outfit, sans-serif' }}></button>
+                              <button onClick={() => { setBewerkBeheerder(b.id); setBeheerderForm({ naam: b.naam, slug: b.slug, fee_bedrag: String(b.fee_bedrag) }) }} style={{ background: '#EAF1FF', color: '#2F5BFF', border: 'none', padding: '5px 10px', borderRadius: '12px', cursor: 'pointer', fontSize: '0.78rem', fontWeight: '600', fontFamily: 'Outfit, sans-serif' }}>Bewerken</button>
                               <button onClick={() => handleToggleBeheerder(b.id, b.actief)} style={{ background: b.actief ? '#fef9c3' : '#f0fdf4', color: b.actief ? '#854d0e' : '#166534', border: 'none', padding: '5px 10px', borderRadius: '12px', cursor: 'pointer', fontSize: '0.78rem', fontWeight: '600', fontFamily: 'Outfit, sans-serif' }}>
                                 {b.actief ? 'Deactiveer' : 'Activeer'}
                               </button>
-                              <button onClick={() => handleDeleteBeheerder(b.id)} style={{ background: '#fee2e2', color: '#991b1b', border: 'none', padding: '5px 10px', borderRadius: '12px', cursor: 'pointer', fontSize: '0.78rem', fontWeight: '600', fontFamily: 'Outfit, sans-serif' }}></button>
+                              <button onClick={() => handleDeleteBeheerder(b.id)} style={{ background: '#fee2e2', color: '#991b1b', border: 'none', padding: '5px 10px', borderRadius: '12px', cursor: 'pointer', fontSize: '0.78rem', fontWeight: '600', fontFamily: 'Outfit, sans-serif' }}>Verwijderen</button>
                             </div>
                           </td>
                         </tr>
@@ -1010,7 +1015,7 @@ export default function AdminPortal() {
                         <td style={{ padding: '10px 12px', color: '#10204D' }}>{o.email}</td>
                         <td style={{ padding: '10px 12px', color: '#64748b' }}>{new Date(o.created_at).toLocaleDateString('nl-NL')}</td>
                         <td style={{ padding: '10px 12px' }}>
-                          <button onClick={() => handleDeleteOrphan(o.id)} style={{ background: '#fee2e2', color: '#991b1b', border: 'none', padding: '5px 10px', borderRadius: '12px', cursor: 'pointer', fontSize: '0.78rem', fontWeight: '600', fontFamily: 'Outfit, sans-serif' }}></button>
+                          <button onClick={() => handleDeleteOrphan(o.id)} style={{ background: '#fee2e2', color: '#991b1b', border: 'none', padding: '5px 10px', borderRadius: '12px', cursor: 'pointer', fontSize: '0.78rem', fontWeight: '600', fontFamily: 'Outfit, sans-serif' }}>Verwijderen</button>
                         </td>
                       </tr>
                     ))}

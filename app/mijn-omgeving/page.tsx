@@ -614,6 +614,7 @@ async function zoekAdres(pc: string, hn: string) {
 
   async function handleDeleteVereniging(v: Vereniging) {
     if (!user) return
+    if (!window.confirm(`Vereniging ${v.naam} verwijderen?`)) return
     setError('')
 
     try {
@@ -1025,7 +1026,7 @@ async function zoekAdres(pc: string, hn: string) {
                 })}
               </select>
               {geselecteerdeVereniging && verenigingen.length > 1 && (
-                <button onClick={() => handleDeleteVereniging(geselecteerdeVereniging)} style={{ background: '#fef2f2', border: '1px solid #fecaca', color: '#ef4444', cursor: 'pointer', fontSize: '0.84rem', padding: '12px 16px', borderRadius: '12px', fontWeight: '700', fontFamily: 'Outfit, sans-serif', whiteSpace: 'nowrap' }}></button>
+                <button onClick={() => handleDeleteVereniging(geselecteerdeVereniging)} style={{ background: '#fef2f2', border: '1px solid #fecaca', color: '#ef4444', cursor: 'pointer', fontSize: '0.84rem', padding: '12px 16px', borderRadius: '12px', fontWeight: '700', fontFamily: 'Outfit, sans-serif', whiteSpace: 'nowrap' }}>Verwijderen</button>
               )}
             </div>
           )}
@@ -1175,7 +1176,7 @@ async function zoekAdres(pc: string, hn: string) {
                               {upload.toelichting && ` · ${upload.toelichting.substring(0, 50)}`}
                             </p>
                           </div>
-                          <button onClick={() => setBevestigDelete(upload.id)} style={{ background: 'none', border: '1.5px solid #fecaca', color: '#ef4444', padding: '8px 12px', borderRadius: '10px', cursor: 'pointer', fontSize: '0.85rem' }}></button>
+                          <button onClick={() => setBevestigDelete(upload.id)} style={{ background: 'none', border: '1.5px solid #fecaca', color: '#ef4444', padding: '8px 12px', borderRadius: '10px', cursor: 'pointer', fontSize: '0.85rem' }}>Verwijderen</button>
                         </div>
                       ))}
                     </div>
@@ -1268,7 +1269,7 @@ async function zoekAdres(pc: string, hn: string) {
                     {huidigJaarGegenereerd && (
                       <button onClick={() => { setToonRapport(true); window.scrollTo(0, 0) }} style={{ background: 'white', color: '#166534', padding: '10px 18px', borderRadius: '10px', border: '1.5px solid #86efac', fontSize: '0.84rem', fontWeight: '700', cursor: 'pointer', fontFamily: 'Outfit, sans-serif' }}>Bekijk rapport</button>
                     )}
-                    <button onClick={() => setBevestigDeleteRapport({ boekjaar: rapportBoekjaar, vereniging_id: geselecteerdeVereniging?.id || null })} style={{ background: 'white', border: '1.5px solid #fecaca', color: '#ef4444', padding: '10px 12px', borderRadius: '10px', cursor: 'pointer', fontSize: '0.85rem' }} title="Boekjaar verwijderen"></button>
+                    <button onClick={() => setBevestigDeleteRapport({ boekjaar: rapportBoekjaar, vereniging_id: geselecteerdeVereniging?.id || null })} style={{ background: 'white', border: '1.5px solid #fecaca', color: '#ef4444', padding: '10px 12px', borderRadius: '10px', cursor: 'pointer', fontSize: '0.85rem' }} title="Boekjaar verwijderen">Verwijderen</button>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '4px' }}>
                       <button onClick={handleGenereerRapport} disabled={rapportLoading} style={{ background: '#16a34a', color: 'white', padding: '10px 20px', borderRadius: '10px', border: 'none', fontSize: '0.84rem', fontWeight: '700', cursor: rapportLoading ? 'not-allowed' : 'pointer', fontFamily: 'Outfit, sans-serif' }}>
                         {rapportLoading ? 'Genereren...' : huidigJaarGegenereerd ? 'Vernieuwen' : 'Genereer rapport'}
