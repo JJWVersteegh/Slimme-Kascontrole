@@ -1087,14 +1087,14 @@ async function zoekAdres(pc: string, hn: string) {
               <form onSubmit={handleUpload}>
                 <div className="upload-grid" style={{ display: 'grid', gridTemplateColumns: '220px 1fr', gap: '16px', marginBottom: '16px', alignItems: 'stretch' }}>
                   <div>
-                    <label style={{ display: 'block', fontWeight: '600', color: '#10204D', marginBottom: '7px', fontSize: '0.84rem' }}>Uit welk jaar komen deze bestanden?</label>
-                    <select value={boekjaar} onChange={e => setBoekjaar(e.target.value)} style={{ ...inp, minHeight: '52px', borderRadius: '14px' }}>
+                    <label style={{ display: 'block', fontWeight: '600', color: '#10204D', marginBottom: '7px', fontSize: '0.84rem' }}>Jaar van de bestanden</label>
+                    <select value={boekjaar} onChange={e => setBoekjaar(e.target.value)} style={{ ...inp, height: '56px', borderRadius: '16px' }}>
                       {uploadJaren.map(j => <option key={j} value={j}>{j} {String(j) === rapportBoekjaar ? '(controlejaar)' : Number(j) < rapportJaarNum ? '(ter vergelijking)' : '(na het controlejaar)'}</option>)}
                     </select>
                   </div>
                   <div>
                     <label style={{ display: 'block', fontWeight: '600', color: '#10204D', marginBottom: '7px', fontSize: '0.84rem' }}>Bestanden</label>
-                    <div onClick={() => document.getElementById('fileInput')?.click()} style={{ border: '2px dashed #60a5fa', borderRadius: '16px', padding: '18px 20px', minHeight: '52px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', background: files ? '#f0fdf4' : '#F6F9FF', fontSize: '0.84rem', color: files ? '#166534' : '#475578', fontWeight: '700' }}>
+                    <div onClick={() => document.getElementById('fileInput')?.click()} style={{ border: '2px dashed #60a5fa', borderRadius: '16px', padding: '8px 20px', minHeight: '56px', textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', background: files ? '#f0fdf4' : '#F6F9FF', fontSize: '0.84rem', color: files ? '#166534' : '#475578', fontWeight: '700' }}>
                       {files ? `✓ ${files.length} bestand(en) geselecteerd` : 'Klik om bestanden te selecteren (meerdere tegelijk mogelijk)'}
                     </div>
                     <input id="fileInput" type="file" multiple accept=".pdf,.xlsx,.xls,.csv,.txt,.ods,.docx,.doc,.png,.jpg,.jpeg,.heic" style={{ display: 'none' }} onChange={e => { setFiles(e.target.files); setUploadError(''); setUploadSuccess(false) }} />
