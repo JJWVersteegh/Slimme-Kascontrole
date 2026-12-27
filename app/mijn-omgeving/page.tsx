@@ -257,6 +257,7 @@ export default function MijnOmgeving() {
         const data = await res.json()
         if (!data.success) {
           setUploadError(data.error || 'Er ging iets mis')
+          await loadUploadsEnRapporten(user.id, geselecteerdeVereniging.id)
           setUploading(false)
           return
         }

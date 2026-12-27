@@ -140,65 +140,62 @@ export async function POST(req: NextRequest) {
       const { error } = await supabase.storage
         .from('kascontrole-bestanden')
         .upload(fileName, buffer, { contentType })
-      if (!error) uploadedFiles.push(fileName)
+      if (error) {
+        console.error('Upload naar opslag mislukt', fileName, error.message)
+        return NextResponse.json({ error: `Opslaan van ${file.name} is mislukt: ${error.message}` }, { status: 500 })
+      }
+      uploadedFiles.push(fileName)
     }
 
     // Kijk of er al een upload bestaat voor dit boekjaar + vereniging
     let bestaandeQuery = supabase.from('uploads').select('id, bestanden, toelichting, mjop_bestanden').eq('user_id', userId).eq('boekjaar', boekjaar)
     if (verenigingId) bestaandeQuery = bestaandeQuery.eq('vereniging_id', verenigingId)
     else bestaandeQuery = bestaandeQuery.is('vereniging_id', null)
-    const { data: bestaande } = await bestaandeQuery
+    const { data: bestaande, error: leesError } = await bestaandeQuery
+    if (leesError) throw new Error(`Opslaan is mislukt: ${leesError.message}`)
+    const controleer = ({ error }: { error: { message: string } | null }) => {
+      if (error) throw new Error(`Opslaan is mislukt: ${error.message}`)
+    }
+
+    const bestaandRecord = bestaande?.[0] as any
+    const nieuwRecord = {
+      user_id: userId,
+      boekjaar,
+      status: 'ontvangen',
+      rapport_beschikbaar: false,
+      upload_datum: new Date().toISOString(),
+      ...(verenigingId ? { vereniging_id: verenigingId } : {}),
+    }
 
     if (isMjop) {
-      // MJOP-modus: sla op in mjop_bestanden, verwijder eventuele oude MJOP-bestanden
-      if (bestaande && bestaande.length > 0) {
-        const bestaandRecord = bestaande[0] as any
+      // MJOP-modus: sla op in mjop_bestanden; oude MJOP-bestanden pas verwijderen als dat gelukt is
+      if (bestaandRecord) {
+        controleer(await supabase.from('uploads').update({ mjop_bestanden: uploadedFiles }).eq('id', bestaandRecord.id))
         const oudeMjop = bestaandRecord.mjop_bestanden || []
-        if (oudeMjop.length > 0) {
-          await supabase.storage.from('kascontrole-bestanden').remove(oudeMjop)
-        }
-        await supabase.from('uploads').update({ mjop_bestanden: uploadedFiles }).eq('id', bestaandRecord.id)
+        if (oudeMjop.length > 0) await supabase.storage.from('kascontrole-bestanden').remove(oudeMjop)
       } else {
         // Nog geen financieel record — maak één aan met alleen MJOP-bestanden
-        await supabase.from('uploads').insert({
-          user_id: userId,
-          boekjaar,
-          toelichting: '',
-          bestanden: [],
-          mjop_bestanden: uploadedFiles,
-          status: 'ontvangen',
-          rapport_beschikbaar: false,
-          upload_datum: new Date().toISOString(),
-          ...(verenigingId ? { vereniging_id: verenigingId } : {}),
-        })
+        controleer(await supabase.from('uploads').insert({ ...nieuwRecord, toelichting: '', bestanden: [], mjop_bestanden: uploadedFiles }))
       }
-    } else if (batchIndex > 0 && bestaande && bestaande.length > 0) {
+    } else if (batchIndex > 0 && bestaandRecord) {
       // Toevoegmodus: voeg bestanden toe aan bestaand record (batch upload, niet eerste bestand)
-      const bestaandRecord = bestaande[0] as any
       const nieuweBestanden = [...(bestaandRecord.bestanden || []), ...uploadedFiles]
-      await supabase.from('uploads').update({ bestanden: nieuweBestanden }).eq('id', bestaandRecord.id)
-    } else {
-      // Vervangemodus: verwijder alle oude financiële bestanden maar bewaar mjop_bestanden
-      const bewaardeMjop = (bestaande?.[0] as any)?.mjop_bestanden || []
-      if (bestaande && bestaande.length > 0) {
-        const oudeBestanden = bestaande.flatMap((u: any) => u.bestanden || [])
-        if (oudeBestanden.length > 0) {
-          await supabase.storage.from('kascontrole-bestanden').remove(oudeBestanden)
-        }
-        const oudeIds = bestaande.map((u: any) => u.id)
-        await supabase.from('uploads').delete().in('id', oudeIds)
-      }
-      await supabase.from('uploads').insert({
-        user_id: userId,
-        boekjaar,
-        toelichting: toelichting || (bestaande?.[0] as any)?.toelichting || '',
+      controleer(await supabase.from('uploads').update({ bestanden: nieuweBestanden }).eq('id', bestaandRecord.id))
+    } else if (bestaandRecord) {
+      // Vervangemodus: eerst het nieuwe vastleggen, daarna pas de oude financiële bestanden verwijderen
+      const oudeBestanden = bestaande!.flatMap((u: any) => u.bestanden || [])
+      controleer(await supabase.from('uploads').update({
         bestanden: uploadedFiles,
-        mjop_bestanden: bewaardeMjop,
-        status: 'ontvangen',
+        toelichting: toelichting || bestaandRecord.toelichting || '',
+        status: nieuwRecord.status,
         rapport_beschikbaar: false,
-        upload_datum: new Date().toISOString(),
-        ...(verenigingId ? { vereniging_id: verenigingId } : {}),
-      })
+        upload_datum: nieuwRecord.upload_datum,
+      }).eq('id', bestaandRecord.id))
+      const dubbeleIds = bestaande!.slice(1).map((u: any) => u.id)
+      if (dubbeleIds.length > 0) await supabase.from('uploads').delete().in('id', dubbeleIds)
+      if (oudeBestanden.length > 0) await supabase.storage.from('kascontrole-bestanden').remove(oudeBestanden)
+    } else {
+      controleer(await supabase.from('uploads').insert({ ...nieuwRecord, toelichting: toelichting || '', bestanden: uploadedFiles, mjop_bestanden: [] }))
     }
 
     return NextResponse.json({ success: true, count: uploadedFiles.length, waarschuwingen })
