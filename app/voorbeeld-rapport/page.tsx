@@ -29,7 +29,7 @@ export default function VoorbeeldRapportPage() {
         </h1>
 
         <p style={{ color: '#475578', fontSize: '1rem', lineHeight: 1.7, marginBottom: '48px', maxWidth: '640px' }}>
-          Bekijk een fictief maar realistisch voorbeeld van een kascontrolerapport van Slimme Kascontrole. De opbouw, analyses en stijl zijn gelijk aan het rapport dat u na upload ontvangt.
+          Bekijk een fictief maar realistisch voorbeeld van een kascontrolerapport van Slimme Kascontrole. Het laat zien wat een rapport bevat; de inhoud van uw rapport hangt af van de stukken die u aanlevert.
         </p>
 
         {/* Download */}
@@ -72,10 +72,10 @@ export default function VoorbeeldRapportPage() {
 
           <div style={{ background: 'white', border: '1px solid #e2e8f0', borderRadius: '16px', padding: '28px' }}>
             <h2 style={{ fontSize: '1.1rem', fontWeight: '700', color: '#10204D', marginBottom: '10px' }}>
-              Zelfde structuur als het echte rapport
+              Zelfde onderdelen als het echte rapport
             </h2>
             <p style={{ color: '#475578', fontSize: '0.95rem', lineHeight: 1.7 }}>
-              Het voorbeeldrapport is bewust niet mooier gemaakt dan het echte rapport. Zo ziet u vooraf duidelijk wat u als VvE kunt verwachten na het uploaden van de financiële bestanden.
+              Banksaldi, uitgaven, begroting, openstaande posten, contracten, reservefonds en advies aan de ledenvergadering. Ontbreekt een stuk, dan vermeldt het rapport dat.
             </p>
           </div>
 

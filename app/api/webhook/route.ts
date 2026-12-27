@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { meldFout } from '@/lib/meldFout'
 
 export const dynamic = 'force-dynamic'
 
@@ -56,7 +57,9 @@ async function maakMoneybirdFactuur(klant: {
     )
 
     if (!nieuwContact.ok) {
-      console.error('Moneybird contact aanmaken mislukt:', await nieuwContact.text())
+      const tekst = await nieuwContact.text()
+      console.error('Moneybird contact aanmaken mislukt:', tekst)
+      await meldFout('Moneybird: contact aanmaken na betaling', tekst)
       return
     }
 
@@ -122,7 +125,9 @@ async function maakMoneybirdFactuur(klant: {
   )
 
   if (!factuurRes.ok) {
-    console.error('Moneybird factuur aanmaken mislukt:', await factuurRes.text())
+    const tekst = await factuurRes.text()
+    console.error('Moneybird factuur aanmaken mislukt:', tekst)
+    await meldFout('Moneybird: factuur aanmaken na betaling', tekst)
     return
   }
 
@@ -209,13 +214,14 @@ export async function POST(req: NextRequest) {
 
       if (user_id && boekjaar) {
         // Sla betaling op met vereniging_id
-        await supabase.from('rapporten').upsert({
+        const { error: betaalFout } = await supabase.from('rapporten').upsert({
           user_id,
           boekjaar,
           betaald: true,
           stripe_session_id: session.id,
           ...(vereniging_id ? { vereniging_id } : {}),
         }, { onConflict: 'user_id,boekjaar,vereniging_id' })
+        if (betaalFout) await meldFout('betaling vastleggen (klant heeft betaald)', betaalFout.message, user_id)
 
         // Haal klantgegevens op
         const { data: klantData } = await supabase
@@ -338,6 +344,7 @@ export async function POST(req: NextRequest) {
         })
       } catch (e: any) {
         console.error('Moneybird factuur mislukt:', e?.message || e)
+        await meldFout('Moneybird: factuur na betaling', e, user_id)
       }
 
       // Bevestigingsmail
@@ -365,6 +372,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ received: true })
   } catch (err: any) {
+    await meldFout('verwerken van een betaling', err)
     return NextResponse.json({ error: err.message }, { status: 500 })
   }
 }

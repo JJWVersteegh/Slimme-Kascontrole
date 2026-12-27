@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { meldFout } from '@/lib/meldFout'
 import { createClient } from '@supabase/supabase-js'
 
 export const dynamic = 'force-dynamic'
@@ -70,6 +71,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ url: session.url })
   } catch (err: any) {
+    await meldFout('betalen starten', err)
     return NextResponse.json({ error: err.message }, { status: 500 })
   }
 }

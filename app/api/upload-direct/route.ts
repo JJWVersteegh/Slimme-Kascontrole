@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js'
 import { NextRequest, NextResponse } from 'next/server'
+import { meldFout } from '@/lib/meldFout'
 
 export const dynamic = 'force-dynamic'
 
@@ -142,6 +143,7 @@ export async function POST(req: NextRequest) {
         .upload(fileName, buffer, { contentType })
       if (error) {
         console.error('Upload naar opslag mislukt', fileName, error.message)
+        await meldFout('bestand opslaan', error.message, userId)
         return NextResponse.json({ error: `Opslaan van ${file.name} is mislukt: ${error.message}` }, { status: 500 })
       }
       uploadedFiles.push(fileName)
@@ -200,6 +202,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ success: true, count: uploadedFiles.length, waarschuwingen })
   } catch (err: any) {
+    await meldFout('uploaden', err, user.id)
     return NextResponse.json({ error: err.message }, { status: 500 })
   }
 }

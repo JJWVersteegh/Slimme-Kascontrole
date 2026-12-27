@@ -231,7 +231,7 @@ footer a:hover{color:#9DB6FF}
       </div>
       <div class="vs-row">
         <div class="vs-label">Kosten</div>
-        <div>€250 – €785</div>
+        <div>Eigen tijd of accountant</div>
         <div style="color:#16a34a;font-weight:700">€59</div>
       </div>
       <div class="vs-row">

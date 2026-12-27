@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { meldFout } from '@/lib/meldFout'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 300
@@ -711,6 +712,7 @@ Alleen adviseren op basis van wat daadwerkelijk geconstateerd is. Geen aanbeveli
     if (!response.ok) {
       const errBody = await response.json().catch(() => ({}))
       console.error('Claude API fout:', response.status, JSON.stringify(errBody))
+      await meldFout('rapport genereren (AI-dienst)', `${response.status} ${errBody?.error?.message || ''}`)
       return NextResponse.json({ error: `API fout: ${response.status} — ${errBody?.error?.message || 'onbekend'}` }, { status: 500 })
     }
 
@@ -739,6 +741,7 @@ Alleen adviseren op basis van wat daadwerkelijk geconstateerd is. Geen aanbeveli
 
     return NextResponse.json({ success: true })
   } catch (err: any) {
+    await meldFout('rapport genereren', err)
     return NextResponse.json({ error: err.message }, { status: 500 })
   }
 }
