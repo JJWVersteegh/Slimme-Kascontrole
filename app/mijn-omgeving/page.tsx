@@ -759,7 +759,7 @@ async function zoekAdres(pc: string, hn: string) {
       {/* Delete rapport modal */}
       {bevestigDeleteRapport && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
-          <div style={{ background: 'white', borderRadius: '16px', padding: '32px', maxWidth: '400px', width: '100%' }}>
+          <div style={{ background: 'white', borderRadius: '16px', padding: '32px', maxWidth: '400px', width: '100%' }}>
             <h3 style={{ fontWeight: '600', color: '#10204D', marginBottom: '8px' }}>Boekjaar verwijderen?</h3>
             <p style={{ color: '#475578', fontSize: '0.84rem', marginBottom: '24px', lineHeight: 1.6 }}>De rapport-/betaalregel voor boekjaar {bevestigDeleteRapport.boekjaar} wordt permanent verwijderd. Eventuele uploads kunt u apart verwijderen bij de uploads.</p>
             <div style={{ display: 'flex', gap: '12px' }}>
@@ -775,7 +775,7 @@ async function zoekAdres(pc: string, hn: string) {
       {/* Delete upload modal */}
       {bevestigDelete && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
-          <div style={{ background: 'white', borderRadius: '16px', padding: '32px', maxWidth: '400px', width: '100%' }}>
+          <div style={{ background: 'white', borderRadius: '16px', padding: '32px', maxWidth: '400px', width: '100%' }}>
             <h3 style={{ fontWeight: '600', color: '#10204D', marginBottom: '8px' }}>Upload permanent verwijderen?</h3>
             <p style={{ color: '#475578', fontSize: '0.84rem', marginBottom: '24px', lineHeight: 1.6 }}>De bestanden worden <strong>permanent</strong> verwijderd en kunnen niet worden hersteld.</p>
             <div style={{ display: 'flex', gap: '12px' }}>
@@ -963,6 +963,13 @@ async function zoekAdres(pc: string, hn: string) {
           )}
         </div>
 
+        {!klant?.naam?.trim() && (
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', background: 'white', border: '1px solid #C7D6FF', borderRadius: '14px', padding: '12px 16px', marginBottom: '18px' }}>
+            <span style={{ color: '#10204D', fontSize: '0.88rem' }}>Vul uw naam in als kascommissielid.</span>
+            <button type="button" onClick={() => { setProfielHuisnummer(haalHuisnummerUitAdres(profielForm.adres)); setToonProfiel(true) }} style={{ background: '#EAF1FF', border: '1px solid #C7D6FF', color: '#2F5BFF', padding: '9px 16px', borderRadius: '12px', cursor: 'pointer', fontSize: '0.84rem', fontWeight: 700, fontFamily: 'Outfit, sans-serif' }}>Naam invullen</button>
+          </div>
+        )}
+
         <p style={{ color: '#64748b', fontSize: '0.88rem', margin: '0 0 18px', lineHeight: 1.6 }}>Doorloop onderstaande stappen om uw kascontrolerapport te ontvangen. De actieve stap is blauw gemarkeerd.</p>
 
         <div style={{ background: 'white', border: `2px solid ${geselecteerdeVereniging ? 'transparent' : '#2F5BFF'}`, borderRadius: '16px', padding: '22px', marginBottom: '22px', boxShadow: geselecteerdeVereniging ? 'none' : '0 2px 12px rgba(47,91,255,0.08)' }}>
@@ -992,7 +999,7 @@ async function zoekAdres(pc: string, hn: string) {
           </div>
 
           {verenigingen.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '34px', color: '#64748b', background: 'white', border: '1px dashed #C7D6FF', borderRadius: '18px' }}>
+            <div style={{ textAlign: 'center', padding: '34px', color: '#64748b', background: 'white', border: '1px dashed #C7D6FF', borderRadius: '18px' }}>
               <p style={{ marginTop: 0 }}>Voeg uw vereniging toe om te beginnen. Alleen de naam is nodig.</p>
               <button onClick={() => openVerenigingForm()} style={{ background: '#2F5BFF', color: 'white', border: 'none', padding: '12px 22px', borderRadius: '12px', cursor: 'pointer', fontWeight: '700', fontFamily: 'Outfit, sans-serif', marginTop: '8px' }}>
                 + Vereniging toevoegen
@@ -1118,7 +1125,7 @@ async function zoekAdres(pc: string, hn: string) {
 
               {/* MJOP upload sectie */}
               <div style={{ borderTop: '1px solid #e2e8f0', marginTop: '24px', paddingTop: '20px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
                   <h2 style={{ fontSize: '0.95rem', fontWeight: '700', color: '#10204D', margin: 0 }}>MJOP uploaden <span style={{ fontWeight: '400', color: '#64748b', fontSize: '0.82rem' }}>(optioneel — voor meerjarenanalyse)</span></h2>
                   {heeftMjop && <span style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', color: '#166534', fontSize: '0.72rem', fontWeight: '700', padding: '2px 8px', borderRadius: '999px' }}>✓ MJOP aanwezig</span>}
                 </div>
@@ -1151,7 +1158,7 @@ async function zoekAdres(pc: string, hn: string) {
                 </div>
                 <div style={{ borderRadius: '12px', border: '1px solid #e2e8f0', overflow: 'hidden' }}>
                   {uploads.length === 0 ? (
-                    <div style={{ padding: '24px', textAlign: 'center' }}>
+                    <div style={{ padding: '24px', textAlign: 'center' }}>
                       <p style={{ color: '#475578', fontSize: '0.84rem', margin: 0 }}>Nog geen uploads voor {geselecteerdeVereniging.naam}.</p>
                     </div>
                   ) : (
