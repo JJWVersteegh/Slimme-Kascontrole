@@ -1216,18 +1216,20 @@ async function zoekAdres(pc: string, hn: string) {
                   Betaal éénmalig €59 via iDEAL voor <strong>{geselecteerdeVereniging.naam}</strong>, controlejaar <strong>{rapportBoekjaar}</strong>. Daarna kunt u het rapport genereren.
                 </p>
                 {heeftUploadsVoorRapportjaar && (
-                  <div style={{ marginBottom: '14px' }}>
-                    <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                  <details style={{ marginBottom: '14px' }}>
+                    <summary style={{ color: '#475578', fontSize: '0.82rem', cursor: 'pointer' }}>Heeft u een actiecode?</summary>
+                    <div style={{ display: 'flex', gap: '8px', alignItems: 'center', marginTop: '8px' }}>
                       <input
                         type="text"
+                        aria-label="Actiecode"
                         value={kortingscode}
                         onChange={e => { setKortingscode(e.target.value.toUpperCase()); setKortingscodeError('') }}
-                        placeholder="Kortingscode (optioneel)"
+                        placeholder="Actiecode"
                         style={{ padding: '10px 14px', borderRadius: '12px', border: kortingscodeError ? '1.5px solid #ef4444' : '1.5px solid #C7D6FF', fontSize: '0.88rem', fontFamily: 'Outfit, sans-serif', width: '220px', outline: 'none', background: 'white' }}
                       />
                     </div>
                     {kortingscodeError && <p style={{ color: '#ef4444', fontSize: '0.78rem', marginTop: '4px' }}>{kortingscodeError}</p>}
-                  </div>
+                  </details>
                 )}
                 {heeftUploadsVoorRapportjaar && (!klant?.naam?.trim() || !(geselecteerdeVereniging.adres && geselecteerdeVereniging.postcode && geselecteerdeVereniging.plaats)) && (
                   <div style={{ marginBottom: '14px', padding: '16px', background: '#F6F9FF', border: '1px solid #dbe3f5', borderRadius: '14px', maxWidth: '420px' }}>

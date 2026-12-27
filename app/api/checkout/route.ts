@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
     if (kortingscode) {
       const promoCodes = await stripe.promotionCodes.list({ code: kortingscode, active: true, limit: 1 })
       if (promoCodes.data.length === 0) {
-        return NextResponse.json({ kortingscodeError: 'Kortingscode ongeldig of verlopen.' })
+        return NextResponse.json({ kortingscodeError: 'Deze actiecode is ongeldig of verlopen.' })
       }
       discounts = [{ promotion_code: promoCodes.data[0].id }]
     }
