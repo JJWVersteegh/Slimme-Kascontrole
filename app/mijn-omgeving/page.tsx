@@ -1049,7 +1049,7 @@ async function zoekAdres(pc: string, hn: string) {
                     <div onClick={() => document.getElementById('fileInput')?.click()} style={{ border: '2px dashed #60a5fa', borderRadius: '16px', padding: '18px 20px', minHeight: '52px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', background: files ? '#f0fdf4' : '#F6F9FF', fontSize: '0.84rem', color: files ? '#166534' : '#475578', fontWeight: '700' }}>
                       {files ? `✓ ${files.length} bestand(en) geselecteerd` : 'Klik om bestanden te selecteren (meerdere tegelijk mogelijk)'}
                     </div>
-                    <input id="fileInput" type="file" multiple accept=".pdf,.xlsx,.xls,.csv,.txt,.ods,.docx,.doc,.png,.jpg,.jpeg,.heic" style={{ display: 'none' }} onChange={e => setFiles(e.target.files)} />
+                    <input id="fileInput" type="file" multiple accept=".pdf,.xlsx,.xls,.csv,.txt,.ods,.docx,.doc,.png,.jpg,.jpeg,.heic" style={{ display: 'none' }} onChange={e => { setFiles(e.target.files); setUploadError(''); setUploadSuccess(false) }} />
                   </div>
                 </div>
                 <div style={{ marginBottom: '16px' }}>
@@ -1071,7 +1071,7 @@ async function zoekAdres(pc: string, hn: string) {
                   </div>
                 )}
                 {uploadError && <p style={{ color: '#ef4444', fontSize: '0.84rem', marginBottom: '12px', fontWeight: '700' }}>{uploadError}</p>}
-                <button type="submit" disabled={uploading} style={{ background: '#2F5BFF', color: 'white', padding: '14px 26px', borderRadius: '14px', border: 'none', fontSize: '0.84rem', fontWeight: '700', cursor: uploading ? 'not-allowed' : 'pointer', fontFamily: 'Outfit, sans-serif', boxShadow: '0 12px 24px rgba(15,23,42,0.18)' }}>
+                <button type="submit" disabled={uploading || !files?.length} style={{ background: '#2F5BFF', opacity: uploading || !files?.length ? 0.45 : 1, color: 'white', padding: '14px 26px', borderRadius: '14px', border: 'none', fontSize: '0.84rem', fontWeight: '700', cursor: uploading || !files?.length ? 'not-allowed' : 'pointer', fontFamily: 'Outfit, sans-serif', boxShadow: '0 12px 24px rgba(15,23,42,0.18)' }}>
                   {uploading ? 'Uploaden...' : 'Upload bestanden'}
                 </button>
               </form>
