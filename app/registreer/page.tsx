@@ -228,7 +228,7 @@ export default function Registreer() {
                   </div>
 
                   <div style={{ marginBottom: '16px' }}>
-                    <label style={lbl}>Uw persoonlijke adres</label>
+                    <label style={lbl}>Uw postcode en huisnummer <span style={{ fontWeight: 400, color: '#94a3b8' }}>(wij zoeken het adres op)</span></label>
                     <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '8px', marginBottom: '8px' }}>
                       <input type="text" value={postcode}
                         onChange={e => { setPostcode(e.target.value); setAdres(''); setAdresNietGevonden(false) }}
@@ -288,7 +288,7 @@ export default function Registreer() {
                     2. Gegevens uw vereniging
                   </h3>
                   <p style={{ margin: '0 0 18px', color: '#475578', fontSize: '0.88rem', lineHeight: 1.45 }}>
-                    Vul hier de gegevens en het adres van uw vereniging in. Later kunt u in Mijn omgeving extra verenigingen toevoegen.
+                    Vul hier de gegevens van uw vereniging in. Voor het adres zijn postcode en huisnummer genoeg. Later kunt u in Mijn omgeving extra verenigingen toevoegen.
                   </p>
 
                   <div style={{ marginBottom: '16px' }}>
@@ -302,7 +302,7 @@ export default function Registreer() {
                   </div>
 
                   <div>
-                    <label style={lbl}>Adres vereniging</label>
+                    <label style={lbl}>Postcode en huisnummer vereniging <span style={{ fontWeight: 400, color: '#94a3b8' }}>(wij zoeken het adres op)</span></label>
                     <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '8px', marginBottom: '8px' }}>
                       <input type="text" value={vvePostcode}
                         onChange={e => { setVvePostcode(e.target.value); setVveAdres(''); setVveAdresNietGevonden(false) }}
