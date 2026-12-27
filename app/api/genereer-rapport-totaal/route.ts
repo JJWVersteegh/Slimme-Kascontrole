@@ -430,6 +430,7 @@ Regels voor vergelijkingen en tegenstrijdigheden:
   - Kostenrekening met ook creditboekingen: toon de kosten en de tegenboekingen apart en vergelijk ook de kosten zonder tegenboekingen met de begroting. Een laag saldo door tegenboekingen is geen lagere kostenpost.
   - Neem niet aan waaruit een bedrag bestaat als de grootboekkaart dat laat zien.
 - Zijn er afboekingen op de reserve of tegenboekingen op een kostenrekening en ontbreekt de grootboekkaart, noem die kaart dan bij de nog op te vragen stukken.
+- Houd het compact: elke tabel en elke toelichting komt maar één keer voor. Verwijs ernaar in plaats van te herhalen.
 - Elke bevinding in de samenvatting wordt in sectie 3 uitgewerkt. Verwijs alleen naar een sectie als het punt daar ook echt staat.
 - Staat er in de stukken een begroting voor het volgende jaar, bespreek die dan altijd: vergelijk haar per post met de werkelijke kosten en meld of de ledenbijdrage verandert.
 - Splits balansposten zoals overlopende posten en tussenrekeningen uit naar grootboekrekening met naam en bedrag, als het grootboek is aangeleverd. Blijkt de aard van een bedrag uit die naam, noem het dan als feit met de bron en niet als aanname.
@@ -754,15 +755,18 @@ Schrijf alleen dat bedragen samen op een totaal uitkomen als u elke term noemt d
     if (!apiKey) return NextResponse.json({ error: 'API key niet geconfigureerd' }, { status: 500 })
 
     const client = new Anthropic({ apiKey, maxRetries: 1 })
+    // Een upload kan meerdere bestanden bevatten; tel de bestanden, niet de uploads
+    const aantalBestanden = uploads.reduce((n: number, u: any) => n + (u.bestanden?.length || 0), 0)
+    const start = Date.now()
     let aiData
     try {
       // Streamen voorkomt dat de verbinding wegvalt bij een lang rapport.
       // fallbacks: weigert het model het verzoek, dan neemt een ander Claude-model het over.
       aiData = await client.beta.messages.stream({
         model: 'claude-sonnet-5-6',
-        max_tokens: 32000,
+        max_tokens: 40000,
         // Bij veel bestanden telt het denkwerk mee in max_tokens en raakt het rapport afgekapt.
-        output_config: { effort: (uploads?.length || 0) > 40 ? 'low' : 'medium' },
+        output_config: { effort: aantalBestanden > 30 ? 'low' : 'medium' },
         betas: ['server-side-fallback-2026-07-01'],
         fallbacks: 'default',
         messages: [{ role: 'user', content: [{ type: 'text', text: prompt }, ...binaryBlocks] }],
@@ -773,6 +777,8 @@ Schrijf alleen dat bedragen samen op een totaal uitkomen als u elke term noemt d
       await meldFout('rapport genereren (AI-dienst)', detail)
       return NextResponse.json({ error: `API fout: ${detail}` }, { status: 500 })
     }
+
+    console.log('Rapport:', JSON.stringify({ aantalBestanden, seconden: Math.round((Date.now() - start) / 1000), stop: aiData.stop_reason, tokens: aiData.usage?.output_tokens }))
 
     if (aiData.stop_reason === 'refusal') {
       await meldFout('rapport genereren (AI-dienst)', 'het model weigerde dit verzoek')
