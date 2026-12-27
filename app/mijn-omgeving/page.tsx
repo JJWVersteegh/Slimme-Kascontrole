@@ -1032,6 +1032,7 @@ async function zoekAdres(pc: string, hn: string) {
 
               <div style={{ background: '#EAF1FF', borderRadius: '16px', padding: '14px 16px', marginBottom: '18px', fontSize: '0.84rem', color: '#1B2F6E', lineHeight: 1.65 }}>
                 Upload in elk geval de bestanden van het controlejaar <strong>{rapportBoekjaar}</strong>. U kunt <strong>meerdere bestanden tegelijk selecteren</strong> — houd Ctrl (Windows) of ⌘ (Mac) ingedrukt bij het selecteren. Wilt u ook vergelijken met andere jaren? Upload die dan per jaar, bijvoorbeeld {rapportJaarNum - 1} en {rapportJaarNum - 2}, en druk elke keer op de uploadknop.<br />
+                <strong>Let op:</strong> selecteer alle bestanden van een jaar in één keer. Een nieuwe upload voor hetzelfde jaar vervangt de vorige.<br />
                 <strong>Lever zo veel mogelijk aan:</strong> hoe meer informatie u uploadt, hoe vollediger het rapport. Denk naast de jaarrekening ook aan het jaarverslag, begroting, debiteuren­overzicht, facturen van grote uitgaven, contracten, correspondentie met de beheerder of leveranciers, ALV-notulen en andere relevante documenten.<br />
                 <span style={{ color: '#64748b', fontSize: '0.88em' }}>Ondersteunde typen: PDF, Excel, CSV, Word, PNG, JPG, HEIC · Max 10MB per bestand</span>
               </div>
@@ -1066,7 +1067,7 @@ async function zoekAdres(pc: string, hn: string) {
                       </div>
                     ))}
                     <div style={{ fontSize: '0.78rem', color: '#92400e', marginTop: '10px', lineHeight: 1.5 }}>
-                      Verwijder het bestand en upload een correcte versie voordat u gaat betalen.
+                      Controleer dit voordat u gaat betalen. Wilt u een bestand vervangen, selecteer dan alle bestanden van dat jaar opnieuw: een nieuwe upload vervangt de vorige.
                     </div>
                   </div>
                 )}
