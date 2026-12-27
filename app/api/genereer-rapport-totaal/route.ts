@@ -585,7 +585,7 @@ Gebruik begrotingskolommen ALLEEN ter vergelijking. Als een bestand alleen begro
 OPDRACHTGEVER
 ═══════════════════════════════════════════
 - Kascommissielid: ${naam || 'Niet opgegeven'}
-- Adres kascommissielid: ${adres ? `${adres}, ${postcode} ${plaats}` : 'Niet opgegeven'}
+- Vermeld bij het kascommissielid alleen de naam, nooit een adres
 - Vereniging / VvE: ${verenigingNaam || 'Niet opgegeven'}
 - KvK vereniging: ${kvk || 'Niet opgegeven'}
 - E-mail: ${email}
