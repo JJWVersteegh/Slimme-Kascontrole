@@ -659,7 +659,7 @@ async function zoekAdres(pc: string, hn: string) {
           : 3
   const workflowStappen = [
     { nr: 1, titel: 'Kies VvE', tekst: geselecteerdeVereniging?.naam || 'Selecteer vereniging' },
-    { nr: 2, titel: 'Kies boekjaar', tekst: `Boekjaar ${rapportBoekjaar}` },
+    { nr: 2, titel: 'Kies controlejaar', tekst: `Controlejaar ${rapportBoekjaar}` },
     { nr: 3, titel: 'Upload bestanden', tekst: heeftUploadsVoorRapportjaar ? `${uploadsVoorRapportjaar.length} upload(s)` : 'Nog te uploaden' },
     { nr: 4, titel: huidigJaarGegenereerd ? 'Rapport beschikbaar' : huidigJaarBetaald ? 'Genereer uw rapport' : 'Rapport ontvangen', tekst: huidigJaarGegenereerd ? 'Download gereed' : huidigJaarBetaald ? 'Klik op Genereer rapport' : 'Na betaling' },
   ]
@@ -701,7 +701,7 @@ async function zoekAdres(pc: string, hn: string) {
               <span style={{ fontWeight: '700', color: '#10204D', fontSize: '1.1rem', fontFamily: 'Outfit, sans-serif' }}>slimme<span style={{ color: '#2F5BFF' }}>kascontrole.nl</span></span>
             </div>
             <h1 style={{ fontFamily: 'Outfit, sans-serif', fontSize: '1.6rem', fontWeight: '600', color: '#10204D', margin: '0 0 8px' }}>KASCOMMISSIE RAPPORT</h1>
-            <p style={{ color: '#475578', margin: 0, fontSize: '0.84rem' }}>{geselecteerdeVereniging?.naam} · Boekjaar {rapportBoekjaar}</p>
+            <p style={{ color: '#475578', margin: 0, fontSize: '0.84rem' }}>{geselecteerdeVereniging?.naam} · Controlejaar {rapportBoekjaar}</p>
             {huidigRapport?.gegenereerd_op && (
               <p style={{ color: '#94a3b8', margin: '4px 0 0', fontSize: '0.78rem' }}>
                 Gegenereerd op {new Date(huidigRapport.gegenereerd_op).toLocaleDateString('nl-NL')} om {new Date(huidigRapport.gegenereerd_op).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' })}
@@ -918,7 +918,7 @@ async function zoekAdres(pc: string, hn: string) {
             <div style={{ background: 'white', border: '1px solid #e2e8f0', borderRadius: '16px', padding: '14px 16px', minWidth: '220px', boxShadow: '0 1px 2px rgba(15,23,42,0.04)' }}>
               <div style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '4px' }}>Geselecteerd</div>
               <div style={{ color: '#10204D', fontWeight: '700' }}>{geselecteerdeVereniging.naam}</div>
-              <div style={{ color: '#64748b', fontSize: '0.85rem', marginTop: '2px' }}>Boekjaar {rapportBoekjaar}</div>
+              <div style={{ color: '#64748b', fontSize: '0.85rem', marginTop: '2px' }}>Controlejaar {rapportBoekjaar}</div>
               <button onClick={() => openVerenigingForm(geselecteerdeVereniging)} style={{ marginTop: '10px', background: '#EAF1FF', border: '1px solid #C7D6FF', color: '#2F5BFF', cursor: 'pointer', fontSize: '0.75rem', padding: '5px 10px', borderRadius: '12px', fontWeight: '700', fontFamily: 'Outfit, sans-serif' }}>Bewerken</button>
             </div>
           )}
@@ -992,16 +992,16 @@ async function zoekAdres(pc: string, hn: string) {
               <div className="stap-done-row" style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
                 <div style={{ width: '22px', height: '22px', borderRadius: '999px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#dcfce7', color: '#166534', fontWeight: '700', fontSize: '0.75rem', flexShrink: 0 }}>✓</div>
                 <span style={{ color: '#166534', fontSize: '0.82rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.08em', whiteSpace: 'nowrap' }}>Stap 2 — Gereed</span>
-                <span className="stap-value-chip" style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', color: '#166534', fontSize: '0.72rem', fontWeight: '600', padding: '2px 8px', borderRadius: '999px' }}>Boekjaar {rapportBoekjaar}</span>
+                <span className="stap-value-chip" style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', color: '#166534', fontSize: '0.72rem', fontWeight: '600', padding: '2px 8px', borderRadius: '999px' }}>Controlejaar {rapportBoekjaar}</span>
               </div>
-              <h2 style={{ fontWeight: '700', color: '#10204D', fontSize: '1.15rem', marginBottom: '6px' }}>Kies het boekjaar</h2>
-              <p style={{ color: '#475578', fontSize: '0.84rem', marginBottom: '18px' }}>Voor welk boekjaar wilt u een kascontrolerapport maken voor <strong>{geselecteerdeVereniging.naam}</strong>?</p>
+              <h2 style={{ fontWeight: '700', color: '#10204D', fontSize: '1.15rem', marginBottom: '6px' }}>Welk jaar controleert u?</h2>
+              <p style={{ color: '#475578', fontSize: '0.84rem', marginBottom: '18px' }}>Over welk jaar gaat het kascontrolerapport voor <strong>{geselecteerdeVereniging.naam}</strong>?</p>
               <div className="upload-grid" style={{ display: 'grid', gridTemplateColumns: 'minmax(180px, 260px) 1fr', gap: '16px', alignItems: 'stretch' }}>
                 <select value={rapportBoekjaar} onChange={e => { setRapportBoekjaar(e.target.value); setBoekjaar(e.target.value) }} style={{ ...inp, minHeight: '54px', fontSize: '0.84rem', fontWeight: '700', borderRadius: '14px', borderColor: '#9DB6FF' }}>
-                  {jaren.map(j => <option key={j} value={j}>Boekjaar {j}</option>)}
+                  {jaren.map(j => <option key={j} value={j}>Controlejaar {j}</option>)}
                 </select>
                 <div style={{ background: '#F6F9FF', border: '1px solid #e2e8f0', borderRadius: '16px', padding: '14px 16px', color: '#475578', fontSize: '0.84rem', lineHeight: 1.6 }}>
-                  Selecteer het boekjaar waarover u een kascontrolerapport wilt ontvangen.
+                  Dit is het jaar waarover u het rapport ontvangt. Bestanden van eerdere jaren kunt u bij stap 3 toevoegen ter vergelijking.
                 </div>
               </div>
             </div>
@@ -1031,7 +1031,7 @@ async function zoekAdres(pc: string, hn: string) {
               </div>
 
               <div style={{ background: '#EAF1FF', borderRadius: '16px', padding: '14px 16px', marginBottom: '18px', fontSize: '0.84rem', color: '#1B2F6E', lineHeight: 1.65 }}>
-                Upload de bestanden van boekjaar <strong>{rapportBoekjaar}</strong>. U kunt <strong>meerdere bestanden tegelijk selecteren</strong> — houd Ctrl (Windows) of ⌘ (Mac) ingedrukt bij het selecteren. Wilt u ook een trendanalyse? Upload dan per jaar de bestanden en druk elke keer op de uploadknop. Optioneel zijn {rapportJaarNum - 2}, {rapportJaarNum - 1} en {rapportJaarNum + 1}.<br />
+                Upload in elk geval de bestanden van het controlejaar <strong>{rapportBoekjaar}</strong>. U kunt <strong>meerdere bestanden tegelijk selecteren</strong> — houd Ctrl (Windows) of ⌘ (Mac) ingedrukt bij het selecteren. Wilt u ook vergelijken met andere jaren? Upload die dan per jaar, bijvoorbeeld {rapportJaarNum - 1} en {rapportJaarNum - 2}, en druk elke keer op de uploadknop.<br />
                 <strong>Lever zo veel mogelijk aan:</strong> hoe meer informatie u uploadt, hoe vollediger het rapport. Denk naast de jaarrekening ook aan het jaarverslag, begroting, debiteuren­overzicht, facturen van grote uitgaven, contracten, correspondentie met de beheerder of leveranciers, ALV-notulen en andere relevante documenten.<br />
                 <span style={{ color: '#64748b', fontSize: '0.88em' }}>Ondersteunde typen: PDF, Excel, CSV, Word, PNG, JPG, HEIC · Max 10MB per bestand</span>
               </div>
@@ -1039,9 +1039,9 @@ async function zoekAdres(pc: string, hn: string) {
               <form onSubmit={handleUpload}>
                 <div className="upload-grid" style={{ display: 'grid', gridTemplateColumns: '220px 1fr', gap: '16px', marginBottom: '16px', alignItems: 'stretch' }}>
                   <div>
-                    <label style={{ display: 'block', fontWeight: '600', color: '#10204D', marginBottom: '7px', fontSize: '0.84rem' }}>Boekjaar van deze bestanden</label>
+                    <label style={{ display: 'block', fontWeight: '600', color: '#10204D', marginBottom: '7px', fontSize: '0.84rem' }}>Uit welk jaar komen deze bestanden?</label>
                     <select value={boekjaar} onChange={e => setBoekjaar(e.target.value)} style={{ ...inp, minHeight: '52px', borderRadius: '14px' }}>
-                      {uploadJaren.map(j => <option key={j} value={j}>{j}</option>)}
+                      {uploadJaren.map(j => <option key={j} value={j}>{j} {String(j) === rapportBoekjaar ? '(controlejaar)' : Number(j) < rapportJaarNum ? '(ter vergelijking)' : '(na het controlejaar)'}</option>)}
                     </select>
                   </div>
                   <div>
@@ -1054,7 +1054,7 @@ async function zoekAdres(pc: string, hn: string) {
                 </div>
                 <div style={{ marginBottom: '16px' }}>
                   <label style={{ display: 'block', fontWeight: '600', color: '#10204D', marginBottom: '7px', fontSize: '0.84rem' }}>Toelichting <span style={{ fontWeight: '400', color: '#94a3b8' }}>(optioneel — wordt meegenomen in het rapport)</span></label>
-                  <textarea value={toelichting} onChange={e => setToelichting(e.target.value)} placeholder="Bijzonderheden voor dit boekjaar, aandachtspunten of context die relevant is voor de kascontrole..." rows={2} style={{ ...inp, resize: 'vertical', borderRadius: '14px' }} />
+                  <textarea value={toelichting} onChange={e => setToelichting(e.target.value)} placeholder="Bijzonderheden over deze bestanden, aandachtspunten of context die relevant is voor de kascontrole..." rows={2} style={{ ...inp, resize: 'vertical', borderRadius: '14px' }} />
                 </div>
                 {uploadSuccess && <p style={{ color: '#16a34a', fontSize: '0.84rem', marginBottom: '12px', fontWeight: '700' }}>✓ Bestanden geüpload!</p>}
                 {uploadWaarschuwingen.length > 0 && (
@@ -1120,7 +1120,7 @@ async function zoekAdres(pc: string, hn: string) {
                         <div key={upload.id} style={{ padding: '14px 18px', borderBottom: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
                           <div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '2px', flexWrap: 'wrap' }}>
-                              <span style={{ fontWeight: '600', color: '#10204D' }}>Boekjaar {upload.boekjaar}</span>
+                              <span style={{ fontWeight: '600', color: '#10204D' }}>Bestanden uit {upload.boekjaar}{upload.boekjaar === rapportBoekjaar ? ' (controlejaar)' : ''}</span>
                               <span style={{ background: upload.boekjaar === rapportBoekjaar ? '#DBE6FF' : '#f1f5f9', color: upload.boekjaar === rapportBoekjaar ? '#2F5BFF' : '#64748b', padding: '3px 9px', borderRadius: '20px', fontSize: '0.72rem', fontWeight: '700' }}>{upload.bestanden?.length || 0} bestand(en)</span>
                             </div>
                             <p style={{ fontSize: '0.8rem', color: '#94a3b8', margin: 0 }}>
@@ -1165,7 +1165,7 @@ async function zoekAdres(pc: string, hn: string) {
                 </div>
                 <h2 style={{ fontWeight: '700', color: '#10204D', fontSize: '1.15rem', marginBottom: '6px' }}>Betaal en ontvang het rapport</h2>
                 <p style={{ color: '#475578', fontSize: '0.84rem', marginBottom: '16px', lineHeight: 1.6 }}>
-                  Betaal éénmalig €59 via iDEAL voor <strong>{geselecteerdeVereniging.naam}</strong> boekjaar <strong>{rapportBoekjaar}</strong>. Daarna kunt u het rapport genereren.
+                  Betaal éénmalig €59 via iDEAL voor <strong>{geselecteerdeVereniging.naam}</strong>, controlejaar <strong>{rapportBoekjaar}</strong>. Daarna kunt u het rapport genereren.
                 </p>
                 {heeftUploadsVoorRapportjaar && (
                   <div style={{ marginBottom: '14px' }}>
