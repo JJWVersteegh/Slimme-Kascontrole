@@ -46,6 +46,7 @@ function tabel(rijen: string[][]): any {
     table: {
       headerRows: 1,
       dontBreakRows: true,
+      keepWithHeaderRows: 1,
       widths: smal.map(s => (s ? 'auto' : '*')),
       body: [
         koppen.map((k, i) => cel(k, i, { bold: true, color: 'white', fillColor: MARINE })),
