@@ -156,10 +156,10 @@ footer a:hover{color:white}
     <div class="text-body">
       <p class="section-label">Waarom VvE kascontrole?</p>
       <h2>De kascontrole is <em>wettelijk verplicht</em> voor uw VvE</h2>
-      <p>Volgens artikel 2:48 van het Burgerlijk Wetboek is elke VvE verplicht een kascommissie in te stellen die de jaarrekening controleert. Deze kascommissie brengt verslag uit op de Algemene Ledenvergadering (ALV).</p>
+      <p>Volgens artikel 2:48 van het Burgerlijk Wetboek (via artikel 5:135) benoemt een VvE jaarlijks een kascommissie van ten minste twee leden, tenzij een accountant de stukken controleert of er een raad van commissarissen is. Deze kascommissie brengt verslag uit op de Algemene Ledenvergadering (ALV).</p>
       <p>In de praktijk zijn kascommissieleden vrijwilligers zonder boekhoudkundige achtergrond. Zij missen vaak de kennis en tijd om een grondige controle uit te voeren. Slimme Kascontrole biedt uitkomst: upload uw bestanden en wij verzorgen het volledige rapport.</p>
       <div class="callout">
-        <strong>Let op:</strong> Een globale of onvolledige kascontrole kan leiden tot een vertekend beeld van de financiën. Met Slimme Kascontrole controleert u élke factuur, élk saldo — zodat u met vertrouwen naar de ALV gaat.
+        <strong>Let op:</strong> Een globale of onvolledige kascontrole kan leiden tot een vertekend beeld van de financiën. Slimme Kascontrole loopt de aangeleverde stukken na en vermeldt wat niet gelezen kon worden, zodat u gericht kunt navragen.
       </div>
       <p>Heeft uw VvE een externe beheerder? Dan heeft u als lid het recht én de plicht te controleren of deze partij uw geld correct beheert. Ons rapport helpt u daarbij.</p>
     </div>
@@ -217,7 +217,7 @@ footer a:hover{color:white}
     <div class="features-grid">
       <div class="feature">
         <h3>Volledige factuurcontrole</h3>
-        <p>Elke factuur en uitgave wordt gecontroleerd op juistheid, volledigheid en autorisatie. Geen steekproeven.</p>
+        <p>De uitgaven in uw stukken worden nagelopen op juistheid en opvallende of dubbele posten.</p>
       </div>
       <div class="feature">
         <h3>Saldocontrole</h3>
@@ -241,7 +241,7 @@ footer a:hover{color:white}
       </div>
       <div class="feature">
         <h3>Fraude signalering</h3>
-        <p>Onrechtmatige onttrekkingen en onregelmatigheden worden opgespoord en gerapporteerd.</p>
+        <p>Opvallende onttrekkingen en onregelmatigheden in de stukken worden gemeld, zodat u ze kunt navragen.</p>
       </div>
     </div>
   </div>
@@ -256,7 +256,7 @@ footer a:hover{color:white}
     <div class="faq-list">
       <div class="faq-item" style="text-align:left">
         <h3>Is kascontrole verplicht voor een VvE?</h3>
-        <p>Ja. Volgens artikel 2:48 van het Burgerlijk Wetboek is elke VvE verplicht een kascommissie te hebben die jaarlijks de jaarrekening controleert. De kascommissie brengt verslag uit op de ALV. Zonder kascontrole is decharge van het bestuur juridisch ongeldig.</p>
+        <p>Ja. Volgens artikel 2:48 van het Burgerlijk Wetboek is elke VvE verplicht een kascommissie te hebben die jaarlijks de jaarrekening controleert. De kascommissie brengt verslag uit op de ALV. Ontbreekt de kascommissie, dan kan het besluit over de jaarrekening worden vernietigd.</p>
       </div>
       <div class="faq-item" style="text-align:left">
         <h3>Wat als onze VvE een externe beheerder heeft?</h3>
@@ -276,7 +276,7 @@ footer a:hover{color:white}
       </div>
       <div class="faq-item" style="text-align:left">
         <h3>Is mijn financiële data veilig?</h3>
-        <p>Ja. Al uw bestanden worden versleuteld opgeslagen op servers binnen de Europese Unie. Wij delen nooit gegevens met derden en werken conform de AVG.</p>
+        <p>Ja. Al uw bestanden worden versleuteld opgeslagen op servers binnen de Europese Unie. Wij verkopen geen gegevens. Voor de analyse verwerkt onze AI-leverancier Anthropic de bestanden, mogelijk buiten de EU.</p>
       </div>
     </div>
   </div>

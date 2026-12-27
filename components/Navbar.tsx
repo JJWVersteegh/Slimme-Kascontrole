@@ -47,11 +47,11 @@ export default function Navbar({ links = publicLinks, rightContent, mobileExtra,
   return (
     <>
       <style>{`
-        .skc-nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,0.97);backdrop-filter:blur(12px);border-bottom:1px solid #e2e8f0;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;box-sizing:border-box;width:100%;max-width:100%;transition:box-shadow 0.3s}
+        .skc-nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,0.97);backdrop-filter:blur(12px);border-bottom:1px solid #e2e8f0;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;box-sizing:border-box;width:100%;max-width:100%;transition:box-shadow 0.3s}
         .skc-nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
-        .skc-nav-logo-icon{background:#2F5BFF;width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-        .skc-nav-links{display:flex;gap:28px;list-style:none;align-items:center;flex-wrap:wrap;margin:0;padding:0}
-        .skc-nav-links a{font-size:0.88rem;font-weight:500;color:#475578;text-decoration:none;transition:color 0.2s;font-family:Outfit,sans-serif}
+        .skc-nav-logo-icon{background:#2F5BFF;width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+        .skc-nav-links{display:flex;gap:28px;list-style:none;align-items:center;flex-wrap:nowrap;white-space:nowrap;margin:0;padding:0}
+        .skc-nav-links a{font-size:0.92rem;font-weight:400;color:#475578;text-decoration:none;transition:color 0.2s;font-family:Outfit,sans-serif}
         .skc-nav-links a:hover{color:#2F5BFF}
         .skc-btn-nav{background:#2F5BFF;color:white!important;padding:9px 20px;border-radius:6px;font-weight:600;transition:background 0.2s!important}
         .skc-btn-nav:hover{background:#2448D8!important}
@@ -65,8 +65,8 @@ export default function Navbar({ links = publicLinks, rightContent, mobileExtra,
         .skc-mobile-menu .skc-mobile-btn{background:#2F5BFF;color:white!important;text-align:center;margin-top:8px;font-weight:700}
         .skc-mobile-menu .skc-mobile-btn-outline{background:white;color:#1B2F6E!important;text-align:center;margin-top:8px;font-weight:700;border:2px solid #C7D6FF}
         .skc-back-mobile{display:none;align-items:center;gap:6px;color:#2F5BFF;font-size:0.88rem;font-weight:600;text-decoration:none;font-family:Outfit,sans-serif;background:#EAF1FF;border:1.5px solid #C7D6FF;padding:7px 14px;border-radius:8px;white-space:nowrap}
-        @media(max-width:900px){.skc-nav{padding:0 20px}.skc-nav-links,.skc-nav-right{display:none!important}.skc-hamburger{display:flex!important}.skc-back-mobile{display:flex!important}}
-        @media(max-width:500px){.skc-nav{padding:0 16px!important}}
+        @media(max-width:1100px){.skc-nav{padding:0 20px}.skc-nav-links,.skc-nav-right{display:none!important}.skc-hamburger{display:flex!important}.skc-back-mobile{display:flex!important}}
+        
       `}</style>
 
       <nav className={`skc-nav ${className}`.trim()}>

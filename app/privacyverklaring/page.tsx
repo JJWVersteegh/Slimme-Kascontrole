@@ -15,7 +15,7 @@ export default function Privacyverklaring() {
       <Navbar links={[{ href: '/', label: '← Terug naar home' }]} />
       <div style={{ maxWidth: '720px', margin: '0 auto', padding: '64px 24px' }}>
         <h1 style={{ fontSize: '2rem', fontWeight: '700', color: '#10204D', marginBottom: '8px' }}>Privacyverklaring</h1>
-        <p style={{ color: '#475578', marginBottom: '40px', fontSize: '0.9rem' }}>Slimme Kascontrole · Vertras B.V. · Versie 1.0 · Mei 2025</p>
+        <p style={{ color: '#475578', marginBottom: '40px', fontSize: '0.9rem' }}>Slimme Kascontrole · Vertras B.V. · Versie 1.1 · December 2026</p>
         {[
           {
             t: '1. Wie zijn wij',
@@ -39,7 +39,7 @@ export default function Privacyverklaring() {
           },
           {
             t: '6. Delen met derden',
-            c: 'Wij delen uw persoonsgegevens nooit met derden voor commerciële doeleinden. Wij maken gebruik van de volgende verwerkers: Supabase (opslag van gegevens, EU), Stripe (betalingsverwerking), Anthropic (AI-verwerking van uw financiële bestanden voor het rapport). Met alle verwerkers hebben wij verwerkersovereenkomsten gesloten.'
+            c: 'Wij delen uw persoonsgegevens nooit met derden voor commerciële doeleinden. Wij maken gebruik van de volgende verwerkers: Supabase (opslag van gegevens, EU), Stripe (betalingsverwerking), Anthropic (AI-verwerking van uw financiële bestanden voor het rapport). Met Supabase, Stripe en Anthropic hebben wij verwerkersovereenkomsten gesloten. Daarnaast gebruiken wij Vercel (hosting van de website), Resend (verzenden van e-mail) en Moneybird (facturatie). Een deel van deze verwerkers kan gegevens buiten de Europese Unie verwerken.'
           },
           {
             t: '7. Uw rechten',

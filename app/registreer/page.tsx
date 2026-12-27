@@ -205,7 +205,7 @@ export default function Registreer() {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '7px', marginBottom: '24px', padding: '14px 16px', background: '#F6F9FF', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
                   {[
                     { tekst: 'Bestanden versleuteld opgeslagen in Europese datacenters' },
-                    { tekst: 'AVG-conform — uw data wordt nooit gedeeld met derden' },
+                    { tekst: 'Uw gegevens worden niet verkocht; alleen onze verwerkers, waaronder de AI-dienst, verwerken ze' },
                     { tekst: 'Alleen gebruikt voor uw kascontrolerapport' },
                   ].map((item, i) => (
                     <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '0.8rem', color: '#475578' }}>

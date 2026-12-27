@@ -143,9 +143,9 @@ footer a:hover{color:#9DB6FF}
       <p>Elke VvE is verplicht jaarlijks een jaarrekening op te stellen en deze te laten controleren door een kascommissie. Dit is vastgelegd in artikel 2:48 van het Burgerlijk Wetboek. De kascommissie controleert of de jaarrekening een juist beeld geeft van de financiële situatie van de VvE.</p>
       <p>De jaarrekening bestaat uit twee delen: de <strong>balans</strong> (bezittingen en schulden) en de <strong>resultatenrekening</strong> (inkomsten en uitgaven). Van elke post op beide overzichten moet worden nagegaan of deze correct is.</p>
       <div class="callout">
-        <strong>Let op:</strong> Zonder een correcte controle van de jaarrekening is de decharge van het bestuur juridisch ongeldig. Dit kan betekenen dat bestuursleden persoonlijk aansprakelijk blijven voor financiële fouten. Een professioneel rapport beschermt iedereen.
+        <strong>Let op:</strong> Het vaststellen van de jaarrekening is nog geen decharge: daarover beslist de vergadering apart. Is er geen kascommissie benoemd, dan kan het besluit over de jaarrekening worden vernietigd.
       </div>
-      <p>Met Slimme Kascontrole controleert u de jaarrekening van uw VvE volledig — elke factuur, elk saldo, alle contracten en abonnementen. Geen steekproeven, maar een <strong>100% volledige controle</strong>.</p>
+      <p>Slimme Kascontrole loopt de stukken na die u aanlevert: saldi, posten, contracten en abonnementen. Hoe completer uw stukken, hoe vollediger de controle.</p>
     </div>
     <div>
       <div style="background:white;border:1px solid #dbe3f5;border-radius:16px;padding:28px;box-shadow:0 24px 60px rgba(47,91,255,.14);font-size:0.86rem;color:#475578;line-height:1.6">
@@ -189,7 +189,7 @@ footer a:hover{color:#9DB6FF}
       <div class="onderdeel">
         <div>
           <h3>Factuurcontrole</h3>
-          <p>Elke betaalde factuur wordt gecontroleerd op juistheid, volledigheid en autorisatie. Zijn de kosten inderdaad voor rekening van de VvE?</p>
+          <p>De betaalde kosten in uw stukken worden nagelopen. Zijn de kosten inderdaad voor rekening van de VvE?</p>
         </div>
       </div>
       <div class="onderdeel">

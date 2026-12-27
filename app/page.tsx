@@ -96,6 +96,11 @@ footer a{color:#9ca3af;text-decoration:none;margin-right:18px}
 
 #video-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:999;align-items:center;justify-content:center;padding:20px}
 
+@media(min-width:901px) and (max-width:1100px){
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+}
 @media(max-width:900px){
   nav{padding:0 20px}
   .nav-links{display:none}
@@ -222,7 +227,7 @@ footer a{color:#9ca3af;text-decoration:none;margin-right:18px}
     <ul class="rows">
       <li><h3>Meerdere jaren vergelijken</h3>Upload eerdere jaren en zie hoe kosten zich ontwikkelen.</li>
       <li><h3>Meerdere verenigingen</h3>Tot 10 verenigingen in één account, elk met een eigen rapport.</li>
-      <li><h3>Vertrouwelijk</h3>Versleuteld, AVG-conform, opgeslagen binnen de EU en nooit gedeeld met derden.</li>
+      <li><h3>Vertrouwelijk</h3>Versleuteld opgeslagen binnen de EU en niet verkocht. Voor de analyse verwerkt onze AI-leverancier Anthropic de bestanden.</li>
     </ul>
   </div>
 </section>
@@ -266,12 +271,12 @@ footer a{color:#9ca3af;text-decoration:none;margin-right:18px}
       <h2>Veelgestelde vragen</h2>
         <details><summary>Hoe snel ontvang ik mijn rapport?</summary><p>Direct na betaling kunt u op "Genereer rapport" klikken. Het rapport wordt automatisch gegenereerd op basis van uw geüploade bestanden.</p></details>
         <details><summary>Welke bestanden kan ik uploaden?</summary><p>PDF, Excel (.xlsx, .xls) en CSV. Exporteer vanuit Twinq, Isabel, Yuki of uw eigen kasboek. Voor VvE's kunt u ook het MJOP (Meerjarenonderhoudsplan) als PDF uploaden — wij analyseren dan ook de geplande onderhoudskosten voor de komende jaren.</p></details>
-        <details><summary>Is mijn financiële data veilig?</summary><p>Ja. Al uw bestanden worden versleuteld opgeslagen op servers binnen de Europese Unie. Wij delen nooit gegevens met derden.</p></details>
+        <details><summary>Is mijn financiële data veilig?</summary><p>Uw bestanden worden versleuteld opgeslagen op servers binnen de Europese Unie. Wij verkopen geen gegevens. Voor de analyse verwerkt onze AI-leverancier Anthropic de bestanden, mogelijk buiten de EU.</p></details>
         <details><summary>Kan ik rapporten van meerdere jaren opslaan?</summary><p>Ja, uw omgeving bewaart alle uploads en rapporten. Zo kunt u eenvoudig vergelijken over de jaren heen.</p></details>
         <details><summary>Wat gebeurt er als ik het MJOP upload?</summary><p>Als u het MJOP uploadt, analyseren wij de geplande werkzaamheden per jaar en de geraamde kosten per onderdeel (dak, lift, gevel, etc.). Wij vergelijken dit met de huidige jaarlijkse dotaties en geven een concreet advies: zijn de reserveringen toereikend, of moet de VvE-bijdrage omhoog? Zo ja, dan staat er in het rapport ook <strong>met hoeveel per jaar per appartement</strong> de bijdrage verhoogd moet worden.</p></details>
         <details><summary>Wat als ik hulp nodig heb?</summary><p>Bel of mail ons gerust. Wij helpen u door het proces en zorgen dat uw rapport er professioneel uitziet.</p></details>
         <details><summary>Werkt Slimme Kascontrole ook voor sportverenigingen?</summary><p>Ja! Slimme Kascontrole is geschikt voor alle Nederlandse verenigingen — VvE's, sportverenigingen, buurtverenigingen en stichtingen. Elke organisatie met een kascommissie kan ons rapport gebruiken voor de ALV.</p></details>
-        <details><summary>Is kascontrole verplicht voor mijn vereniging?</summary><p>Voor VvE's is kascontrole wettelijk verplicht (artikel 2:48 BW). Voor sportverenigingen en stichtingen is het vaak vastgelegd in de statuten. In alle gevallen helpt een professioneel kascontrolerapport uw kascommissie sterk op de ALV te staan.</p></details>
+        <details><summary>Is kascontrole verplicht voor mijn vereniging?</summary><p>Voor VvE's en verenigingen is een kascommissie wettelijk verplicht (artikel 2:48 BW, voor VvE's via artikel 5:135), tenzij een accountant de stukken controleert of er een raad van commissarissen is. Stichtingen hebben die plicht niet, tenzij de statuten dit voorschrijven. In alle gevallen helpt een professioneel kascontrolerapport uw kascommissie sterk op de ALV te staan.</p></details>
     </div>
   </div>
 </section>

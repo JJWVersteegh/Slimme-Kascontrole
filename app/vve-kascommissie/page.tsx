@@ -132,10 +132,10 @@ footer a:hover{color:#9DB6FF}
     <div class="text-body">
       <p class="section-label">Wat is de VvE kascommissie?</p>
       <h2>De kascommissie: <em>waakhond</em> van de VvE financiën</h2>
-      <p>De kascommissie van een VvE is een groep van twee of drie eigenaars die jaarlijks de financiën van de VvE controleert. De kascommissie wordt benoemd tijdens de Algemene Ledenvergadering (ALV) en brengt verslag uit aan diezelfde vergadering.</p>
+      <p>De kascommissie van een VvE is een groep van ten minste twee eigenaars die jaarlijks de financiën van de VvE controleert. De kascommissie wordt benoemd tijdens de Algemene Ledenvergadering (ALV) en brengt verslag uit aan diezelfde vergadering.</p>
       <p>De kascommissie heeft een controlerende en adviserende taak. Ze controleert of de penningmeester en beheerder alles correct hebben geboekt en adviseert de vergadering over het al dan niet verlenen van decharge aan het bestuur.</p>
       <div class="callout">
-        <strong>Wettelijke basis:</strong> De verplichting voor een kascommissie is vastgelegd in artikel 2:48 van het Burgerlijk Wetboek. Zonder een correcte kascontrole is de decharge van het bestuur juridisch ongeldig.
+        <strong>Wettelijke basis:</strong> De verplichting staat in artikel 2:48 van het Burgerlijk Wetboek, dat via artikel 5:135 ook voor VvE's geldt. De commissie bestaat uit ten minste twee leden die niet in het bestuur zitten. Controleert een accountant de stukken of is er een raad van commissarissen, dan is de commissie niet verplicht. Ontbreekt de kascommissie, dan kan het besluit over de jaarrekening worden vernietigd.
       </div>
       <p>In de praktijk zijn kascommissieleden enthousiaste vrijwilligers zonder boekhoudkundige achtergrond. Ze missen vaak de kennis en tijd om een grondige controle uit te voeren. Slimme Kascontrole helpt de kascommissie door het volledige rapport te genereren — u uploadt de stukken, wij stellen het rapport op.</p>
     </div>
@@ -212,7 +212,7 @@ footer a:hover{color:#9DB6FF}
       </div>
       <div class="faq-item" style="text-align:left">
         <h3>Wat kost het rapport?</h3>
-        <p>Eenmalig €59 incl. btw per boekjaar. Geen abonnement, geen verborgen kosten. Een stuk goedkoper dan een extern bureau dat €250 tot €785 vraagt.</p>
+        <p>Eenmalig €59 incl. btw per boekjaar. Geen abonnement, geen verborgen kosten.</p>
       </div>
       <div class="faq-item" style="text-align:left">
         <h3>Kan ik ook het MJOP laten analyseren?</h3>

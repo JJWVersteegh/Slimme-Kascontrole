@@ -190,7 +190,7 @@ footer a:hover{color:#9DB6FF}
     <div style="text-align:center;margin-bottom:48px">
       <p class="section-label">De controle</p>
       <h2>Wat wordt er <em>gecontroleerd</em> bij een VvE kascontrole?</h2>
-      <p class="section-sub" style="margin:0 auto">Een volledige kascontrole gaat verder dan alleen de cijfers. Dit zijn alle punten die Slimme Kascontrole controleert.</p>
+      <p class="section-sub" style="margin:0 auto">Een volledige kascontrole gaat verder dan alleen de cijfers. Dit zijn de punten waar Slimme Kascontrole op let, voor zover uw stukken de informatie bevatten.</p>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:1100px;margin:0 auto">
       <div class="checklist-card">

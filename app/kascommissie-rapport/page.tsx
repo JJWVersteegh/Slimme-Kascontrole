@@ -131,7 +131,7 @@ footer a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem}
       <p>Een kascommissie rapport is het officiële verslag van de kascommissie aan de ledenvergadering. Het beschrijft de bevindingen van de controle van de jaarrekening en geeft een advies over al dan niet verlenen van decharge aan het bestuur.</p>
       <p>In de praktijk worstelen veel kascommissieleden met dit rapport. Hoe ziet het eruit? Wat moet er allemaal in? Slimme Kascontrole neemt u dit werk uit handen — u uploadt de stukken, wij stellen het rapport op.</p>
       <div class="callout">
-        <strong>Wist u dat?</strong> Een onvolledig of onjuist kascommissie rapport kan juridische gevolgen hebben. Als de decharge achteraf ongeldig blijkt, kunnen bestuursleden persoonlijk aansprakelijk worden gesteld. Een professioneel rapport beschermt iedereen.
+        <strong>Wist u dat?</strong> Goedkeuren van de jaarrekening is nog geen decharge van het bestuur: daarover beslist de vergadering apart, op basis van wat haar bekend is gemaakt. Leg uw bevindingen daarom duidelijk vast.
       </div>
     </div>
     <div>
@@ -175,7 +175,7 @@ footer a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem}
       <div class="onderdeel">
         <div>
           <h3>Volledige factuurcontrole</h3>
-          <p>Elke factuur en uitgave wordt gecontroleerd op juistheid en autorisatie. Geen steekproeven.</p>
+          <p>De uitgaven in uw stukken worden nagelopen op juistheid en opvallende of dubbele posten.</p>
         </div>
       </div>
       <div class="onderdeel">

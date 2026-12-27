@@ -117,7 +117,7 @@ footer a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem}
     <div class="breadcrumb"><a href="/">Home</a> › Kascontrole Stichting</div>
     <div class="hero-eyebrow">Voor stichtingen in Nederland</div>
     <h1>Kascontrole voor uw stichting — <em>professioneel rapport</em> voor €59</h1>
-    <p class="hero-sub">Uw stichting is verplicht financiële verantwoording af te leggen. Met Slimme Kascontrole uploadt u de financiële stukken en ontvangt u direct een volledig gecontroleerd kascontrolerapport. Eenmalig €59 incl. btw — geen abonnement.</p>
+    <p class="hero-sub">Als bestuur wilt u financiële verantwoording kunnen afleggen. Met Slimme Kascontrole uploadt u de financiële stukken en ontvangt u direct een volledig gecontroleerd kascontrolerapport. Eenmalig €59 incl. btw — geen abonnement.</p>
     <a href="/registreer" class="btn-primary">Gratis account aanmaken</a>
     <a href="#hoe-het-werkt" class="btn-ghost">Bekijk hoe het werkt →</a>
   </div>
@@ -129,9 +129,9 @@ footer a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem}
       <p class="section-label">Waarom kascontrole voor stichtingen?</p>
       <h2>Financiële transparantie is <em>cruciaal</em> voor uw stichting</h2>
       <p>Stichtingen hebben een bijzondere verantwoordingsplicht. Donateurs, subsidieverstrekkers en andere stakeholders willen zekerheid dat gelden correct worden besteed. Een professioneel kascontrolerapport geeft die zekerheid.</p>
-      <p>Bovendien zijn veel stichtingen verplicht jaarlijks financiële verantwoording af te leggen — aan het bestuur, aan de Kamer van Koophandel of aan subsidieverstrekkers. Slimme Kascontrole helpt u daarbij.</p>
+      <p>Bovendien vragen statuten, donateurs of subsidieverstrekkers vaak om jaarlijkse verantwoording. Slimme Kascontrole helpt u daarbij.</p>
       <div class="callout">
-        <strong>Subsidies en fondsen:</strong> Veel subsidieverstrekkers en fondsen eisen een onafhankelijke kascontrole als voorwaarde voor uitkering. Een professioneel rapport van Slimme Kascontrole voldoet aan deze eis en versterkt uw positie bij aanvragen.
+        <strong>Subsidies en fondsen:</strong> Sommige subsidieverstrekkers en fondsen vragen om een controle of verklaring. Ga na wat zij precies eisen: ons rapport is geen accountantsverklaring.
       </div>
       <p>Of u nu een buurtfonds, culturele stichting, zorginstelling of een andere stichting heeft — Slimme Kascontrole werkt voor elke Nederlandse stichting.</p>
     </div>
@@ -186,7 +186,7 @@ footer a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem}
     <div class="features-grid">
       <div class="feature">
         <h3>Volledige factuurcontrole</h3>
-        <p>Alle facturen en uitgaven worden gecontroleerd op juistheid, volledigheid en autorisatie.</p>
+        <p>De uitgaven in uw stukken worden nagelopen op juistheid en opvallende posten.</p>
       </div>
       <div class="feature">
         <h3>Doelbestedingscontrole</h3>
@@ -219,11 +219,11 @@ footer a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem}
     <div class="faq-list">
       <div class="faq-item" style="text-align:left">
         <h3>Is kascontrole verplicht voor een stichting?</h3>
-        <p>Dit hangt af van de statuten en de omvang van de stichting. Grotere stichtingen (omzet boven €6 miljoen) zijn verplicht een accountantscontrole te laten uitvoeren. Kleinere stichtingen leggen verantwoording af via de statuten of aan subsidieverstrekkers. Slimme Kascontrole is geschikt voor kleinere stichtingen die een professioneel rapport nodig hebben.</p>
+        <p>Dit hangt af van de statuten en de omvang van de stichting. De wet verplicht een stichting niet tot een kascommissie. Grote stichtingen met een onderneming kunnen wel accountantsplichtig zijn. Verder volgt de plicht uit de statuten of uit voorwaarden van subsidieverstrekkers. Slimme Kascontrole is geschikt voor kleinere stichtingen die een professioneel rapport nodig hebben.</p>
       </div>
       <div class="faq-item" style="text-align:left">
         <h3>Kan ik het rapport gebruiken voor een subsidieaanvraag?</h3>
-        <p>Ja. Veel subsidieverstrekkers accepteren een kascontrolerapport als bewijs van financieel beheer. Ons rapport geeft een volledig overzicht van de financiën van uw stichting.</p>
+        <p>U kunt het meesturen als toelichting op uw financieel beheer. Of dat voldoende is, bepaalt de subsidieverstrekker: het is geen accountantsverklaring. Ons rapport geeft een volledig overzicht van de financiën van uw stichting.</p>
       </div>
       <div class="faq-item" style="text-align:left">
         <h3>Welke bestanden heb ik nodig?</h3>

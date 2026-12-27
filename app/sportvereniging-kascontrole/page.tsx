@@ -136,7 +136,7 @@ footer a:hover{color:white}
       <p class="section-label">Waarom kascontrole?</p>
       <h2>Uw kascommissie verdient een <em>professioneel rapport</em></h2>
       <p>Bij de meeste sportverenigingen zijn de kascommissieleden enthousiaste vrijwilligers — geen accountants. Ze missen vaak de tijd en kennis om een grondige controle uit te voeren. Het resultaat: een globale check die meer vragen oproept dan antwoorden geeft op de ledenvergadering.</p>
-      <p>Met Slimme Kascontrole voert u een <strong>volledige controle</strong> uit op alle inkomsten, uitgaven, contracten en abonnementen van uw sportvereniging. Het rapport is direct klaar voor de ledenvergadering.</p>
+      <p>Slimme Kascontrole loopt de inkomsten, uitgaven, contracten en abonnementen in uw stukken na. Het rapport is direct klaar voor de ledenvergadering.</p>
       <div class="callout">
         <strong>Tip voor sportverenigingen:</strong> Veel clubs hebben abonnementen en contracten (sporthal, materialen, verzekeringen) die al jaren doorlopen zonder dat iemand controleert of ze nog actueel en noodzakelijk zijn. Ons rapport signaleert dit automatisch.
       </div>
@@ -193,7 +193,7 @@ footer a:hover{color:white}
     <div class="features-grid">
       <div class="feature">
         <h3>Volledige factuurcontrole</h3>
-        <p>Alle facturen en uitgaven worden gecontroleerd — van sportmateriaal tot accommodatiekosten.</p>
+        <p>De uitgaven in uw stukken worden nagelopen, van sportmateriaal tot accommodatiekosten.</p>
       </div>
       <div class="feature">
         <h3>Contracten & abonnementen</h3>
@@ -227,7 +227,7 @@ footer a:hover{color:white}
     <div class="faq-list">
       <div class="faq-item" style="text-align:left">
         <h3>Is kascontrole verplicht voor een sportvereniging?</h3>
-        <p>In de meeste gevallen wel. De statuten van vrijwel elke sportvereniging verplichten een jaarlijkse kascontrole door een kascommissie. De kascommissie brengt verslag uit op de Algemene Ledenvergadering (ALV). Zonder kascontrole is decharge van het bestuur juridisch ongeldig.</p>
+        <p>Ja. Een vereniging moet volgens artikel 2:48 BW jaarlijks een kascommissie van ten minste twee leden benoemen, tenzij een accountant de stukken controleert of er een raad van commissarissen is. De kascommissie brengt verslag uit op de Algemene Ledenvergadering (ALV). Ontbreekt de kascommissie, dan kan het besluit over de jaarrekening worden vernietigd.</p>
       </div>
       <div class="faq-item" style="text-align:left">
         <h3>Welke bestanden heb ik nodig?</h3>
