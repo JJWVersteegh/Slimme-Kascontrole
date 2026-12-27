@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { meldFout } from '@/lib/meldFout'
+import { createHash } from 'crypto'
 import Anthropic from '@anthropic-ai/sdk'
 
 export const dynamic = 'force-dynamic'
@@ -143,6 +144,9 @@ export async function POST(req: NextRequest) {
     const uploadsOpVolgorde = [...uploads].sort((a, b) => rang(a.boekjaar) - rang(b.boekjaar))
     const uploadBlokken: { boekjaar: string, blok: string }[] = []
 
+    // Exact dezelfde inhoud (vingerafdruk van het bestand) lezen we maar één keer
+    const gelezen = new Map<string, string>()
+
     for (const upload of uploadsOpVolgorde) {
       const bestandenVanUpload: string[] = []
       for (const bestandspad of (upload.bestanden || [])) {
@@ -154,6 +158,14 @@ export async function POST(req: NextRequest) {
           meldNietVolledig(bestandsnaam, 'kon niet worden opgehaald')
           continue
         }
+        const vingerafdruk = createHash('sha256').update(Buffer.from(await data.arrayBuffer())).digest('hex')
+        const eerder = gelezen.get(vingerafdruk)
+        if (eerder) {
+          bestandenVanUpload.push(`  [${bestandsnaam} — exact hetzelfde bestand als ${eerder}, niet nogmaals gelezen. Noem dit in sectie 1.]`)
+          continue
+        }
+        gelezen.set(vingerafdruk, `${zichtbareNaam(bestandsnaam)} (boekjaar ${upload.boekjaar})`)
+
         const extensie = bestandsnaam.split('.').pop()?.toLowerCase() || ''
         try {
           if (['csv', 'txt'].includes(extensie)) {
