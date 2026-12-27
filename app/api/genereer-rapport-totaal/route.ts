@@ -753,7 +753,8 @@ Altijd opnemen. Deze sectie telt niet mee voor het maximum aantal pagina's.
       aiData = await client.beta.messages.stream({
         model: 'claude-sonnet-5-6',
         max_tokens: 32000,
-        output_config: { effort: 'medium' },
+        // Bij veel bestanden telt het denkwerk mee in max_tokens en raakt het rapport afgekapt.
+        output_config: { effort: (uploads?.length || 0) > 40 ? 'low' : 'medium' },
         betas: ['server-side-fallback-2026-07-01'],
         fallbacks: 'default',
         messages: [{ role: 'user', content: [{ type: 'text', text: prompt }, ...binaryBlocks] }],
