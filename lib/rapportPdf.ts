@@ -6,7 +6,7 @@ export type PdfKop = { vereniging: string; boekjaar: string; gegenereerd?: strin
 const DONKER = '#10204D', MARINE = '#1B2F6E', BLAUW = '#2F5BFF', GRIJS = '#64748b'
 
 // Tekens die niet in het lettertype van de PDF zitten
-const schoon = (t: string) => t.replace(/[⚠✓✔✗✘📋️]/gu, '').replace(/ {2,}/g, ' ').trim()
+const schoon = (t: string) => t.replace(/[\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{1F000}-\u{1FAFF}\u{FE0F}]/gu, '').replace(/ {2,}/g, ' ').trim()
 
 function inline(t: string): any[] {
   return schoon(t).split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).filter(Boolean).map(d =>

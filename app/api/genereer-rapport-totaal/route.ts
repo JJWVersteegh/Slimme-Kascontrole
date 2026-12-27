@@ -734,6 +734,7 @@ Alleen adviseren op basis van wat daadwerkelijk geconstateerd is. Geen aanbeveli
 Altijd opnemen. Deze sectie telt niet mee voor het maximum aantal pagina's.
 **Aannames:** som elke "⚠️ Aanname:" uit het rapport op, met de sectie waar hij staat. Geen aannames gedaan → schrijf: "Er zijn geen aannames gedaan."
 **Berekende bedragen:** noem de belangrijkste zelf berekende totalen, verschillen en percentages met de berekening erbij.
+Schrijf alleen dat bedragen samen op een totaal uitkomen als u elke term noemt die u gebruikt, ook aftrekposten, en het tot op de cent klopt. Zet die som volledig uitgeschreven bij de berekende bedragen.
 **Niet te controleren:** wat de kascommissie nog zelf moet opvragen of nakijken.
 
 *De kascommissie*
