@@ -115,19 +115,48 @@ export async function POST(req: NextRequest) {
     let mjopBinaryBytes = 0
     let mjopContent = ''
 
-    for (const upload of uploads) {
+    const MAX_TEKST_PER_BESTAND = 60000
+    const MAX_TEKST_TOTAAL = 300000
+    const MAX_RIJEN_PER_TABBLAD = 2000
+    let tekstBudget = MAX_TEKST_TOTAAL
+    const nietVolledig: string[] = []
+    const zichtbareNaam = (naam: string) => naam.replace(/^\d+-/, '')
+    const meldNietVolledig = (naam: string, reden: string) => nietVolledig.push(`${zichtbareNaam(naam)} (${reden})`)
+    const AFGEBROKEN = '\n  [LET OP: hier afgebroken, de rest van dit bestand is niet gelezen]'
+    const neemTekst = (naam: string, tekst: string) => {
+      const max = Math.min(MAX_TEKST_PER_BESTAND, tekstBudget)
+      const deel = tekst.substring(0, max)
+      tekstBudget -= deel.length
+      if (tekst.length <= max) return deel
+      meldNietVolledig(naam, 'te lang, alleen het eerste deel gelezen')
+      return deel + AFGEBROKEN
+    }
+
+    // Het gekozen boekjaar gaat voor, daarna de eerdere jaren (nieuwste eerst)
+    const gekozenJaar = String(rapport_boekjaar || uploads[uploads.length - 1].boekjaar)
+    const rang = (jaar: string) => {
+      const verschil = Number(gekozenJaar) - Number(jaar)
+      return verschil >= 0 ? verschil : 1000 - verschil
+    }
+    const uploadsOpVolgorde = [...uploads].sort((a, b) => rang(a.boekjaar) - rang(b.boekjaar))
+    const uploadBlokken: { boekjaar: string, blok: string }[] = []
+
+    for (const upload of uploadsOpVolgorde) {
       const bestandenVanUpload: string[] = []
       for (const bestandspad of (upload.bestanden || [])) {
         const { data, error } = await supabase.storage
           .from('kascontrole-bestanden')
           .download(bestandspad)
-        if (error || !data) continue
         const bestandsnaam = bestandspad.split('/').pop() || ''
+        if (error || !data) {
+          meldNietVolledig(bestandsnaam, 'kon niet worden opgehaald')
+          continue
+        }
         const extensie = bestandsnaam.split('.').pop()?.toLowerCase() || ''
         try {
           if (['csv', 'txt'].includes(extensie)) {
             const tekst = await data.text()
-            bestandenVanUpload.push(`  [${bestandsnaam}]\n${tekst.substring(0, 8000)}`)
+            bestandenVanUpload.push(`  [${bestandsnaam}]\n${neemTekst(bestandsnaam, tekst)}`)
           } else if (['xlsx', 'xls', 'xlsm', 'ods'].includes(extensie)) {
             const XLSX = await import('xlsx')
             const buffer = await data.arrayBuffer()
@@ -138,7 +167,8 @@ export async function POST(req: NextRequest) {
               const rows: any[][] = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' })
               const gevuldeRijen = rows.filter((r: any[]) => r.some((cel: any) => cel !== '' && cel !== null && cel !== undefined))
               if (gevuldeRijen.length === 0) continue
-              const rijen = gevuldeRijen.slice(0, 300).map((rij: any[]) =>
+              if (gevuldeRijen.length > MAX_RIJEN_PER_TABBLAD) meldNietVolledig(bestandsnaam, `tabblad ${sheetName}: alleen de eerste ${MAX_RIJEN_PER_TABBLAD} rijen gelezen`)
+              const rijen = gevuldeRijen.slice(0, MAX_RIJEN_PER_TABBLAD).map((rij: any[]) =>
                 rij.map((cel: any) => {
                   if (cel === '' || cel === null || cel === undefined) return ''
                   if (typeof cel === 'number') return Number.isInteger(cel) ? cel.toString() : cel.toFixed(2)
@@ -148,19 +178,21 @@ export async function POST(req: NextRequest) {
               ).join('\n')
               sheetsText.push(`  --- Tabblad: ${sheetName} ---\n${rijen}`)
             }
-            bestandenVanUpload.push(`  [${bestandsnaam} — Excel]\n${sheetsText.join('\n\n').substring(0, 8000)}`)
+            bestandenVanUpload.push(`  [${bestandsnaam} — Excel]\n${neemTekst(bestandsnaam, sheetsText.join('\n\n'))}`)
           } else if (extensie === 'pdf') {
             const buffer = await data.arrayBuffer()
             // Probeer eerst tekst te extraheren (veel efficiënter in tokens dan binary)
             let pdfTekstGeladen = false
             try {
-              const pdfModule = await import('pdf-parse')
+              // Rechtstreeks uit lib: de hoofdimport van pdf-parse start in bundels een testmodus die faalt
+              // @ts-ignore
+              const pdfModule = await import('pdf-parse/lib/pdf-parse.js')
               const pdfParse = pdfModule.default || pdfModule
               const pdfData = await (pdfParse as any)(Buffer.from(buffer))
               const tekst = pdfData.text?.trim()
               if (tekst && tekst.length > 50) {
-                // PDF bevat leesbare tekst — stuur als tekst (max 12000 tekens)
-                bestandenVanUpload.push(`  [${bestandsnaam} — PDF, ${pdfData.numpages} pagina's, tekst geëxtraheerd]\n${tekst.substring(0, 12000)}`)
+                // PDF bevat leesbare tekst — stuur als tekst
+                bestandenVanUpload.push(`  [${bestandsnaam} — PDF, ${pdfData.numpages} pagina's, tekst geëxtraheerd]\n${neemTekst(bestandsnaam, tekst)}`)
                 pdfTekstGeladen = true
               }
             } catch { /* pdf-parse mislukt → fallback naar binary */ }
@@ -173,6 +205,7 @@ export async function POST(req: NextRequest) {
                 totalBinaryBytes += buffer.byteLength
                 bestandenVanUpload.push(`  [${bestandsnaam} — PDF (gescand), bijgevoegd als afbeelding]`)
               } else {
+                meldNietVolledig(bestandsnaam, 'gescande PDF te groot, niet gelezen')
                 bestandenVanUpload.push(`  [${bestandsnaam} — PDF (gescand), ${Math.round(buffer.byteLength / 1024)}KB — te groot om bij te voegen, overgeslagen]`)
               }
             }
@@ -185,41 +218,57 @@ export async function POST(req: NextRequest) {
               totalBinaryBytes += buffer.byteLength
               bestandenVanUpload.push(`  [${bestandsnaam} — afbeelding, bijgevoegd]`)
             } else {
+              meldNietVolledig(bestandsnaam, 'afbeelding te groot, niet gelezen')
               bestandenVanUpload.push(`  [${bestandsnaam} — afbeelding, ${Math.round(buffer.byteLength / 1024)}KB — te groot om bij te voegen, overgeslagen]`)
             }
           } else if (['docx', 'doc'].includes(extensie)) {
             const mammoth = await import('mammoth')
             const buffer = await data.arrayBuffer()
             const result = await mammoth.extractRawText({ arrayBuffer: buffer })
-            const tekst = result.value.trim().substring(0, 8000)
+            const tekst = result.value.trim()
             if (tekst) {
-              bestandenVanUpload.push(`  [${bestandsnaam} — Word document]\n${tekst}`)
+              bestandenVanUpload.push(`  [${bestandsnaam} — Word document]\n${neemTekst(bestandsnaam, tekst)}`)
             } else {
+              meldNietVolledig(bestandsnaam, 'geen tekst gevonden')
               bestandenVanUpload.push(`  [${bestandsnaam} — Word document, geen tekst uitgelezen]`)
             }
           } else if (extensie === 'heic') {
+            meldNietVolledig(bestandsnaam, 'HEIC wordt niet ondersteund')
             bestandenVanUpload.push(`  [${bestandsnaam} — HEIC afbeelding, niet ondersteund — converteer naar JPG of PNG]`)
           } else {
             const buffer = await data.arrayBuffer()
+            meldNietVolledig(bestandsnaam, 'bestandsformaat niet ondersteund')
             bestandenVanUpload.push(`  [${bestandsnaam} — ${extensie.toUpperCase()}, ${Math.round(buffer.byteLength / 1024)}KB — formaat niet ondersteund]`)
           }
         } catch (e: any) {
+          meldNietVolledig(bestandsnaam, 'kon niet worden uitgelezen')
           bestandenVanUpload.push(`  [${bestandsnaam} — kon niet worden uitgelezen: ${e.message}]`)
         }
       }
-      uploadsContent.push(
-        `=== BOEKJAAR ${upload.boekjaar} ===\n` +
-        `Toelichting: ${upload.toelichting || 'Geen'}\n` +
-        `Bestanden:\n${bestandenVanUpload.join('\n')}`
-      )
+      uploadBlokken.push({
+        boekjaar: String(upload.boekjaar),
+        blok:
+          `=== BOEKJAAR ${upload.boekjaar} ===\n` +
+          `Toelichting: ${upload.toelichting || 'Geen'}\n` +
+          `Bestanden:\n${bestandenVanUpload.join('\n')}`
+      })
 
       // Verwerk MJOP-bestanden apart
       for (const mjopPad of (upload.mjop_bestanden || [])) {
         const { data: mjopData, error: mjopError } = await supabase.storage
           .from('kascontrole-bestanden')
           .download(mjopPad)
-        if (mjopError || !mjopData) continue
         const mjopNaam = mjopPad.split('/').pop() || ''
+        if (mjopError || !mjopData) {
+          meldNietVolledig(mjopNaam, 'MJOP kon niet worden opgehaald')
+          continue
+        }
+        const mjopTekst = (tekst: string) => {
+          if (tekst.length <= MAX_TEKST_PER_BESTAND) return tekst
+          meldNietVolledig(mjopNaam, 'MJOP te lang, alleen het eerste deel gelezen')
+          return tekst.substring(0, MAX_TEKST_PER_BESTAND) + AFGEBROKEN
+        }
+
         const mjopExt = mjopNaam.split('.').pop()?.toLowerCase() || ''
         try {
           const mjopBuffer = await mjopData.arrayBuffer()
@@ -234,7 +283,8 @@ export async function POST(req: NextRequest) {
               const rows: any[][] = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' })
               const gevuldeRijen = rows.filter((r: any[]) => r.some((cel: any) => cel !== '' && cel !== null && cel !== undefined))
               if (gevuldeRijen.length === 0) continue
-              const rijen = gevuldeRijen.slice(0, 500).map((rij: any[]) =>
+              if (gevuldeRijen.length > MAX_RIJEN_PER_TABBLAD) meldNietVolledig(mjopNaam, `tabblad ${sheetName}: alleen de eerste ${MAX_RIJEN_PER_TABBLAD} rijen gelezen`)
+              const rijen = gevuldeRijen.slice(0, MAX_RIJEN_PER_TABBLAD).map((rij: any[]) =>
                 rij.map((cel: any) => {
                   if (cel === '' || cel === null || cel === undefined) return ''
                   if (typeof cel === 'number') return Number.isInteger(cel) ? cel.toString() : cel.toFixed(2)
@@ -244,37 +294,42 @@ export async function POST(req: NextRequest) {
               ).join('\n')
               sheetsText.push(`  --- Tabblad: ${sheetName} ---\n${rijen}`)
             }
-            mjopContent += `[${mjopNaam} — Excel MJOP]\n${sheetsText.join('\n\n').substring(0, 20000)}\n\n`
+            mjopContent += `[${mjopNaam} — Excel MJOP]\n${mjopTekst(sheetsText.join('\n\n'))}\n\n`
           } else if (['csv', 'txt'].includes(mjopExt)) {
             // CSV MJOP
             const tekst = new TextDecoder().decode(mjopBuffer)
-            mjopContent += `[${mjopNaam} — CSV MJOP]\n${tekst.substring(0, 20000)}\n\n`
+            mjopContent += `[${mjopNaam} — CSV MJOP]\n${mjopTekst(tekst)}\n\n`
           } else {
             // PDF MJOP (standaard)
             let tekst = ''
             try {
-              const pdfModule = await import('pdf-parse')
+              // @ts-ignore
+              const pdfModule = await import('pdf-parse/lib/pdf-parse.js')
               const pdfParse = pdfModule.default || pdfModule
               const pdfData = await (pdfParse as any)(Buffer.from(mjopBuffer))
               tekst = pdfData.text?.trim() || ''
             } catch { /* tekst extractie mislukt, probeer binary */ }
 
             if (tekst && tekst.length > 50) {
-              mjopContent += `[${mjopNaam} — ${Math.round(mjopBuffer.byteLength / 1024)}KB, tekst geëxtraheerd]\n${tekst.substring(0, 20000)}\n\n`
+              mjopContent += `[${mjopNaam} — ${Math.round(mjopBuffer.byteLength / 1024)}KB, tekst geëxtraheerd]\n${mjopTekst(tekst)}\n\n`
             } else if (mjopBinaryBytes + mjopBuffer.byteLength <= MAX_MJOP_BINARY_BYTES) {
               const base64 = Buffer.from(mjopBuffer).toString('base64')
               binaryBlocks.push({ type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: base64 } })
               mjopBinaryBytes += mjopBuffer.byteLength
               mjopContent += `[${mjopNaam} — PDF bijgevoegd als document voor AI-analyse]\n\n`
             } else {
+              meldNietVolledig(mjopNaam, 'MJOP te groot, niet gelezen')
               mjopContent += `[${mjopNaam} — ${Math.round(mjopBuffer.byteLength / 1024)}KB — bestand te groot (max 4MB). Comprimeer het PDF-bestand en upload opnieuw.]\n\n`
             }
           }
         } catch (e: any) {
-          mjopContent += `[${mjopNaam} — kon niet worden uitgelezen: ${e.message}]\n\n`
+          meldNietVolledig(mjopNaam, 'MJOP kon niet worden uitgelezen')
+          mjopContent +=`[${mjopNaam} — kon niet worden uitgelezen: ${e.message}]\n\n`
         }
       }
     }
+
+    uploadsContent.push(...uploadBlokken.sort((a, b) => a.boekjaar.localeCompare(b.boekjaar)).map(u => u.blok))
 
     const alleBoekjaren = uploads.map(u => u.boekjaar).sort()
     const huidigJaar = rapport_boekjaar || alleBoekjaren[alleBoekjaren.length - 1]
@@ -361,7 +416,7 @@ Als kascontroleur voor een VvE moet je weten welke verplichtingen er gelden. Con
 
 FINANCIEEL & ORGANISATORISCH (wettelijk verplicht):
 - Reservefonds: minimaal 0,5% herbouwwaarde/jaar storten ÓF conform goedgekeurd MJOP (art. 5:126 BW, verplicht per jan 2021). Reservefonds moet op aparte bankrekening op naam VvE staan.
-- MJOP (Meerjarenonderhoudsplan): verplicht, minimaal 10 jaar vooruit, maximaal 5 jaar oud (art. 5:126 BW)
+- MJOP (Meerjarenonderhoudsplan): NIET verplicht als de VvE jaarlijks minimaal 0,5% van de herbouwwaarde reserveert. Alleen als de reservering op een MJOP is gebaseerd, moet dat plan minimaal 10 jaar vooruit kijken en maximaal 5 jaar oud zijn (art. 5:126 BW). Keur het ontbreken van een MJOP dus nooit op zichzelf af; een MJOP opstellen mag wel als aanbeveling.
 - Opstalverzekering: verplicht op basis van modelreglement; herbouwwaarde periodiek controleren
 - WA-verzekering: verplicht voor aansprakelijkheid VvE
 - KvK-inschrijving: verplicht voor actieve VvE
@@ -379,7 +434,7 @@ TECHNISCHE VERPLICHTINGEN (met kosten in begroting/MJOP verwacht):
 
 WAT DE KASCOMMISSIE CONTROLEERT:
 1. Is het reservefonds aanwezig en voldoende gevuld (0,5% herbouwwaarde of conform MJOP)?
-2. Is het MJOP aanwezig, actueel (max 5 jaar oud) en goedgekeurd door ALV?
+2. Als de reservering op een MJOP is gebaseerd: is het actueel (max 5 jaar oud) en goedgekeurd door de ALV?
 3. Is de opstalverzekering actueel en op juiste herbouwwaarde?
 4. Zijn er specifieke voorzieningen/reserveringen voor CLV, lift, brandveiligheid?
 5. Zijn keuringskosten (lift, brandblussers) in de begroting opgenomen?
@@ -604,7 +659,7 @@ Beoordeel per onderstaand onderwerp of de VvE aantoonbaar voldoet op basis van d
 | Verplichting | Status | Toelichting |
 | --- | --- | --- |
 | Reservefonds (0,5% herbouwwaarde of MJOP-conform) | | |
-| MJOP aanwezig en actueel (max. 5 jaar oud) | | |
+| MJOP (alleen vereist als niet 0,5% herbouwwaarde wordt gereserveerd) | | |
 | Opstalverzekering (herbouwwaarde) | | |
 | WA-verzekering VvE | | |
 | Centrale rookgasafvoer (CLV) — keuring/certificering | | |
@@ -642,7 +697,7 @@ Alleen adviseren op basis van wat daadwerkelijk geconstateerd is. Geen aanbeveli
       },
       body: JSON.stringify({
         model: 'claude-sonnet-4-6',
-        max_tokens: 10000,
+        max_tokens: 16000,
         messages: [{
           role: 'user',
           content: [
@@ -660,8 +715,17 @@ Alleen adviseren op basis van wat daadwerkelijk geconstateerd is. Geen aanbeveli
     }
 
     const aiData = await response.json()
-    const rapportTekst = aiData.content?.[0]?.text || ''
+    let rapportTekst: string = aiData.content?.[0]?.text || ''
     if (!rapportTekst) return NextResponse.json({ error: 'Geen rapport ontvangen' }, { status: 500 })
+
+    const meldingen: string[] = []
+    if (aiData.stop_reason === 'max_tokens') {
+      meldingen.push('[AANDACHTSPUNT: Dit rapport is niet volledig: het was te lang en is aan het einde afgebroken. Genereer het opnieuw of neem contact met ons op.]')
+    }
+    if (nietVolledig.length > 0) {
+      meldingen.push(`[AANDACHTSPUNT: Niet alle aangeleverde gegevens zijn gelezen. Controleer deze zelf: ${[...new Set(nietVolledig)].join('; ')}.]`)
+    }
+    if (meldingen.length > 0) rapportTekst = `${meldingen.join('\n\n')}\n\n${rapportTekst}`
 
     // Sla rapport op met vereniging_id
     await supabase.from('rapporten').upsert({
