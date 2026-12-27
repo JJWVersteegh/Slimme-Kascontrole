@@ -62,6 +62,10 @@ export default function MijnOmgeving() {
   const [betaalLoading, setBetaalLoading] = useState(false)
   const [kortingscode, setKortingscode] = useState('')
   const [kortingscodeError, setKortingscodeError] = useState('')
+  const [factuurNaam, setFactuurNaam] = useState('')
+  const [factuurPostcode, setFactuurPostcode] = useState('')
+  const [factuurHuisnummer, setFactuurHuisnummer] = useState('')
+  const [factuurError, setFactuurError] = useState('')
   const [rapportLoading, setRapportLoading] = useState(false)
   const [deleteLoading, setDeleteLoading] = useState<string | null>(null)
   const [files, setFiles] = useState<FileList | null>(null)
@@ -305,9 +309,43 @@ export default function MijnOmgeving() {
     setMjopUploading(false)
   }
 
+  // Naam en adres worden pas bij het betalen gevraagd, omdat ze op de factuur komen.
+  async function bewaarFactuurgegevens() {
+    if (!geselecteerdeVereniging) return false
+    const v = geselecteerdeVereniging
+    const naamOntbreekt = !klant?.naam?.trim()
+    const adresOntbreekt = !(v.adres && v.postcode && v.plaats)
+    if (naamOntbreekt && !factuurNaam.trim()) { setFactuurError('Vul uw naam in.'); return false }
+
+    let adresData: { adres: string; plaats: string; postcode: string } | null = null
+    if (adresOntbreekt) {
+      const pc = factuurPostcode.replace(/\s/g, '').toUpperCase()
+      if (pc.length < 6 || !factuurHuisnummer.trim()) { setFactuurError('Vul de postcode en het huisnummer van de vereniging in.'); return false }
+      const gevonden = await zoekAdresViaPostcode(pc, factuurHuisnummer.trim())
+      if (!gevonden) { setFactuurError('Adres niet gevonden. Controleer de invoer, of vul het adres in via de knop Bewerken bovenaan.'); return false }
+      adresData = { adres: gevonden.adres, plaats: gevonden.plaats, postcode: pc }
+    }
+
+    if (naamOntbreekt) {
+      const { error } = await supabase.from('klanten').update({ naam: factuurNaam.trim() }).eq('user_id', user.id)
+      if (error) { setFactuurError(`Opslaan mislukt: ${error.message}`); return false }
+      setKlant((k: any) => ({ ...k, naam: factuurNaam.trim() }))
+      setProfielForm(p => ({ ...p, naam: factuurNaam.trim() }))
+    }
+    if (adresData) {
+      const { data, error } = await supabase.from('verenigingen').update(adresData).eq('id', v.id).select().single()
+      if (error || !data) { setFactuurError(`Opslaan mislukt: ${error?.message || 'onbekende fout'}`); return false }
+      setVerenigingen(prev => prev.map(x => x.id === data.id ? data : x))
+      setGeselecteerdeVereniging(data)
+    }
+    return true
+  }
+
   async function handleBetaal() {
     if (!geselecteerdeVereniging) return
+    setFactuurError('')
     setBetaalLoading(true)
+    if (!(await bewaarFactuurgegevens())) { setBetaalLoading(false); return }
     setKortingscodeError('')
     try {
       const { data: { session } } = await supabase.auth.getSession()
@@ -815,7 +853,7 @@ async function zoekAdres(pc: string, hn: string) {
                 <input value={verenigingForm.kvk} onChange={e => setVerenigingForm(p => ({ ...p, kvk: e.target.value }))} placeholder="12345678" style={inp} />
               </div>
               <div style={{ marginBottom: '14px' }}>
-                <label style={{ display: 'block', fontWeight: '600', color: '#10204D', marginBottom: '5px', fontSize: '0.84rem' }}>Postcode + huisnummer <span style={{ fontWeight: '400', color: '#94a3b8', fontSize: '0.78rem' }}>(adres wordt automatisch ingevuld)</span></label>
+                <label style={{ display: 'block', fontWeight: '600', color: '#10204D', marginBottom: '5px', fontSize: '0.84rem' }}>Postcode + huisnummer <span style={{ fontWeight: '400', color: '#94a3b8', fontSize: '0.78rem' }}>(mag later; adres wordt automatisch ingevuld)</span></label>
                 <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 2fr) minmax(90px, 1fr)', gap: '8px', marginBottom: '6px', width: '100%', maxWidth: '100%', overflow: 'hidden' }}>
                   <input value={verenigingForm.postcode} onChange={e => setVerenigingForm(p => ({ ...p, postcode: e.target.value }))} onKeyDown={e => e.key === 'Enter' && e.preventDefault()} placeholder="1234 AB" style={inp} />
                   <input value={verenigingHuisnummer} onChange={e => setVerenigingHuisnummer(e.target.value)} onBlur={e => zoekAdres(verenigingForm.postcode, e.target.value)} onKeyDown={e => e.key === 'Enter' && e.preventDefault()} placeholder="Nr" style={inp} />
@@ -955,7 +993,7 @@ async function zoekAdres(pc: string, hn: string) {
 
           {verenigingen.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '34px', color: '#64748b', background: 'white', border: '1px dashed #C7D6FF', borderRadius: '18px' }}>
-              <p style={{ marginTop: 0 }}>Nog geen verenigingen. Voeg uw eerste vereniging toe.</p>
+              <p style={{ marginTop: 0 }}>Voeg uw vereniging toe om te beginnen. Alleen de naam is nodig.</p>
               <button onClick={() => openVerenigingForm()} style={{ background: '#2F5BFF', color: 'white', border: 'none', padding: '12px 22px', borderRadius: '12px', cursor: 'pointer', fontWeight: '700', fontFamily: 'Outfit, sans-serif', marginTop: '8px' }}>
                 + Vereniging toevoegen
               </button>
@@ -1183,6 +1221,21 @@ async function zoekAdres(pc: string, hn: string) {
                     {kortingscodeError && <p style={{ color: '#ef4444', fontSize: '0.78rem', marginTop: '4px' }}>{kortingscodeError}</p>}
                   </div>
                 )}
+                {heeftUploadsVoorRapportjaar && (!klant?.naam?.trim() || !(geselecteerdeVereniging.adres && geselecteerdeVereniging.postcode && geselecteerdeVereniging.plaats)) && (
+                  <div style={{ marginBottom: '14px', padding: '16px', background: '#F6F9FF', border: '1px solid #dbe3f5', borderRadius: '14px', maxWidth: '420px' }}>
+                    <p style={{ margin: '0 0 10px', fontWeight: 700, color: '#10204D', fontSize: '0.88rem' }}>Nog nodig voor uw factuur</p>
+                    {!klant?.naam?.trim() && (
+                      <input value={factuurNaam} onChange={e => { setFactuurNaam(e.target.value); setFactuurError('') }} placeholder="Uw voor- en achternaam" autoComplete="name" style={{ ...inp, marginBottom: '8px' }} />
+                    )}
+                    {!(geselecteerdeVereniging.adres && geselecteerdeVereniging.postcode && geselecteerdeVereniging.plaats) && (
+                      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 2fr) minmax(0, 1fr)', gap: '8px' }}>
+                        <input value={factuurPostcode} onChange={e => { setFactuurPostcode(e.target.value); setFactuurError('') }} placeholder="Postcode vereniging" maxLength={7} style={inp} />
+                        <input value={factuurHuisnummer} onChange={e => { setFactuurHuisnummer(e.target.value); setFactuurError('') }} placeholder="Nr" style={inp} />
+                      </div>
+                    )}
+                  </div>
+                )}
+                {factuurError && <p style={{ color: '#ef4444', fontSize: '0.84rem', marginBottom: '12px', fontWeight: 700 }}>{factuurError}</p>}
                 <button onClick={handleBetaal} disabled={betaalLoading || !heeftUploadsVoorRapportjaar} style={{ background: !heeftUploadsVoorRapportjaar ? '#94a3b8' : '#2F5BFF', color: 'white', padding: '15px 30px', borderRadius: '14px', border: 'none', fontSize: '0.84rem', fontWeight: '700', cursor: !heeftUploadsVoorRapportjaar ? 'not-allowed' : 'pointer', fontFamily: 'Outfit, sans-serif', boxShadow: !heeftUploadsVoorRapportjaar ? 'none' : '0 12px 24px rgba(47,91,255,0.2)' }}>
                   {betaalLoading ? 'Laden...' : !heeftUploadsVoorRapportjaar ? `Upload eerst bestanden voor ${rapportBoekjaar}` : 'Betaal €59 via iDEAL'}
                 </button>
