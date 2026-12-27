@@ -88,8 +88,7 @@ export default function UploadPage() {
           <div style={{ marginBottom: '24px' }}>
             <label style={{ display: 'block', fontWeight: '600', color: '#10204D', marginBottom: '8px' }}>Bestanden</label>
             <div style={{ border: '2px dashed #a8d5bc', borderRadius: '12px', padding: '40px', textAlign: 'center', background: 'white', cursor: 'pointer' }}
-              onClick={() => document.getElementById('fileInput')?.click()}>
-              <div style={{ fontSize: '2rem', marginBottom: '8px' }}>📁</div>
+              onClick={() => document.getElementById('fileInput')?.click()}>
               <p style={{ color: '#475578', marginBottom: '4px' }}>Klik om bestanden te selecteren</p>
               <p style={{ fontSize: '0.8rem', color: '#999' }}>PDF, Excel, CSV, afbeeldingen – max 50MB per bestand</p>
               {files && <p style={{ marginTop: '12px', color: '#1e7a55', fontWeight: '600' }}>{files.length} bestand(en) geselecteerd</p>}
@@ -123,7 +122,7 @@ export default function UploadPage() {
             disabled={loading}
             style={{ width: '100%', padding: '16px', background: '#10204D', color: 'white', border: 'none', borderRadius: '8px', fontSize: '1rem', fontWeight: '700', cursor: loading ? 'not-allowed' : 'pointer' }}
           >
-            {loading ? 'Uploaden...' : '📤 Bestanden uploaden'}
+            {loading ? 'Uploaden...' : 'Bestanden uploaden'}
           </button>
         </form>
       </div>

@@ -141,8 +141,7 @@ export default function ResetWachtwoord() {
             )}
           </div>
         ) : (
-          <div style={{ background: 'white', borderRadius: '16px', padding: '32px', boxShadow: '0 4px 24px rgba(0,0,0,0.08)', border: '1px solid #e2e8f0', textAlign: 'center' }}>
-            <div style={{ fontSize: '3rem', marginBottom: '16px' }}>✅</div>
+          <div style={{ background: 'white', borderRadius: '16px', padding: '32px', boxShadow: '0 4px 24px rgba(0,0,0,0.08)', border: '1px solid #e2e8f0', textAlign: 'center' }}>
             <p style={{ color: '#475578', fontSize: '0.95rem' }}>U wordt automatisch doorgestuurd...</p>
           </div>
         )}

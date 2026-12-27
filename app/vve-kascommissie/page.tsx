@@ -61,8 +61,7 @@ h2 em{font-style:normal;color:#2F5BFF}
 .callout{background:#EAF1FF;border-left:4px solid #2F5BFF;border-radius:0 10px 10px 0;padding:18px 22px;margin:20px 0;font-size:0.88rem;color:#1B2F6E;line-height:1.7}
 .text-body p{font-size:0.93rem;color:#475578;line-height:1.8;margin-bottom:16px}
 .taken-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1100px;margin:0 auto}
-.taak{background:white;border-radius:12px;padding:24px;border:1px solid #e2e8f0}
-.taak-icon{font-size:1.8rem;margin-bottom:12px}
+.taak{background:white;border-radius:12px;padding:24px;border:1px solid #e2e8f0;border-top:3px solid #2F5BFF}
 .taak h3{font-size:0.95rem;font-weight:700;color:#10204D;margin-bottom:8px}
 .taak p{font-size:0.83rem;color:#475578;line-height:1.6}
 .faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
@@ -119,7 +118,7 @@ footer a:hover{color:#9DB6FF}
 <section class="hero">
   <div class="hero-content">
     <div class="breadcrumb"><a href="/">Home</a> › VvE Kascommissie</div>
-    <div class="hero-eyebrow">✦ Alles over de VvE kascommissie</div>
+    <div class="hero-eyebrow">Alles over de VvE kascommissie</div>
     <h1>De VvE kascommissie — <em>taken, rechten en plichten</em></h1>
     <p class="hero-sub">Wat doet de kascommissie van een VvE precies? Wie mag er lid van zijn? En hoe maakt u als kascommissielid een professioneel rapport voor de ALV? Alles wat u moet weten over de VvE kascommissie.</p>
     <a href="/registreer" class="btn-primary">Direct rapport aanvragen voor €59</a>
@@ -141,7 +140,13 @@ footer a:hover{color:#9DB6FF}
       <p>In de praktijk zijn kascommissieleden enthousiaste vrijwilligers zonder boekhoudkundige achtergrond. Ze missen vaak de kennis en tijd om een grondige controle uit te voeren. Slimme Kascontrole helpt de kascommissie door het volledige rapport te genereren — u uploadt de stukken, wij stellen het rapport op.</p>
     </div>
     <div>
-      <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=80" alt="VvE kascommissie vergadering" style="border-radius:16px;width:100%;height:400px;object-fit:cover;box-shadow:0 16px 48px rgba(0,0,0,0.1)"/>
+      <div style="background:white;border:1px solid #dbe3f5;border-radius:16px;padding:28px;box-shadow:0 24px 60px rgba(47,91,255,.14);font-size:0.86rem;color:#475578;line-height:1.6">
+          <div style="border-bottom:2px solid #10204D;padding-bottom:10px;margin-bottom:6px;color:#10204D"><strong style="display:block">Kascommissierapport</strong>VvE De Zonnehoek · Boekjaar 2025</div>
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e2e8f0"><span>Banksaldi sluiten aan op de boekhouding</span><strong style="color:#166534">Akkoord</strong></div>
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e2e8f0"><span>Tuinonderhoud: € 412,50 tegen € 3.200,00 begroot</span><strong style="color:#92400e">Bespreken</strong></div>
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0"><span>Openstaande vordering van € 1.084,20</span><strong style="color:#92400e">Bespreken</strong></div>
+          <div style="font-size:0.78rem;margin-top:10px">Uit het voorbeeldrapport, met fictieve gegevens</div>
+        </div>
     </div>
   </div>
 </section>
@@ -155,33 +160,27 @@ footer a:hover{color:#9DB6FF}
       <p class="section-sub" style="margin:0 auto">De kascommissie heeft een breed takenpakket dat verder gaat dan alleen de cijfers controleren.</p>
     </div>
     <div class="taken-grid">
-      <div class="taak">
-        <div class="taak-icon">🔍</div>
+      <div class="taak">
         <h3>Jaarrekening controleren</h3>
         <p>De kascommissie controleert of de jaarrekening een juist beeld geeft van de financiële situatie van de VvE — balans, resultatenrekening en toelichting.</p>
       </div>
-      <div class="taak">
-        <div class="taak-icon">🏦</div>
+      <div class="taak">
         <h3>Banksaldi controleren</h3>
         <p>Aansluiting van alle bankrekeningen met de boekhouding. Zijn er afwijkingen? Kloppen de beginbalans en eindbalans?</p>
       </div>
-      <div class="taak">
-        <div class="taak-icon">📄</div>
+      <div class="taak">
         <h3>Facturen beoordelen</h3>
         <p>Zijn alle kosten inderdaad voor rekening van de VvE? Zijn facturen goedgekeurd door bevoegde personen? Zijn er dubbele betalingen?</p>
       </div>
-      <div class="taak">
-        <div class="taak-icon">📋</div>
+      <div class="taak">
         <h3>Contracten & abonnementen</h3>
         <p>Zijn alle lopende contracten nog actueel? Verlopen verzekeringen of onderhoudscontracten binnenkort? Worden abonnementen nog gebruikt?</p>
       </div>
-      <div class="taak">
-        <div class="taak-icon">🏗️</div>
+      <div class="taak">
         <h3>Reservefonds en MJOP bewaken</h3>
         <p>Is het reservefonds conform de wettelijke vereisten opgebouwd? Upload ook het MJOP — wij analyseren de geplande onderhoudskosten per jaar en beoordelen of de huidige VvE-bijdrage toereikend is voor het geplande groot onderhoud.</p>
       </div>
-      <div class="taak">
-        <div class="taak-icon">📊</div>
+      <div class="taak">
         <h3>Verslag uitbrengen</h3>
         <p>De kascommissie brengt verslag uit aan de ALV en adviseert over het verlenen of weigeren van decharge aan het bestuur.</p>
       </div>

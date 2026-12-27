@@ -92,8 +92,7 @@ export default function Registreer() {
             </p>
           </div>
         ) : (
-          <div style={{ background: 'white', borderRadius: '16px', padding: '32px', boxShadow: '0 4px 24px rgba(13,61,46,0.08)', textAlign: 'center' }}>
-            <div style={{ fontSize: '3rem', marginBottom: '16px' }}>📧</div>
+          <div style={{ background: 'white', borderRadius: '16px', padding: '32px', boxShadow: '0 4px 24px rgba(13,61,46,0.08)', textAlign: 'center' }}>
             <p style={{ color: '#475578', marginBottom: '24px', fontSize: '0.95rem' }}>Controleer ook uw spammap als u de e-mail niet ziet.</p>
             <button
               onClick={() => { setVerzonden(false); setEmail('') }}

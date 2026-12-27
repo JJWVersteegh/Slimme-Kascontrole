@@ -46,15 +46,13 @@ export default function BronnenOverzicht() {
             <span style={{ color: '#2F5BFF', fontSize: '0.85rem', fontWeight: '600' }}>Bekijk handleiding →</span>
           </a>
 
-          <a href="/bronnen/isabel-yuki" className="bron-card" style={{ background: 'white', borderRadius: '16px', padding: '32px 24px', border: '1px solid #e2e8f0', textDecoration: 'none', color: 'inherit', display: 'block' }}>
-            <div style={{ height: '48px', display: 'flex', alignItems: 'center', marginBottom: '16px', fontSize: '2rem' }}>💼</div>
+          <a href="/bronnen/isabel-yuki" className="bron-card" style={{ background: 'white', borderRadius: '16px', padding: '32px 24px', border: '1px solid #e2e8f0', textDecoration: 'none', color: 'inherit', display: 'block' }}>
             <h2 style={{ fontWeight: '700', color: '#10204D', fontSize: '1rem', marginBottom: '8px' }}>Isabel / Yuki</h2>
             <p style={{ color: '#475578', fontSize: '0.85rem', lineHeight: 1.6, marginBottom: '16px' }}>Exporteer uw jaarrekening, balans en bankafschriften uit Isabel of Yuki.</p>
             <span style={{ color: '#2F5BFF', fontSize: '0.85rem', fontWeight: '600' }}>Bekijk handleiding →</span>
           </a>
 
-          <a href="/bronnen/eigen-excel" className="bron-card" style={{ background: 'white', borderRadius: '16px', padding: '32px 24px', border: '1px solid #e2e8f0', textDecoration: 'none', color: 'inherit', display: 'block' }}>
-            <div style={{ height: '48px', display: 'flex', alignItems: 'center', marginBottom: '16px', fontSize: '2rem' }}>📁</div>
+          <a href="/bronnen/eigen-excel" className="bron-card" style={{ background: 'white', borderRadius: '16px', padding: '32px 24px', border: '1px solid #e2e8f0', textDecoration: 'none', color: 'inherit', display: 'block' }}>
             <h2 style={{ fontWeight: '700', color: '#10204D', fontSize: '1rem', marginBottom: '8px' }}>Eigen Excel</h2>
             <p style={{ color: '#475578', fontSize: '0.85rem', lineHeight: 1.6, marginBottom: '16px' }}>Werkt u met een eigen kasboek of Excel? Hier leest u hoe u dit aanlevert.</p>
             <span style={{ color: '#2F5BFF', fontSize: '0.85rem', fontWeight: '600' }}>Bekijk handleiding →</span>
@@ -64,7 +62,7 @@ export default function BronnenOverzicht() {
 
         {/* Info blok */}
         <div style={{ background: '#EAF1FF', borderRadius: '16px', padding: '28px', border: '1px solid #C7D6FF' }}>
-          <h3 style={{ fontWeight: '700', color: '#1B2F6E', fontSize: '1rem', marginBottom: '8px' }}>💡 Tip: verzamel altijd meerdere jaren</h3>
+          <h3 style={{ fontWeight: '700', color: '#1B2F6E', fontSize: '1rem', marginBottom: '8px' }}>Tip: verzamel altijd meerdere jaren</h3>
           <p style={{ color: '#475578', fontSize: '0.88rem', lineHeight: 1.7 }}>
             Voor een trendanalyse kunt u bestanden van meerdere jaren uploaden. Het rapport richt zich op het door u gekozen boekjaar, maar voorgaande jaren helpen om patronen te herkennen — zoals kosten die elk jaar stijgen of een debiteur die al jaren niet betaalt.
           </p>

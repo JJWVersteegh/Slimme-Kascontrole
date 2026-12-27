@@ -66,8 +66,7 @@ h2 em{font-style:normal;color:#2F5BFF}
 .step-card h3{font-size:1rem;font-weight:700;color:#10204D;margin-bottom:8px}
 .step-card p{font-size:0.85rem;color:#475578;line-height:1.6}
 .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1100px;margin:0 auto}
-.feature{background:#F6F9FF;border-radius:12px;padding:24px;border:1px solid #e2e8f0}
-.feature-icon{font-size:1.8rem;margin-bottom:12px}
+.feature{background:#F6F9FF;border-radius:12px;padding:24px;border:1px solid #e2e8f0;border-top:3px solid #2F5BFF}
 .feature h3{font-size:0.95rem;font-weight:700;color:#10204D;margin-bottom:6px}
 .feature p{font-size:0.83rem;color:#475578;line-height:1.6}
 .faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
@@ -123,7 +122,7 @@ footer a:hover{color:white}
 <section class="hero">
   <div class="hero-content">
     <div class="breadcrumb"><a href="/">Home</a> › Kascontrole Sportvereniging</div>
-    <div class="hero-eyebrow">⚽ Voor elke sportvereniging in Nederland</div>
+    <div class="hero-eyebrow">Voor elke sportvereniging in Nederland</div>
     <h1>Kascontrole voor uw sportvereniging — <em>in minuten klaar</em> voor €59</h1>
     <p class="hero-sub">Uw kascommissie heeft een professioneel rapport nodig voor de ledenvergadering. Met Slimme Kascontrole uploadt u de financiële stukken van uw club en ontvangt u direct een volledig gecontroleerd kascontrolerapport. Eenmalig €59 incl. btw — geen abonnement.</p>
     <a href="/registreer" class="btn-primary">Gratis account aanmaken</a>
@@ -144,7 +143,13 @@ footer a:hover{color:white}
       <p>Of u nu een voetbalclub, tennisvereniging, zwemclub of een andere sportvereniging bent — Slimme Kascontrole werkt voor elke Nederlandse sportvereniging.</p>
     </div>
     <div>
-      <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80" alt="Kascontrole sportvereniging" style="border-radius:16px;width:100%;height:400px;object-fit:cover;box-shadow:0 16px 48px rgba(0,0,0,0.1)"/>
+      <div style="background:white;border:1px solid #dbe3f5;border-radius:16px;padding:28px;box-shadow:0 24px 60px rgba(47,91,255,.14);font-size:0.86rem;color:#475578;line-height:1.6">
+          <div style="border-bottom:2px solid #10204D;padding-bottom:10px;margin-bottom:6px;color:#10204D"><strong style="display:block">Kascommissierapport</strong>VvE De Zonnehoek · Boekjaar 2025</div>
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e2e8f0"><span>Banksaldi sluiten aan op de boekhouding</span><strong style="color:#166534">Akkoord</strong></div>
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e2e8f0"><span>Tuinonderhoud: € 412,50 tegen € 3.200,00 begroot</span><strong style="color:#92400e">Bespreken</strong></div>
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0"><span>Openstaande vordering van € 1.084,20</span><strong style="color:#92400e">Bespreken</strong></div>
+          <div style="font-size:0.78rem;margin-top:10px">Uit het voorbeeldrapport, met fictieve gegevens</div>
+        </div>
     </div>
   </div>
 </section>
@@ -186,33 +191,27 @@ footer a:hover{color:white}
       <h2>Wat controleert Slimme Kascontrole <em>voor uw sportvereniging</em>?</h2>
     </div>
     <div class="features-grid">
-      <div class="feature">
-        <div class="feature-icon">🔍</div>
+      <div class="feature">
         <h3>Volledige factuurcontrole</h3>
         <p>Alle facturen en uitgaven worden gecontroleerd — van sportmateriaal tot accommodatiekosten.</p>
       </div>
-      <div class="feature">
-        <div class="feature-icon">📋</div>
+      <div class="feature">
         <h3>Contracten & abonnementen</h3>
         <p>Zijn alle contracten (sporthal, materialen) nog actueel? Verlopen ze binnenkort? Worden alle abonnementen nog gebruikt?</p>
       </div>
-      <div class="feature">
-        <div class="feature-icon">🛡️</div>
+      <div class="feature">
         <h3>Verzekeringen</h3>
         <p>Is de aansprakelijkheidsverzekering en wedstrijdverzekering nog actueel en voldoende gedekt?</p>
       </div>
-      <div class="feature">
-        <div class="feature-icon">👥</div>
+      <div class="feature">
         <h3>Contributie-inkomsten</h3>
         <p>Zijn alle contributiebetalingen ontvangen? Wie heeft er nog niet betaald? Klopt het ledenbestand met de inkomsten?</p>
       </div>
-      <div class="feature">
-        <div class="feature-icon">📊</div>
+      <div class="feature">
         <h3>Trendanalyse meerdere jaren</h3>
         <p>Vergelijking met voorgaande boekjaren geeft inzicht in de financiële ontwikkeling van uw club.</p>
       </div>
-      <div class="feature">
-        <div class="feature-icon">📄</div>
+      <div class="feature">
         <h3>ALV-klaar rapport</h3>
         <p>Het rapport is direct inzetbaar op uw ledenvergadering. Professionele opmaak met duidelijke conclusies.</p>
       </div>

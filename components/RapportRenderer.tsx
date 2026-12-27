@@ -120,7 +120,7 @@ export function RapportRenderer({ tekst }: { tekst: string }) {
     if (trimmed.includes('[KRITISCH]') || (trimmed.toUpperCase().startsWith('KRITISCH') && trimmed.includes('—'))) {
       elements.push(
         <div key={k()} className='rapport-box' style={{ background: '#fef2f2', border: '1px solid #fca5a5', borderLeft: '4px solid #dc2626', borderRadius: '0 8px 8px 0', padding: '16px 20px', margin: '16px 0' }}>
-          <div style={{ fontWeight: '700', color: '#dc2626', marginBottom: '6px', fontSize: '0.9rem' }}>🚨 Kritisch — vereist actie vóór goedkeuring</div>
+          <div style={{ fontWeight: '700', color: '#dc2626', marginBottom: '6px', fontSize: '0.9rem' }}>Kritisch — vereist actie vóór goedkeuring</div>
           <div style={{ fontSize: '0.88rem', color: '#10204D' }} dangerouslySetInnerHTML={{ __html: formatInline(trimmed.replace(/\[KRITISCH\]/gi, '').trim()) }} />
         </div>
       )
@@ -132,7 +132,7 @@ export function RapportRenderer({ tekst }: { tekst: string }) {
       const text = trimmed.replace(/\[AANDACHTSPUNT:/gi, '').replace(/\[AANDACHT\]/gi, '').replace(/\]/, '').trim()
       elements.push(
         <div key={k()} className='rapport-box' style={{ background: '#fffbeb', border: '1px solid #fcd34d', borderLeft: '4px solid #f59e0b', borderRadius: '0 8px 8px 0', padding: '16px 20px', margin: '12px 0' }}>
-          <div style={{ fontWeight: '700', color: '#92400e', marginBottom: '6px', fontSize: '0.9rem' }}>⚠️ Aandachtspunt</div>
+          <div style={{ fontWeight: '700', color: '#92400e', marginBottom: '6px', fontSize: '0.9rem' }}>Aandachtspunt</div>
           <div style={{ fontSize: '0.88rem', color: '#10204D' }} dangerouslySetInnerHTML={{ __html: formatInline(text) }} />
         </div>
       )
@@ -154,7 +154,7 @@ export function RapportRenderer({ tekst }: { tekst: string }) {
     if (trimmed.startsWith('📋') || trimmed.startsWith('[ADVIES]') || (trimmed.toUpperCase().startsWith('ADVIES') && trimmed.includes('KASCOMMISSIE'))) {
       elements.push(
         <div key={k()} className='rapport-box' style={{ background: '#EAF1FF', border: '2px solid #2F5BFF', borderRadius: '8px', padding: '18px 22px', margin: '20px 0' }}>
-          <div style={{ fontWeight: '700', color: '#2448D8', fontSize: '0.95rem', marginBottom: '8px' }}>📋 Advies kascommissie</div>
+          <div style={{ fontWeight: '700', color: '#2448D8', fontSize: '0.95rem', marginBottom: '8px' }}>Advies kascommissie</div>
           <div style={{ fontSize: '0.9rem', color: '#10204D', lineHeight: 1.7 }} dangerouslySetInnerHTML={{ __html: formatInline(trimmed.replace(/^📋\s*/, '').replace(/^\[ADVIES\]\s*/i, '')) }} />
         </div>
       )

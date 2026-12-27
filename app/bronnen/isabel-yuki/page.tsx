@@ -26,8 +26,7 @@ export default function IsabelYukiBron() {
 
       <div style={{ maxWidth: '860px', margin: '0 auto', padding: '64px 24px' }}>
 
-        {/* Header */}
-        <div style={{ fontSize: '2rem', marginBottom: '12px' }}>💼</div>
+        {/* Header */}
         <h1 style={{ fontFamily: 'Outfit, sans-serif', fontSize: '2.2rem', fontWeight: '700', color: '#10204D', marginBottom: '12px' }}>Bestanden exporteren uit Isabel / Yuki</h1>
         <p style={{ color: '#475578', fontSize: '1rem', lineHeight: 1.7, marginBottom: '48px', maxWidth: '640px' }}>
           Isabel en Yuki zijn populaire boekhoudpakketten voor Nederlandse verenigingen en VvE's. Hieronder leggen we uit welke exports u nodig heeft en hoe u ze downloadt.
@@ -35,7 +34,7 @@ export default function IsabelYukiBron() {
 
         {/* Tabs Isabel vs Yuki */}
         <div style={{ background: '#EAF1FF', borderRadius: '16px', padding: '28px', marginBottom: '40px', border: '1px solid #C7D6FF' }}>
-          <h2 style={{ fontWeight: '700', color: '#1B2F6E', fontSize: '1rem', marginBottom: '16px' }}>📋 Wat heeft u nodig?</h2>
+          <h2 style={{ fontWeight: '700', color: '#1B2F6E', fontSize: '1rem', marginBottom: '16px' }}>Wat heeft u nodig?</h2>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
             {[
               '✓ Jaarrekening / resultatenrekening',
@@ -168,13 +167,13 @@ export default function IsabelYukiBron() {
         {/* Mappen tip */}
         <div style={{ background: '#fefce8', borderRadius: '12px', padding: '20px', margin: '32px 0', border: '1px solid #fde68a' }}>
           <p style={{ fontSize: '0.88rem', color: '#78350f', margin: '0 0 10px', lineHeight: 1.6 }}>
-            <strong>📂 Tip: organiseer uw bestanden per boekjaar</strong>
+            <strong>Tip: organiseer uw bestanden per boekjaar</strong>
           </p>
           <p style={{ fontSize: '0.88rem', color: '#78350f', margin: '0 0 10px', lineHeight: 1.6 }}>
             Maak op uw computer een aparte map per boekjaar en sla alle gedownloade bestanden daarin op. Zo weet u precies welke bestanden bij welk jaar horen bij het uploaden.
           </p>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-            {['📁 2023', '📁 2024', '📁 2025'].map((map, i) => (
+            {['2023', '2024', '2025'].map((map, i) => (
               <div key={i} style={{ background: '#fef9c3', border: '1px solid #fde68a', borderRadius: '6px', padding: '6px 14px', fontSize: '0.83rem', fontFamily: 'monospace', color: '#78350f' }}>{map}</div>
             ))}
           </div>

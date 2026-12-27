@@ -61,8 +61,7 @@ h2 em{font-style:normal;color:#2F5BFF}
 .callout{background:#EAF1FF;border-left:4px solid #2F5BFF;border-radius:0 10px 10px 0;padding:18px 22px;margin:20px 0;font-size:0.88rem;color:#1B2F6E;line-height:1.7}
 .text-body p{font-size:0.93rem;color:#475578;line-height:1.8;margin-bottom:16px}
 .onderdelen-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:1100px;margin:0 auto}
-.onderdeel{background:#F6F9FF;border-radius:12px;padding:24px;border:1px solid #e2e8f0;display:flex;gap:16px}
-.onderdeel-icon{font-size:1.5rem;flex-shrink:0}
+.onderdeel{background:#F6F9FF;border-radius:12px;padding:24px;border:1px solid #e2e8f0;display:flex;gap:16px;border-top:3px solid #2F5BFF}
 .onderdeel h3{font-size:0.92rem;font-weight:700;color:#10204D;margin-bottom:6px}
 .onderdeel p{font-size:0.82rem;color:#475578;line-height:1.6}
 .stappenplan{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:0}
@@ -127,7 +126,7 @@ footer a:hover{color:#9DB6FF}
 <section class="hero">
   <div class="hero-content">
     <div class="breadcrumb"><a href="/">Home</a> › Controle Jaarrekening VvE</div>
-    <div class="hero-eyebrow">✦ Wettelijk verplicht voor elke VvE</div>
+    <div class="hero-eyebrow">Wettelijk verplicht voor elke VvE</div>
     <h1>Controle jaarrekening VvE — <em>volledig en professioneel</em> voor €59</h1>
     <p class="hero-sub">De jaarrekening van uw VvE moet jaarlijks worden gecontroleerd. Met Slimme Kascontrole uploadt u de financiële stukken en ontvangt u direct een volledig gecontroleerd rapport — klaar voor de ALV. Eenmalig €59 incl. btw.</p>
     <a href="/registreer" class="btn-primary">Direct starten voor €59</a>
@@ -149,7 +148,13 @@ footer a:hover{color:#9DB6FF}
       <p>Met Slimme Kascontrole controleert u de jaarrekening van uw VvE volledig — elke factuur, elk saldo, alle contracten en abonnementen. Geen steekproeven, maar een <strong>100% volledige controle</strong>.</p>
     </div>
     <div>
-      <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&q=80" alt="Controle jaarrekening VvE" style="border-radius:16px;width:100%;height:400px;object-fit:cover;box-shadow:0 16px 48px rgba(0,0,0,0.1)"/>
+      <div style="background:white;border:1px solid #dbe3f5;border-radius:16px;padding:28px;box-shadow:0 24px 60px rgba(47,91,255,.14);font-size:0.86rem;color:#475578;line-height:1.6">
+          <div style="border-bottom:2px solid #10204D;padding-bottom:10px;margin-bottom:6px;color:#10204D"><strong style="display:block">Kascommissierapport</strong>VvE De Zonnehoek · Boekjaar 2025</div>
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e2e8f0"><span>Banksaldi sluiten aan op de boekhouding</span><strong style="color:#166534">Akkoord</strong></div>
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e2e8f0"><span>Tuinonderhoud: € 412,50 tegen € 3.200,00 begroot</span><strong style="color:#92400e">Bespreken</strong></div>
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0"><span>Openstaande vordering van € 1.084,20</span><strong style="color:#92400e">Bespreken</strong></div>
+          <div style="font-size:0.78rem;margin-top:10px">Uit het voorbeeldrapport, met fictieve gegevens</div>
+        </div>
     </div>
   </div>
 </section>
@@ -163,43 +168,37 @@ footer a:hover{color:#9DB6FF}
       <p class="section-sub" style="margin:0 auto">Een volledige controle van de VvE jaarrekening omvat al deze onderdelen.</p>
     </div>
     <div class="onderdelen-grid">
-      <div class="onderdeel">
-        <div class="onderdeel-icon">💰</div>
+      <div class="onderdeel">
         <div>
           <h3>Balanscontrole</h3>
           <p>Aansluiting van alle bankrekeningen en balansposten. Klopt het eindsaldo met de bankafschriften? Zijn alle bezittingen en schulden correct opgenomen?</p>
         </div>
       </div>
-      <div class="onderdeel">
-        <div class="onderdeel-icon">📊</div>
+      <div class="onderdeel">
         <div>
           <h3>Resultatenrekening</h3>
           <p>Zijn alle inkomsten volledig verantwoord? Kloppen alle uitgaven? Vergelijking van werkelijke cijfers met de begroting.</p>
         </div>
       </div>
-      <div class="onderdeel">
-        <div class="onderdeel-icon">🏦</div>
+      <div class="onderdeel">
         <div>
           <h3>Reservefonds</h3>
           <p>Is het reservefonds conform de wettelijke vereisten en het MJOP opgebouwd? Hebben onttrekkingen plaatsgevonden conform vergaderbesluiten?</p>
         </div>
       </div>
-      <div class="onderdeel">
-        <div class="onderdeel-icon">🔍</div>
+      <div class="onderdeel">
         <div>
           <h3>Factuurcontrole</h3>
           <p>Elke betaalde factuur wordt gecontroleerd op juistheid, volledigheid en autorisatie. Zijn de kosten inderdaad voor rekening van de VvE?</p>
         </div>
       </div>
-      <div class="onderdeel">
-        <div class="onderdeel-icon">👥</div>
+      <div class="onderdeel">
         <div>
           <h3>Eigenaarssaldi</h3>
           <p>Overzicht van alle openstaande vorderingen op eigenaars. Wie heeft zijn bijdrage nog niet betaald? Zijn er meerjarige achterstanden?</p>
         </div>
       </div>
-      <div class="onderdeel">
-        <div class="onderdeel-icon">📋</div>
+      <div class="onderdeel">
         <div>
           <h3>Contracten & abonnementen</h3>
           <p>Zijn alle lopende contracten nog actueel? Verlopen verzekeringen binnenkort? Worden alle abonnementen nog gebruikt?</p>

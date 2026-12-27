@@ -34,7 +34,7 @@ function BetaaldContent() {
         {/* Info blokje */}
         <div style={{ background: '#EAF1FF', borderRadius: '12px', padding: '20px', marginBottom: '32px', border: '1px solid #C7D6FF' }}>
           <p style={{ fontSize: '0.9rem', color: '#1B2F6E', margin: 0, lineHeight: 1.6 }}>
-            ✅ Uw betaling is verwerkt. Uw geüploade bestanden staan klaar — klik op <strong>Genereer rapport</strong> om direct uw rapport te maken.
+            Uw betaling is verwerkt. Uw geüploade bestanden staan klaar — klik op <strong>Genereer rapport</strong> om direct uw rapport te maken.
           </p>
         </div>
 

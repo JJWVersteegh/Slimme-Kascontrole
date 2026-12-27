@@ -128,7 +128,7 @@ footer a:hover{color:#9DB6FF}
 <section class="hero">
   <div class="hero-content">
     <div class="breadcrumb"><a href="/">Home</a> › VvE Kascontrole Checklist</div>
-    <div class="hero-eyebrow">✦ Compleet overzicht voor uw kascommissie</div>
+    <div class="hero-eyebrow">Compleet overzicht voor uw kascommissie</div>
     <h1>VvE Kascontrole Checklist — <em>alles wat u nodig heeft</em></h1>
     <p class="hero-sub">Welke documenten heeft u nodig voor de kascontrole? Wat moet er allemaal worden gecontroleerd? Deze volledige checklist helpt uw kascommissie op weg — of laat Slimme Kascontrole het voor u doen voor €59.</p>
     <a href="/registreer" class="btn-primary">Direct starten voor €59</a>
@@ -146,7 +146,7 @@ footer a:hover{color:#9DB6FF}
     </div>
     <div class="checklist-grid">
       <div class="checklist-card">
-        <h3>📄 Financiële documenten</h3>
+        <h3>Financiële documenten</h3>
         <div class="check-item"><span class="check">✓</span><span><strong>Jaarrekening</strong> — de officiële jaarrekening van de VvE over het te controleren boekjaar</span></div>
         <div class="check-item"><span class="check">✓</span><span><strong>Bankafschriften</strong> — alle bankafschriften van alle rekeningen over het volledige boekjaar</span></div>
         <div class="check-item"><span class="check">✓</span><span><strong>Resultatenrekening</strong> — overzicht van alle inkomsten en uitgaven per categorie</span></div>
@@ -155,7 +155,7 @@ footer a:hover{color:#9DB6FF}
         <div class="check-item"><span class="check">✓</span><span><strong>Begroting</strong> — de goedgekeurde begroting voor vergelijking met werkelijke kosten</span></div>
       </div>
       <div class="checklist-card">
-        <h3>🏦 Betalingen & facturen</h3>
+        <h3>Betalingen & facturen</h3>
         <div class="check-item"><span class="check">✓</span><span><strong>Betaalde facturen</strong> — kopieën van alle facturen die zijn betaald in het boekjaar</span></div>
         <div class="check-item"><span class="check">✓</span><span><strong>Contributie-overzicht</strong> — overzicht van wie heeft betaald en wie nog niet</span></div>
         <div class="check-item"><span class="check">✓</span><span><strong>Eigenaarssaldi</strong> — openstaande vorderingen op eigenaars</span></div>
@@ -163,7 +163,7 @@ footer a:hover{color:#9DB6FF}
         <div class="check-item"><span class="check">✓</span><span><strong>Stortingsbewijzen</strong> — bewijs van ontvangen betalingen</span></div>
       </div>
       <div class="checklist-card">
-        <h3>📋 Contracten & verzekeringen</h3>
+        <h3>Contracten & verzekeringen</h3>
         <div class="check-item"><span class="check">✓</span><span><strong>Lopende contracten</strong> — overzicht van alle contracten met leveranciers en dienstverleners</span></div>
         <div class="check-item"><span class="check">✓</span><span><strong>Verzekeringspolissen</strong> — kopieën van alle verzekeringsdekkingen van de VvE</span></div>
         <div class="check-item"><span class="check">✓</span><span><strong>Onderhoudscontracten</strong> — contracten voor lift, cv-installatie, groenonderhoud etc.</span></div>
@@ -171,7 +171,7 @@ footer a:hover{color:#9DB6FF}
         <div class="check-item"><span class="check">✓</span><span><strong>Beheerovereenkomst</strong> — contract met de VvE-beheerder indien van toepassing</span></div>
       </div>
       <div class="checklist-card">
-        <h3>📜 Vergaderstukken</h3>
+        <h3>Vergaderstukken</h3>
         <div class="check-item"><span class="check">✓</span><span><strong>Notulen ALV</strong> — notulen van de vorige algemene ledenvergadering</span></div>
         <div class="check-item"><span class="check">✓</span><span><strong>Vergaderbesluiten</strong> — overzicht van alle financiële besluiten die zijn genomen</span></div>
         <div class="check-item"><span class="check">✓</span><span><strong>Splitsingsakte</strong> — bij twijfel over verdeling van kosten</span></div>
@@ -194,7 +194,7 @@ footer a:hover{color:#9DB6FF}
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:1100px;margin:0 auto">
       <div class="checklist-card">
-        <h3>💰 Financiële controle</h3>
+        <h3>Financiële controle</h3>
         <div class="check-item"><span class="check">✓</span><span>Aansluiting begin- en eindsaldo met bankafschriften</span></div>
         <div class="check-item"><span class="check">✓</span><span>Volledigheid van alle inkomsten</span></div>
         <div class="check-item"><span class="check">✓</span><span>Juistheid van alle uitgaven en facturen</span></div>
@@ -204,7 +204,7 @@ footer a:hover{color:#9DB6FF}
         <div class="check-item"><span class="check">✓</span><span>Openstaande debiteuren en crediteuren</span></div>
       </div>
       <div class="checklist-card">
-        <h3>📋 Contracten & abonnementen</h3>
+        <h3>Contracten & abonnementen</h3>
         <div class="check-item"><span class="check">✓</span><span>Zijn alle contracten nog actueel?</span></div>
         <div class="check-item"><span class="check">✓</span><span>Verlopen er contracten binnenkort?</span></div>
         <div class="check-item"><span class="check">✓</span><span>Worden alle abonnementen nog gebruikt?</span></div>

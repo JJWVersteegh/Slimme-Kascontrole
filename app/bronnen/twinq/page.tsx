@@ -37,7 +37,7 @@ export default function TwinqBron() {
 
         {/* Wat heeft u nodig */}
         <div style={{ background: '#EAF1FF', borderRadius: '16px', padding: '28px', marginBottom: '40px', border: '1px solid #C7D6FF' }}>
-          <h2 style={{ fontWeight: '700', color: '#1B2F6E', fontSize: '1rem', marginBottom: '16px' }}>📋 Wat heeft u nodig uit Twinq?</h2>
+          <h2 style={{ fontWeight: '700', color: '#1B2F6E', fontSize: '1rem', marginBottom: '16px' }}>Wat heeft u nodig uit Twinq?</h2>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
             {[
               '✓ Winst- en verliesrekening (P&L)',
@@ -52,8 +52,7 @@ export default function TwinqBron() {
               <div key={i} style={{ fontSize: '0.88rem', color: '#1B2F6E', fontWeight: '500' }}>{item}</div>
             ))}
           </div>
-          <div style={{ marginTop: '16px', borderTop: '1px solid #C7D6FF', paddingTop: '14px', display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
-            <span style={{ fontSize: '1.2rem' }}>🏗️</span>
+          <div style={{ marginTop: '16px', borderTop: '1px solid #C7D6FF', paddingTop: '14px', display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
             <div>
               <div style={{ fontSize: '0.88rem', color: '#1B2F6E', fontWeight: '700', marginBottom: '4px' }}>Optioneel: MJOP (Meerjarenonderhoudsplan)</div>
               <div style={{ fontSize: '0.83rem', color: '#3b5a9a', lineHeight: 1.6 }}>
@@ -65,7 +64,7 @@ export default function TwinqBron() {
 
         {/* Screenshot Twinq menu */}
         <div style={{ marginBottom: '40px' }}>
-          <p style={{ fontSize: '0.82rem', fontWeight: '600', color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '10px' }}>📸 Zo ziet het Financiën-menu eruit in Twinq</p>
+          <p style={{ fontSize: '0.82rem', fontWeight: '600', color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '10px' }}>Zo ziet het Financiën-menu eruit in Twinq</p>
           <img
             src="/twinq-financien-menu.png"
             alt="Twinq Financiën menu met exportmogelijkheden"
@@ -73,15 +72,15 @@ export default function TwinqBron() {
           />
           <p style={{ fontSize: '0.82rem', color: '#94a3b8', marginTop: '8px' }}>Via het menu <strong style={{ color: '#475578' }}>Financiën</strong> in Twinq vindt u alle benodigde exports voor de kascontrole.</p>
           <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '10px', padding: '16px 20px', marginTop: '16px' }}>
-            <p style={{ fontSize: '0.88rem', color: '#166534', margin: '0 0 8px', fontWeight: '700' }}>💡 Zo werkt het:</p>
+            <p style={{ fontSize: '0.88rem', color: '#166534', margin: '0 0 8px', fontWeight: '700' }}>Zo werkt het:</p>
             <ol style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
               <li style={{ fontSize: '0.88rem', color: '#166534', lineHeight: 1.6 }}>Stel bovenaan de periode in op het juiste boekjaar (bijv. <strong>jan-2025 – dec-2025</strong>)</li>
               <li style={{ fontSize: '0.88rem', color: '#166534', lineHeight: 1.6 }}>Klik op <strong>Gegevens Downloaden</strong> om het bestand op te slaan</li>
-              <li style={{ fontSize: '0.88rem', color: '#166534', lineHeight: 1.6 }}>Sla elk bestand op in een aparte map per boekjaar op uw computer (bijv. <strong>📁 Kascontrole 2025</strong>)</li>
+              <li style={{ fontSize: '0.88rem', color: '#166534', lineHeight: 1.6 }}>Sla elk bestand op in een aparte map per boekjaar op uw computer (bijv. <strong>Kascontrole 2025</strong>)</li>
               <li style={{ fontSize: '0.88rem', color: '#166534', lineHeight: 1.6 }}>Herhaal dit voor elk bestand uit het lijstje hieronder</li>
             </ol>
             <p style={{ fontSize: '0.88rem', color: '#166534', margin: '12px 0 0', lineHeight: 1.6, borderTop: '1px solid #bbf7d0', paddingTop: '12px' }}>
-              <strong>📎 Tip: lever zo veel mogelijk bestanden aan.</strong> Hoe meer u aanlevert, hoe vollediger en beter uw kascontrolerapport wordt. Denk naast de exports ook aan relevante documenten zoals PDF's van grote facturen, e-mails over betalingen, contracten, offertes of screenshots — alles wat context geeft bij de financiën van uw vereniging.
+              <strong>Tip: lever zo veel mogelijk bestanden aan.</strong> Hoe meer u aanlevert, hoe vollediger en beter uw kascontrolerapport wordt. Denk naast de exports ook aan relevante documenten zoals PDF's van grote facturen, e-mails over betalingen, contracten, offertes of screenshots — alles wat context geeft bij de financiën van uw vereniging.
             </p>
           </div>
         </div>
@@ -201,8 +200,7 @@ export default function TwinqBron() {
 
         {/* MJOP tip */}
         <div style={{ background: '#EAF1FF', borderRadius: '16px', padding: '28px', border: '1px solid #C7D6FF', marginTop: '24px' }}>
-          <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
-            <div style={{ width: '36px', height: '36px', background: '#1B2F6E', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem', flexShrink: 0 }}>🏗️</div>
+          <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
             <div>
               <h3 style={{ fontWeight: '700', color: '#1B2F6E', fontSize: '1rem', marginBottom: '6px' }}>Optioneel: MJOP uploaden voor meerjarenanalyse</h3>
               <p style={{ color: '#1e40af', fontSize: '0.88rem', lineHeight: 1.6, marginBottom: '14px' }}>
@@ -231,13 +229,13 @@ export default function TwinqBron() {
         {/* Mappen tip */}
         <div style={{ background: '#fefce8', borderRadius: '12px', padding: '20px', margin: '32px 0', border: '1px solid #fde68a' }}>
           <p style={{ fontSize: '0.88rem', color: '#78350f', margin: '0 0 10px', lineHeight: 1.6 }}>
-            <strong>📂 Tip: organiseer uw bestanden per boekjaar</strong>
+            <strong>Tip: organiseer uw bestanden per boekjaar</strong>
           </p>
           <p style={{ fontSize: '0.88rem', color: '#78350f', margin: '0 0 10px', lineHeight: 1.6 }}>
             Maak op uw computer een aparte map per boekjaar en sla alle gedownloade bestanden daarin op. Zo weet u precies welke bestanden bij welk jaar horen bij het uploaden.
           </p>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-            {['📁 2023', '📁 2024', '📁 2025'].map((map, i) => (
+            {['2023', '2024', '2025'].map((map, i) => (
               <div key={i} style={{ background: '#fef9c3', border: '1px solid #fde68a', borderRadius: '6px', padding: '6px 14px', fontSize: '0.83rem', fontFamily: 'monospace', color: '#78350f' }}>{map}</div>
             ))}
           </div>

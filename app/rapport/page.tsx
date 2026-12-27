@@ -235,13 +235,13 @@ export default function RapportGenerator() {
                   disabled={loading}
                   style={{ background: '#1B2F6E', color: 'white', padding: '14px 32px', borderRadius: '8px', border: 'none', fontSize: '1rem', fontWeight: '700', cursor: loading ? 'not-allowed' : 'pointer', opacity: loading ? 0.7 : 1 }}
                 >
-                  {loading ? '⏳ Rapport genereren...' : '🤖 Genereer AI rapport'}
+                  {loading ? 'Rapport genereren...' : 'Genereer AI rapport'}
                 </button>
               </div>
               {error && <p style={{ color: '#d44', marginTop: '12px', fontSize: '0.9rem' }}>{error}</p>}
               {loading && (
                 <div style={{ marginTop: '20px', background: '#EAF1FF', borderRadius: '8px', padding: '16px' }}>
-                  <p style={{ color: '#1B2F6E', margin: 0, fontSize: '0.9rem' }}>⏳ AI analyseert de financiële gegevens en schrijft uw rapport... Dit duurt ongeveer 15-30 seconden.</p>
+                  <p style={{ color: '#1B2F6E', margin: 0, fontSize: '0.9rem' }}>AI analyseert de financiële gegevens en schrijft uw rapport... Dit duurt ongeveer 15-30 seconden.</p>
                 </div>
               )}
             </div>
@@ -266,7 +266,7 @@ export default function RapportGenerator() {
                     onClick={printRapport}
                     style={{ background: '#1B2F6E', color: 'white', padding: '12px 24px', borderRadius: '8px', border: 'none', fontSize: '0.9rem', fontWeight: '700', cursor: 'pointer' }}
                   >
-                    🖨️ Afdrukken / PDF
+                    Afdrukken / PDF
                   </button>
                 </div>
               </div>
@@ -290,7 +290,7 @@ export default function RapportGenerator() {
                 <div style={{ whiteSpace: 'pre-wrap', fontSize: '0.95rem', color: '#1a1a18' }}>
                   {rapport.rapport.split('\n').map((line, i) => {
                     if (line.startsWith('[AANDACHTSPUNT:')) {
-                      return <div key={i} className="aandachtspunt"><strong>⚠️ Aandachtspunt</strong><br />{line.replace('[AANDACHTSPUNT:', '').replace(']', '')}</div>
+                      return <div key={i} className="aandachtspunt"><strong>Aandachtspunt</strong><br />{line.replace('[AANDACHTSPUNT:', '').replace(']', '')}</div>
                     }
                     if (line.startsWith('# ')) {
                       return <h2 key={i} style={{ fontSize: '1.2rem', fontWeight: '700', color: '#1B2F6E', marginTop: '28px', marginBottom: '12px' }}>{line.replace('# ', '')}</h2>

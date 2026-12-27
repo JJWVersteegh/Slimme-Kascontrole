@@ -60,8 +60,7 @@ h2 em{font-style:normal;color:#2F5BFF}
 .callout{background:#EAF1FF;border-left:4px solid #2F5BFF;border-radius:0 10px 10px 0;padding:18px 22px;margin:20px 0;font-size:0.88rem;color:#1B2F6E;line-height:1.7}
 .text-body p{font-size:0.93rem;color:#475578;line-height:1.8;margin-bottom:16px}
 .rapport-onderdelen{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:1100px;margin:0 auto}
-.onderdeel{background:#F6F9FF;border-radius:12px;padding:24px;border:1px solid #e2e8f0;display:flex;gap:16px;align-items:flex-start}
-.onderdeel-icon{font-size:1.5rem;flex-shrink:0}
+.onderdeel{background:#F6F9FF;border-radius:12px;padding:24px;border:1px solid #e2e8f0;display:flex;gap:16px;align-items:flex-start;border-top:3px solid #2F5BFF}
 .onderdeel h3{font-size:0.92rem;font-weight:700;color:#10204D;margin-bottom:6px}
 .onderdeel p{font-size:0.82rem;color:#475578;line-height:1.6}
 .faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
@@ -116,7 +115,7 @@ footer a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem}
 <section class="hero">
   <div class="hero-content">
     <div class="breadcrumb"><a href="/">Home</a> › Kascommissie Rapport</div>
-    <div class="hero-eyebrow">📋 Voor elke kascommissie in Nederland</div>
+    <div class="hero-eyebrow">Voor elke kascommissie in Nederland</div>
     <h1>Een professioneel kascommissie rapport — <em>in minuten klaar</em> voor €59</h1>
     <p class="hero-sub">Als kascommissielid wilt u een grondig en professioneel rapport presenteren op de ledenvergadering. Met Slimme Kascontrole upload u de financiële stukken en ontvangt u direct een volledig kascommissie rapport. Eenmalig €59 incl. btw — geen abonnement.</p>
     <a href="/registreer" class="btn-primary">Gratis account aanmaken</a>
@@ -136,7 +135,13 @@ footer a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem}
       </div>
     </div>
     <div>
-      <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&q=80" alt="Kascommissie rapport" style="border-radius:16px;width:100%;height:400px;object-fit:cover;box-shadow:0 16px 48px rgba(0,0,0,0.1)"/>
+      <div style="background:white;border:1px solid #dbe3f5;border-radius:16px;padding:28px;box-shadow:0 24px 60px rgba(47,91,255,.14);font-size:0.86rem;color:#475578;line-height:1.6">
+          <div style="border-bottom:2px solid #10204D;padding-bottom:10px;margin-bottom:6px;color:#10204D"><strong style="display:block">Kascommissierapport</strong>VvE De Zonnehoek · Boekjaar 2025</div>
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e2e8f0"><span>Banksaldi sluiten aan op de boekhouding</span><strong style="color:#166534">Akkoord</strong></div>
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e2e8f0"><span>Tuinonderhoud: € 412,50 tegen € 3.200,00 begroot</span><strong style="color:#92400e">Bespreken</strong></div>
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0"><span>Openstaande vordering van € 1.084,20</span><strong style="color:#92400e">Bespreken</strong></div>
+          <div style="font-size:0.78rem;margin-top:10px">Uit het voorbeeldrapport, met fictieve gegevens</div>
+        </div>
     </div>
   </div>
 </section>
@@ -149,57 +154,49 @@ footer a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.85rem}
       <p class="section-sub" style="margin:0 auto">Een volledig rapport met alle onderdelen die een professionele kascontrole vereist.</p>
     </div>
     <div class="rapport-onderdelen">
-      <div class="onderdeel">
-        <div class="onderdeel-icon">📌</div>
+      <div class="onderdeel">
         <div>
           <h3>Opdracht en werkzaamheden</h3>
           <p>Beschrijving van welke documenten zijn beoordeeld en welke werkzaamheden zijn verricht door de kascommissie.</p>
         </div>
       </div>
-      <div class="onderdeel">
-        <div class="onderdeel-icon">⚡</div>
+      <div class="onderdeel">
         <div>
           <h3>Samenvatting bevindingen</h3>
           <p>Overzicht van kritische punten, aandachtspunten en goedgekeurde posten — direct inzichtelijk voor de vergadering.</p>
         </div>
       </div>
-      <div class="onderdeel">
-        <div class="onderdeel-icon">💰</div>
+      <div class="onderdeel">
         <div>
           <h3>Balans en saldocontrole</h3>
           <p>Aansluiting van alle bankrekeningen en balansposten. Afwijkingen worden direct gesignaleerd.</p>
         </div>
       </div>
-      <div class="onderdeel">
-        <div class="onderdeel-icon">🔍</div>
+      <div class="onderdeel">
         <div>
           <h3>Volledige factuurcontrole</h3>
           <p>Elke factuur en uitgave wordt gecontroleerd op juistheid en autorisatie. Geen steekproeven.</p>
         </div>
       </div>
-      <div class="onderdeel">
-        <div class="onderdeel-icon">📋</div>
+      <div class="onderdeel">
         <div>
           <h3>Contracten & abonnementen</h3>
           <p>Zijn alle lopende contracten en abonnementen nog actueel? Verlopen ze binnenkort? Worden ze nog gebruikt?</p>
         </div>
       </div>
-      <div class="onderdeel">
-        <div class="onderdeel-icon">📊</div>
+      <div class="onderdeel">
         <div>
           <h3>Trendanalyse meerdere jaren</h3>
           <p>Vergelijking met voorgaande boekjaren om patronen en ontwikkelingen inzichtelijk te maken.</p>
         </div>
       </div>
-      <div class="onderdeel">
-        <div class="onderdeel-icon">⚠️</div>
+      <div class="onderdeel">
         <div>
           <h3>Openstaande posten</h3>
           <p>Overzicht van debiteuren en crediteuren. Zijn openstaande bedragen inmiddels vereffend?</p>
         </div>
       </div>
-      <div class="onderdeel">
-        <div class="onderdeel-icon">✅</div>
+      <div class="onderdeel">
         <div>
           <h3>Advies aan de vergadering</h3>
           <p>Duidelijk advies: goedkeuring, voorwaardelijke goedkeuring of aanhouding — met concrete voorwaarden.</p>

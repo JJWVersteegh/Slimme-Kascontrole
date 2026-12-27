@@ -34,7 +34,7 @@ export default function VoorbeeldRapportPage() {
 
         {/* Download */}
         <div style={{ background: 'white', borderRadius: '16px', padding: '28px', marginBottom: '40px', border: '1px solid #e2e8f0', boxShadow: '0 8px 30px rgba(15,23,42,0.04)' }}>
-          <h2 style={{ fontWeight: '700', color: '#10204D', fontSize: '1.15rem', marginBottom: '10px' }}>📄 Voorbeeldrapport PDF</h2>
+          <h2 style={{ fontWeight: '700', color: '#10204D', fontSize: '1.15rem', marginBottom: '10px' }}>Voorbeeldrapport PDF</h2>
 
           <p style={{ color: '#475578', fontSize: '0.95rem', lineHeight: 1.7, marginBottom: '22px' }}>
             Download het volledige voorbeeldrapport en bekijk hoe bevindingen, tabellen en adviezen worden gepresenteerd.
@@ -51,7 +51,7 @@ export default function VoorbeeldRapportPage() {
 
         {/* Wat ziet u */}
         <div style={{ background: '#EAF1FF', borderRadius: '16px', padding: '28px', marginBottom: '40px', border: '1px solid #C7D6FF' }}>
-          <h2 style={{ fontWeight: '700', color: '#1B2F6E', fontSize: '1rem', marginBottom: '16px' }}>✅ Wat ziet u in het voorbeeldrapport?</h2>
+          <h2 style={{ fontWeight: '700', color: '#1B2F6E', fontSize: '1rem', marginBottom: '16px' }}>Wat ziet u in het voorbeeldrapport?</h2>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             {[

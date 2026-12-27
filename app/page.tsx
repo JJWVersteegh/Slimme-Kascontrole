@@ -33,6 +33,8 @@ p{color:var(--soft)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 section{padding:96px 0;scroll-margin-top:72px}
 .alt{background:var(--paper)}
+.seizoen{padding:72px 0 0;text-align:center}
+.seizoen p{max-width:700px;margin:0 auto;font-size:1.1rem}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
 .top{align-items:start}
 .lead{font-size:1.08rem;max-width:520px}
@@ -166,6 +168,13 @@ footer a{color:#9ca3af;text-decoration:none;margin-right:18px}
       </div>
       <p class="caption">Uit het voorbeeldrapport, met fictieve gegevens</p>
     </div>
+  </div>
+</section>
+
+<section class="seizoen">
+  <div class="wrap">
+    <h2>2027: weer tijd voor de ledenvergadering</h2>
+    <p>Een nieuw jaar, dus de jaarlijkse ledenvergadering van uw VvE of vereniging komt er weer aan. Daar hoort, helaas, ook de kascontrole bij. Wij helpen u daarbij: we nemen het handmatige controlewerk uit handen, zodat u tijd overhoudt om het vooral over de inhoud te hebben.</p>
   </div>
 </section>
 
@@ -307,9 +316,9 @@ function toggleMenu(){
   const b3=document.getElementById('bar3')
   const open=menu.style.display==='block'
   menu.style.display=open?'none':'block'
-  b1.style.transform=open?'':'rotate(45deg) translate(5px,5px)'
+  b1.style.transform=open?'':'translateY(6px) rotate(45deg)'
   b2.style.opacity=open?'1':'0'
-  b3.style.transform=open?'':'rotate(-45deg) translate(5px,-5px)'
+  b3.style.transform=open?'':'translateY(-6px) rotate(-45deg)'
 }
 function closeMenu(){
   document.getElementById('mobile-menu').style.display='none'

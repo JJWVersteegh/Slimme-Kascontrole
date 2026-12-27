@@ -104,9 +104,9 @@ export default function Navbar({ links = publicLinks, rightContent, mobileExtra,
           <a href={links[0].href} className="skc-back-mobile">← Terug</a>
         ) : (
           <button className="skc-hamburger" onClick={() => setOpen(o => !o)} aria-label="Menu">
-            <span className="skc-ham-bar" style={{ transform: open ? 'rotate(45deg) translate(5px,5px)' : undefined }} />
+            <span className="skc-ham-bar" style={{ transform: open ? 'translateY(6px) rotate(45deg)' : undefined }} />
             <span className="skc-ham-bar" style={{ opacity: open ? 0 : 1 }} />
-            <span className="skc-ham-bar" style={{ transform: open ? 'rotate(-45deg) translate(5px,-5px)' : undefined }} />
+            <span className="skc-ham-bar" style={{ transform: open ? 'translateY(-6px) rotate(-45deg)' : undefined }} />
           </button>
         )}
       </nav>

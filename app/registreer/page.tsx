@@ -173,7 +173,7 @@ export default function Registreer() {
   }
 
   const inp = {
-    width: '100%', padding: '13px 14px', borderRadius: '8px',
+    width: '100%', padding: '13px 14px', borderRadius: '12px',
     border: '1.5px solid #C7D6FF', fontSize: '1rem', outline: 'none',
     fontFamily: 'Outfit, sans-serif', background: 'white'
   }
@@ -183,14 +183,14 @@ export default function Registreer() {
   }
 
   return (
-    <main style={{ minHeight: '100vh', background: '#F6F9FF', fontFamily: 'Outfit, sans-serif' }}>
+    <main style={{ minHeight: '100vh', background: '#EAF1FF', fontFamily: 'Outfit, sans-serif' }}>
 
       <Navbar />
 
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 20px', paddingTop: '96px' }}>
       <div style={{ width: '100%', maxWidth: '420px' }}>
 
-        <div style={{ background: 'white', borderRadius: '16px', padding: '32px', boxShadow: '0 4px 24px rgba(13,61,46,0.08)' }}>
+        <div style={{ background: 'white', borderRadius: '16px', padding: '36px', boxShadow: '0 24px 60px rgba(47,91,255,.14)' }}>
 
             {/* Registreer */}
             {mode === 'registreer' && (
@@ -198,23 +198,23 @@ export default function Registreer() {
                 {/* Intro */}
                 <div style={{ textAlign: 'center', marginBottom: '28px' }}>
                   <p style={{ fontSize: '0.7rem', fontWeight: '700', letterSpacing: '0.15em', textTransform: 'uppercase', color: '#2F5BFF', margin: '0 0 8px' }}>Slimme Kascontrole</p>
-                  <h1 style={{ fontSize: '1.4rem', fontWeight: '700', color: '#1B2F6E', margin: '0 0 8px' }}>Account aanmaken</h1>
+                  <h1 style={{ fontSize: '1.9rem', fontWeight: 600, letterSpacing: '-0.025em', color: '#10204D', margin: '0 0 8px' }}>Account aanmaken</h1>
                   <p style={{ color: '#475578', fontSize: '0.88rem', lineHeight: 1.6, margin: 0 }}>Vul uw persoonlijke gegevens in en de gegevens van uw vereniging.</p>
                 </div>
                 {/* Privacy blokje */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '7px', marginBottom: '24px', padding: '14px 16px', background: '#F6F9FF', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
                   {[
-                    { icon: '🔒', tekst: 'Bestanden versleuteld opgeslagen in Europese datacenters' },
-                    { icon: '🇳🇱', tekst: 'AVG-conform — uw data wordt nooit gedeeld met derden' },
-                    { icon: '📄', tekst: 'Alleen gebruikt voor uw kascontrolerapport' },
+                    { tekst: 'Bestanden versleuteld opgeslagen in Europese datacenters' },
+                    { tekst: 'AVG-conform — uw data wordt nooit gedeeld met derden' },
+                    { tekst: 'Alleen gebruikt voor uw kascontrolerapport' },
                   ].map((item, i) => (
                     <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '0.8rem', color: '#475578' }}>
-                      <span style={{ flexShrink: 0 }}>{item.icon}</span>
+                      
                       <span>{item.tekst}</span>
                     </div>
                   ))}
                 </div>
-                <div style={{ marginBottom: '24px', padding: '18px', border: '1px solid #C7D6FF', borderRadius: '14px', background: '#EAF1FF' }}>
+                <div style={{ marginBottom: '24px', padding: '18px', border: '1px solid #dbe3f5', borderRadius: '16px', background: 'white' }}>
                   <h3 style={{ margin: '0 0 6px', color: '#1B2F6E', fontSize: '1.05rem', fontWeight: 800 }}>
                     1. Gegevens kascommissielid / contactpersoon
                   </h3>
@@ -241,7 +241,7 @@ export default function Registreer() {
                     </div>
                     {adresLaden && <p style={{ fontSize: '0.78rem', color: '#2F5BFF', margin: '0 0 6px' }}>Adres opzoeken...</p>}
                     {adres && (
-                      <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '6px', padding: '8px 12px', fontSize: '0.83rem', color: '#166534' }}>
+                      <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '12px', padding: '8px 12px', fontSize: '0.83rem', color: '#166534' }}>
                         ✓ {adres}, {postcode.toUpperCase()} {plaats}
                       </div>
                     )}
@@ -283,7 +283,7 @@ export default function Registreer() {
                   </div>
                 </div>
 
-                <div style={{ marginBottom: '24px', padding: '18px', border: '1px solid #bbf7d0', borderRadius: '14px', background: '#f0fdf4' }}>
+                <div style={{ marginBottom: '24px', padding: '18px', border: '1px solid #dbe3f5', borderRadius: '16px', background: 'white' }}>
                   <h3 style={{ margin: '0 0 6px', color: '#166534', fontSize: '1.05rem', fontWeight: 800 }}>
                     2. Gegevens uw vereniging
                   </h3>
@@ -315,7 +315,7 @@ export default function Registreer() {
                     </div>
                     {vveAdresLaden && <p style={{ fontSize: '0.78rem', color: '#2F5BFF', margin: '0 0 6px' }}>Adres opzoeken...</p>}
                     {vveAdres && (
-                      <div style={{ background: 'white', border: '1px solid #bbf7d0', borderRadius: '6px', padding: '8px 12px', fontSize: '0.83rem', color: '#166534' }}>
+                      <div style={{ background: 'white', border: '1px solid #bbf7d0', borderRadius: '12px', padding: '8px 12px', fontSize: '0.83rem', color: '#166534' }}>
                         ✓ {vveAdres}, {vvePostcode.toUpperCase()} {vvePlaats}
                       </div>
                     )}
@@ -331,7 +331,7 @@ export default function Registreer() {
                   </div>
                 </div>
                 {/* Herkomst */}
-                <div style={{ marginBottom: '24px', padding: '18px', border: '1px solid #e2e8f0', borderRadius: '14px', background: '#F6F9FF' }}>
+                <div style={{ marginBottom: '24px', padding: '18px', border: '1px solid #dbe3f5', borderRadius: '16px', background: 'white' }}>
                   <h3 style={{ margin: '0 0 14px', color: '#10204D', fontSize: '0.95rem', fontWeight: 700 }}>3. Hoe heeft u ons gevonden? <span style={{ fontWeight: 400, color: '#94a3b8', fontSize: '0.82rem' }}>(optioneel)</span></h3>
                   <select value={herkomst} onChange={e => { setHerkomst(e.target.value); if (e.target.value !== 'beheerder') setBeheerderSlug(''); if (e.target.value !== 'anders') setHerkomstAnders('') }} style={{ ...inp, marginBottom: (herkomst === 'beheerder' || herkomst === 'anders') ? '12px' : '0' }}>
                     <option value="">Selecteer een optie...</option>
@@ -364,11 +364,11 @@ export default function Registreer() {
                 </div>
 
                 {error && <p style={{ color: '#d44', fontSize: '0.85rem', marginBottom: '12px' }}>{error}</p>}
-                <button type="submit" disabled={loading} style={{ width: '100%', padding: '14px', background: '#1B2F6E', color: 'white', border: 'none', borderRadius: '8px', fontSize: '1rem', fontWeight: '700', cursor: 'pointer' }}>
+                <button type="submit" disabled={loading} style={{ width: '100%', padding: '14px', background: '#2F5BFF', color: 'white', border: 'none', borderRadius: '12px', fontSize: '1rem', fontWeight: '700', cursor: 'pointer' }}>
                   {loading ? 'Bezig...' : 'Account aanmaken'}
                 </button>
                 <button type="button" onClick={() => { setMode('login'); setError('') }}
-                  style={{ width: '100%', marginTop: '12px', padding: '13px', background: 'white', border: '2px solid #C7D6FF', color: '#1B2F6E', borderRadius: '8px', fontSize: '0.95rem', fontWeight: '700', cursor: 'pointer', fontFamily: 'Outfit, sans-serif' }}>
+                  style={{ width: '100%', marginTop: '12px', padding: '13px', background: 'white', border: '2px solid #C7D6FF', color: '#1B2F6E', borderRadius: '12px', fontSize: '0.95rem', fontWeight: '700', cursor: 'pointer', fontFamily: 'Outfit, sans-serif' }}>
                   Inloggen →
                 </button>
               </form>
@@ -379,7 +379,7 @@ export default function Registreer() {
               <form onSubmit={handleLogin}>
                 <div style={{ textAlign: 'center', marginBottom: '24px' }}>
                   <p style={{ fontSize: '0.7rem', fontWeight: '700', letterSpacing: '0.15em', textTransform: 'uppercase', color: '#2F5BFF', margin: '0 0 8px' }}>Slimme Kascontrole</p>
-                  <h1 style={{ fontSize: '1.4rem', fontWeight: '700', color: '#1B2F6E', margin: 0 }}>Inloggen</h1>
+                  <h1 style={{ fontSize: '1.9rem', fontWeight: 600, letterSpacing: '-0.025em', color: '#10204D', margin: 0 }}>Inloggen</h1>
                 </div>
                 <div style={{ marginBottom: '16px' }}>
                   <label style={lbl}>E-mailadres</label>
@@ -396,11 +396,11 @@ export default function Registreer() {
                   </button>
                 </div>
                 {error && <p style={{ color: '#d44', fontSize: '0.85rem', marginBottom: '12px' }}>{error}</p>}
-                <button type="submit" disabled={loading} style={{ width: '100%', padding: '14px', background: '#1B2F6E', color: 'white', border: 'none', borderRadius: '8px', fontSize: '1rem', fontWeight: '700', cursor: 'pointer' }}>
+                <button type="submit" disabled={loading} style={{ width: '100%', padding: '14px', background: '#2F5BFF', color: 'white', border: 'none', borderRadius: '12px', fontSize: '1rem', fontWeight: '700', cursor: 'pointer' }}>
                   {loading ? 'Bezig...' : 'Inloggen'}
                 </button>
                 <button type="button" onClick={() => { setMode('registreer'); setError('') }}
-                  style={{ width: '100%', marginTop: '12px', padding: '13px', background: 'white', border: '2px solid #C7D6FF', color: '#1B2F6E', borderRadius: '8px', fontSize: '0.95rem', fontWeight: '700', cursor: 'pointer', fontFamily: 'Outfit, sans-serif' }}>
+                  style={{ width: '100%', marginTop: '12px', padding: '13px', background: 'white', border: '2px solid #C7D6FF', color: '#1B2F6E', borderRadius: '12px', fontSize: '0.95rem', fontWeight: '700', cursor: 'pointer', fontFamily: 'Outfit, sans-serif' }}>
                   Nog geen account? Registreer →
                 </button>
               </form>
@@ -415,11 +415,11 @@ export default function Registreer() {
                 </div>
                 {error && <p style={{ color: '#d44', fontSize: '0.85rem', marginBottom: '12px' }}>{error}</p>}
                 {succes && <p style={{ color: '#2F5BFF', fontSize: '0.85rem', marginBottom: '12px' }}>{succes}</p>}
-                <button type="submit" disabled={loading} style={{ width: '100%', padding: '14px', background: '#1B2F6E', color: 'white', border: 'none', borderRadius: '8px', fontSize: '1rem', fontWeight: '700', cursor: 'pointer' }}>
-                  {loading ? 'Bezig...' : '✉️ Stuur resetlink'}
+                <button type="submit" disabled={loading} style={{ width: '100%', padding: '14px', background: '#2F5BFF', color: 'white', border: 'none', borderRadius: '12px', fontSize: '1rem', fontWeight: '700', cursor: 'pointer' }}>
+                  {loading ? 'Bezig...' : 'Stuur resetlink'}
                 </button>
                 <button type="button" onClick={() => { setMode('login'); setError(''); setSucces('') }}
-                  style={{ width: '100%', marginTop: '12px', padding: '12px', background: 'none', border: '1.5px solid #C7D6FF', color: '#1B2F6E', borderRadius: '8px', fontSize: '0.9rem', fontWeight: '600', cursor: 'pointer' }}>
+                  style={{ width: '100%', marginTop: '12px', padding: '12px', background: 'none', border: '1.5px solid #C7D6FF', color: '#1B2F6E', borderRadius: '12px', fontSize: '0.9rem', fontWeight: '600', cursor: 'pointer' }}>
                   ← Terug naar inloggen
                 </button>
               </form>

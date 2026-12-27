@@ -106,7 +106,7 @@ export default function TarievenClient() {
               disabled={loading}
               style={{ display: 'block', width: '100%', padding: '15px', borderRadius: '8px', background: '#f59e0b', color: 'white', border: 'none', fontSize: '1rem', fontWeight: '700', cursor: loading ? 'not-allowed' : 'pointer', opacity: loading ? 0.7 : 1, fontFamily: 'Outfit, sans-serif' }}
             >
-              {loading ? 'Laden...' : '🔒 Nu bestellen – iDEAL of creditcard'}
+              {loading ? 'Laden...' : 'Nu bestellen – iDEAL of creditcard'}
             </button>
           </div>
         </div>

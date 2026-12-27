@@ -11,8 +11,7 @@ export default function NotFound() {
     <>
       <main style={{ minHeight: '100vh', paddingTop: '72px', background: '#F6F9FF', fontFamily: 'Outfit, sans-serif', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '72px 24px 64px' }}>
         <Navbar />
-        <div style={{ maxWidth: '480px' }}>
-          <div style={{ fontSize: '4rem', marginBottom: '16px' }}>🔍</div>
+        <div style={{ maxWidth: '480px' }}>
           <h1 style={{ fontFamily: 'Outfit, sans-serif', fontSize: '2rem', fontWeight: '700', color: '#10204D', marginBottom: '12px' }}>Pagina niet gevonden</h1>
           <p style={{ color: '#475578', fontSize: '1rem', lineHeight: 1.7, marginBottom: '32px' }}>
             De pagina die u zoekt bestaat niet of is verplaatst. Ga terug naar de homepage of log in op uw omgeving.
