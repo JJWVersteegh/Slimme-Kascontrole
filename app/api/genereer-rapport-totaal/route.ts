@@ -161,7 +161,7 @@ export async function POST(req: NextRequest) {
         const vingerafdruk = createHash('sha256').update(Buffer.from(await data.arrayBuffer())).digest('hex')
         const eerder = gelezen.get(vingerafdruk)
         if (eerder) {
-          bestandenVanUpload.push(`  [${bestandsnaam} — exact hetzelfde bestand als ${eerder}, niet nogmaals gelezen. Noem dit in sectie 1.]`)
+          bestandenVanUpload.push(`  [${bestandsnaam} — exact hetzelfde bestand als ${eerder}, niet nogmaals gelezen]`)
           continue
         }
         gelezen.set(vingerafdruk, `${zichtbareNaam(bestandsnaam)} (boekjaar ${upload.boekjaar})`)
@@ -631,7 +631,12 @@ ${boekjaren.length > 1 ? `   - 3.8 Trendanalyse ${boekjaren.join(' – ')}` : ''
 ---
 
 ## 1. OPDRACHT EN WERKZAAMHEDEN
-Noem ALLEEN de bestandsnamen die daadwerkelijk zijn aangeleverd en uitgelezen. Geen generieke omschrijvingen. Als een bestand niet uitgelezen kon worden, vermeld dat expliciet. Maximaal 3-4 zinnen.
+Schrijf voor leden van de vereniging, zonder bestandsnamen. Eerst één zin over wat is gecontroleerd en tot en met welke datum de cijfers lopen. Daarna per soort stuk een korte regel, alleen wat echt is gelezen, zo:
+- **Jaarrekeningen:** balans en resultatenrekening [jaren]
+- **Administratie:** bijvoorbeeld grootboek, facturen, debiteuren, crediteuren, begroting
+- **Facturen en brieven als document:** aantal en van wie
+- **Niet aangeleverd:** wat voor de controle ontbreekt
+Noem een bestandsnaam alleen als de lezer iets met dat bestand moet doen, bijvoorbeeld omdat het niet gelezen kon worden. Identieke of lege bestanden hoeven niet te worden genoemd.
 
 ## 2. SAMENVATTING BEVINDINGEN
 *(Opgesteld NA de volledige detailanalyse in sectie 3 — nooit andersom.)*
