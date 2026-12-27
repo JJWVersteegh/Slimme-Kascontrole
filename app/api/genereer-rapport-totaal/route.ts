@@ -430,6 +430,7 @@ Regels voor vergelijkingen en tegenstrijdigheden:
   - Kostenrekening met ook creditboekingen: toon de kosten en de tegenboekingen apart en vergelijk ook de kosten zonder tegenboekingen met de begroting. Een laag saldo door tegenboekingen is geen lagere kostenpost.
   - Neem niet aan waaruit een bedrag bestaat als de grootboekkaart dat laat zien.
 - Zijn er afboekingen op de reserve of tegenboekingen op een kostenrekening en ontbreekt de grootboekkaart, noem die kaart dan bij de nog op te vragen stukken.
+- Trek uit een gelijke achternaam of een gelijk bedrag geen conclusie over wie iemand is, met wie die verbonden is of om wiens bedrag het gaat. Schrijf niets over een mogelijke belangenverstrengeling van een persoon tenzij een stuk dat zelf vermeldt. Komt een bedrag bij meer personen voor, noem dan geen naam en formuleer het als vraag aan het bestuur.
 - Houd het compact: elke tabel en elke toelichting komt maar één keer voor. Verwijs ernaar in plaats van te herhalen.
 - Elke bevinding in de samenvatting wordt in sectie 3 uitgewerkt. Verwijs alleen naar een sectie als het punt daar ook echt staat.
 - Staat er in de stukken een begroting voor het volgende jaar, bespreek die dan altijd: vergelijk haar per post met de werkelijke kosten en meld of de ledenbijdrage verandert.
