@@ -241,7 +241,7 @@ export default function Registreer() {
                     </div>
                     {adresLaden && <p style={{ fontSize: '0.78rem', color: '#2F5BFF', margin: '0 0 6px' }}>Adres opzoeken...</p>}
                     {adres && (
-                      <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '12px', padding: '8px 12px', fontSize: '0.83rem', color: '#166534' }}>
+                      <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '12px', padding: '8px 12px', fontSize: '0.83rem', color: '#10204D' }}>
                         ✓ {adres}, {postcode.toUpperCase()} {plaats}
                       </div>
                     )}
@@ -284,7 +284,7 @@ export default function Registreer() {
                 </div>
 
                 <div style={{ marginBottom: '24px', padding: '18px', border: '1px solid #dbe3f5', borderRadius: '16px', background: 'white' }}>
-                  <h3 style={{ margin: '0 0 6px', color: '#166534', fontSize: '1.05rem', fontWeight: 800 }}>
+                  <h3 style={{ margin: '0 0 6px', color: '#10204D', fontSize: '1.05rem', fontWeight: 800 }}>
                     2. Gegevens uw vereniging
                   </h3>
                   <p style={{ margin: '0 0 18px', color: '#475578', fontSize: '0.88rem', lineHeight: 1.45 }}>
@@ -315,7 +315,7 @@ export default function Registreer() {
                     </div>
                     {vveAdresLaden && <p style={{ fontSize: '0.78rem', color: '#2F5BFF', margin: '0 0 6px' }}>Adres opzoeken...</p>}
                     {vveAdres && (
-                      <div style={{ background: 'white', border: '1px solid #bbf7d0', borderRadius: '12px', padding: '8px 12px', fontSize: '0.83rem', color: '#166534' }}>
+                      <div style={{ background: 'white', border: '1px solid #bbf7d0', borderRadius: '12px', padding: '8px 12px', fontSize: '0.83rem', color: '#10204D' }}>
                         ✓ {vveAdres}, {vvePostcode.toUpperCase()} {vvePlaats}
                       </div>
                     )}
