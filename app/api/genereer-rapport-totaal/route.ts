@@ -425,6 +425,11 @@ Regels voor vergelijkingen en tegenstrijdigheden:
 - Leg het crediteurensaldo uit voor een lid zonder boekhoudkennis: per leverancier met een saldo de kolommen Gefactureerd, Betaald en Verschil, daaronder de optelsom tot het totaal, en in één zin wat een negatief bedrag betekent (meer betaald dan gefactureerd, dus tegoed). Doe hetzelfde in gewone taal bij elk ander negatief balansbedrag.
 - Lijkt een tegoed een vooruitbetaling die elk jaar rond dezelfde tijd terugkomt, meld dat als aanname en adviseer het eerst na te vragen voordat het wordt teruggevorderd.
 
+- Zijn er grootboekkaarten met losse boekingen aangeleverd (van welke rekening en welk boekjaar ook), gebruik die dan:
+  - Reservefonds: zet alle afboekingen in een tabel (datum, leverancier of omschrijving, bedrag) en controleer het totaal tegen de balans. Noem een afboeking die op dagelijks beheer of klein onderhoud lijkt als vraag aan het bestuur.
+  - Kostenrekening met ook creditboekingen: toon de kosten en de tegenboekingen apart en vergelijk ook de kosten zonder tegenboekingen met de begroting. Een laag saldo door tegenboekingen is geen lagere kostenpost.
+  - Neem niet aan waaruit een bedrag bestaat als de grootboekkaart dat laat zien.
+- Zijn er afboekingen op de reserve of tegenboekingen op een kostenrekening en ontbreekt de grootboekkaart, noem die kaart dan bij de nog op te vragen stukken.
 - Elke bevinding in de samenvatting wordt in sectie 3 uitgewerkt. Verwijs alleen naar een sectie als het punt daar ook echt staat.
 - Staat er in de stukken een begroting voor het volgende jaar, bespreek die dan altijd: vergelijk haar per post met de werkelijke kosten en meld of de ledenbijdrage verandert.
 - Splits balansposten zoals overlopende posten en tussenrekeningen uit naar grootboekrekening met naam en bedrag, als het grootboek is aangeleverd. Blijkt de aard van een bedrag uit die naam, noem het dan als feit met de bron en niet als aanname.

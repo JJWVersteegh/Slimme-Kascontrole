@@ -95,7 +95,7 @@ export default function TwinqBron() {
               uitleg: 'De P&L geeft een overzicht van alle inkomsten en uitgaven over het boekjaar. Dit is het belangrijkste document voor de kascontrole.',
               stappen: [
                 'Log in op uw Twinq dashboard',
-                'Ga naar Rapportages → Resultatenrekening',
+                'Ga naar Financiën → Balans en resultaten',
                 'Stel de periode in op het volledige boekjaar (1 jan – 31 dec)',
                 'Klik op Exporteren → Excel of PDF',
                 'Sla het bestand op als "PL_[jaar].xlsx"',
@@ -106,7 +106,7 @@ export default function TwinqBron() {
               titel: 'Balans',
               uitleg: 'De balans toont de financiële positie op de laatste dag van het boekjaar: wat heeft de vereniging, en wat is ze verschuldigd.',
               stappen: [
-                'Ga naar Rapportages → Balans',
+                'Ga naar Financiën → Balans en resultaten',
                 'Stel de peildatum in op 31 december van het boekjaar',
                 'Klik op Exporteren → Excel of PDF',
                 'Sla op als "Balans_[jaar].xlsx"',
@@ -117,7 +117,7 @@ export default function TwinqBron() {
               titel: 'Bankmutaties',
               uitleg: 'Een volledig overzicht van alle bij- en afschrijvingen op de bankrekening. Hiermee controleren we of de saldi kloppen.',
               stappen: [
-                'Ga naar Bank → Bankafschriften of Mutaties',
+                'Ga naar Financiën → Geldstroom via de bank',
                 'Selecteer alle bankrekeningen',
                 'Stel de periode in op het volledige boekjaar',
                 'Exporteer als Excel of CSV',
@@ -129,7 +129,7 @@ export default function TwinqBron() {
               titel: 'Inkoopfacturen',
               uitleg: 'Alle facturen die de vereniging heeft ontvangen en betaald. Dit zijn de kosten van de vereniging.',
               stappen: [
-                'Ga naar Inkoop → Facturen',
+                'Ga naar Financiën → Inkoopfacturen',
                 'Filter op het boekjaar',
                 'Exporteer het overzicht als Excel',
                 'Tip: exporteer ook de PDF\'s van grote facturen (>€500) als bijlage',
@@ -140,7 +140,7 @@ export default function TwinqBron() {
               titel: 'Verkoopfacturen',
               uitleg: 'Alle facturen die de vereniging heeft gestuurd (bijv. contributie, huur). Dit zijn de inkomsten.',
               stappen: [
-                'Ga naar Verkoop → Facturen',
+                'Ga naar Financiën → Verkoopfacturen',
                 'Filter op het boekjaar',
                 'Exporteer als Excel',
               ]
@@ -150,7 +150,7 @@ export default function TwinqBron() {
               titel: 'Debiteuren overzicht',
               uitleg: 'Wie moet de vereniging nog geld betalen? Dit overzicht toont openstaande vorderingen.',
               stappen: [
-                'Ga naar Verkoop → Debiteuren of Openstaande posten',
+                'Ga naar Financiën → Debiteuren',
                 'Exporteer het overzicht als Excel',
                 'Sla op als "Debiteuren_[jaar].xlsx"',
               ]
@@ -160,7 +160,7 @@ export default function TwinqBron() {
               titel: 'Crediteuren overzicht',
               uitleg: 'Aan wie moet de vereniging nog geld betalen? Dit overzicht toont openstaande schulden.',
               stappen: [
-                'Ga naar Inkoop → Crediteuren of Openstaande posten',
+                'Ga naar Financiën → Crediteuren',
                 'Exporteer als Excel',
                 'Sla op als "Crediteuren_[jaar].xlsx"',
               ]
@@ -170,10 +170,20 @@ export default function TwinqBron() {
               titel: 'Werkelijk vs. begroot',
               uitleg: 'Vergelijking van de werkelijke cijfers met de begroting. Hiermee zien we waar grote afwijkingen zijn.',
               stappen: [
-                'Ga naar Rapportages → Begroting vs. Werkelijk (of Budgetvergelijking)',
+                'Ga naar Financiën → Werkelijk t.o.v. begroting',
                 'Selecteer het boekjaar',
                 'Exporteer als Excel of PDF',
                 'Sla op als "Begroting_vs_Werkelijk_[jaar].xlsx"',
+              ]
+            },
+            {
+              num: '9',
+              titel: 'Grootboekkaarten (losse boekingen)',
+              uitleg: 'Hiermee zien we waaruit een bedrag bestaat, bijvoorbeeld wat er van het reservefonds is afgeboekt. Zonder deze bestanden kan het rapport dat niet specificeren.',
+              stappen: [
+                'Ga naar Financiën → Grootboekrekeningen en kies het boekjaar',
+                'Klik op de rekening van het reservefonds en klik op Gegevens downloaden',
+                'Doe hetzelfde voor rekeningen met bedragen bij zowel Debet als Credit die u niet kunt verklaren, zoals algemene kosten',
               ]
             },
           ].map((item) => (
