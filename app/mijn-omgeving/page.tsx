@@ -92,8 +92,6 @@ export default function MijnOmgeving() {
   const [profielForm, setProfielForm] = useState({ naam: '', telefoon: '', adres: '', postcode: '', plaats: '' })
   const [profielSaving, setProfielSaving] = useState(false)
   const [profielSuccess, setProfielSuccess] = useState(false)
-  const [profielAdresLaden, setProfielAdresLaden] = useState(false)
-  const [profielHuisnummer, setProfielHuisnummer] = useState('')
 
   // Vereniging bewerken/toevoegen
   const [toonVerenigingForm, setToonVerenigingForm] = useState(false)
@@ -504,45 +502,14 @@ async function zoekAdres(pc: string, hn: string) {
     setAdresLaden(false)
   }
 
-  async function zoekAdresProfiel(pc: string, hn: string) {
-    if (pc.replace(' ', '').length < 6 || !hn) return
-    setProfielHuisnummer(hn)
-    setProfielAdresLaden(true)
-    setProfielForm(p => ({ ...p, adres: '', plaats: '' }))
-    const result = await zoekAdresViaPostcode(pc, hn)
-    if (result) {
-      setProfielForm(p => ({ ...p, postcode: pc, adres: result.adres, plaats: result.plaats }))
-    } else {
-      setProfielForm(p => ({ ...p, adres: 'niet gevonden', plaats: '' }))
-    }
-    setProfielAdresLaden(false)
-  }
-
   async function handleProfielSave(e: React.FormEvent) {
     e.preventDefault()
     setProfielSaving(true)
 
     try {
-      let updateData = {
+      const updateData = {
         naam: profielForm.naam,
         telefoon: profielForm.telefoon,
-        adres: profielForm.adres === 'niet gevonden' ? '' : profielForm.adres,
-        postcode: profielForm.postcode,
-        plaats: profielForm.plaats,
-      }
-
-      // Als de gebruiker direct na postcode/huisnummer op Opslaan klikt,
-      // kan de onBlur-adrescheck nog bezig zijn. Daarom checken we hier nogmaals.
-      if (profielForm.postcode && profielHuisnummer) {
-        const pdok = await zoekAdresViaPostcode(profielForm.postcode, profielHuisnummer)
-        if (pdok) {
-          updateData = {
-            ...updateData,
-            postcode: profielForm.postcode,
-            adres: pdok.adres,
-            plaats: pdok.plaats,
-          }
-        }
       }
 
       const { data, error } = await supabase
@@ -568,7 +535,6 @@ async function zoekAdres(pc: string, hn: string) {
         postcode: opgeslagenKlant?.postcode || '',
         plaats: opgeslagenKlant?.plaats || '',
       })
-      setProfielHuisnummer('')
       setProfielSuccess(true)
       setTimeout(() => { setProfielSuccess(false); setToonProfiel(false) }, 1500)
     } catch {
@@ -824,28 +790,6 @@ async function zoekAdres(pc: string, hn: string) {
                 <input value={profielForm.naam} onChange={e => setProfielForm(p => ({ ...p, naam: e.target.value }))} placeholder="Volledige naam" style={inp} />
               </div>
               <div style={{ marginBottom: '14px' }}>
-                <label style={{ display: 'block', fontWeight: '600', color: '#10204D', marginBottom: '5px', fontSize: '0.84rem' }}>Postcode + huisnummer <span style={{ fontWeight: '400', color: '#94a3b8', fontSize: '0.78rem' }}>(adres wordt automatisch ingevuld)</span></label>
-                <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 2fr) minmax(90px, 1fr)', gap: '8px', marginBottom: '6px', width: '100%', maxWidth: '100%', overflow: 'hidden' }}>
-                  <input value={profielForm.postcode} onChange={e => setProfielForm(p => ({ ...p, postcode: e.target.value }))} onKeyDown={e => e.key === 'Enter' && e.preventDefault()} placeholder="1234 AB" style={inp} />
-                  <input value={profielHuisnummer} onChange={e => setProfielHuisnummer(e.target.value)} onBlur={e => zoekAdresProfiel(profielForm.postcode, e.target.value)} onKeyDown={e => e.key === 'Enter' && e.preventDefault()} placeholder="Nr" style={inp} />
-                </div>
-                <button type="button" onClick={() => zoekAdresProfiel(profielForm.postcode, profielHuisnummer)} style={{ background: 'none', border: 'none', color: '#2F5BFF', fontSize: '0.78rem', cursor: 'pointer', padding: '0 0 6px', fontFamily: 'Outfit, sans-serif' }}>
-                  {profielAdresLaden ? 'Adres opzoeken...' : 'Adres opzoeken'}
-                </button>
-                {!profielAdresLaden && profielForm.adres === 'niet gevonden' && (
-                  <p style={{ fontSize: '0.78rem', color: '#ef4444', margin: '0 0 6px' }}>Adres niet gevonden — vul straat en plaats handmatig in.</p>
-                )}
-                {profielForm.adres && profielForm.adres !== 'niet gevonden' && profielForm.plaats && (
-                  <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '12px', padding: '8px 12px', fontSize: '0.83rem', color: '#166534', marginBottom: '6px' }}>
-                    ✓ {profielForm.adres}, {profielForm.postcode} {profielForm.plaats}
-                  </div>
-                )}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
-                  <input value={profielForm.adres} onChange={e => setProfielForm(p => ({ ...p, adres: e.target.value }))} placeholder="Straat + huisnummer" style={{ ...inp, fontSize: '0.85rem' }} />
-                  <input value={profielForm.plaats} onChange={e => setProfielForm(p => ({ ...p, plaats: e.target.value }))} placeholder="Plaats" style={{ ...inp, fontSize: '0.85rem' }} />
-                </div>
-              </div>
-              <div style={{ marginBottom: '14px' }}>
                 <label style={{ display: 'block', fontWeight: '600', color: '#10204D', marginBottom: '5px', fontSize: '0.84rem' }}>Telefoonnummer <span style={{ fontWeight: '400', color: '#94a3b8' }}>(optioneel)</span></label>
                 <input value={profielForm.telefoon} onChange={e => setProfielForm(p => ({ ...p, telefoon: e.target.value }))} placeholder="06-12345678" style={inp} />
               </div>
@@ -953,7 +897,7 @@ async function zoekAdres(pc: string, hn: string) {
               <span style={{ fontWeight: '600', color: '#10204D' }}>{klant?.naam || ''}</span>
               <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{user?.email}</span>
             </span>
-            <button onClick={() => { setProfielHuisnummer(haalHuisnummerUitAdres(profielForm.adres)); setToonProfiel(true) }} style={{ background: 'none', border: '1.5px solid #C7D6FF', color: '#1B2F6E', padding: '7px 12px', borderRadius: '12px', cursor: 'pointer', fontSize: '0.8rem', fontFamily: 'Outfit, sans-serif', fontWeight: '500' }}>Gegevens</button>
+            <button onClick={() => { setToonProfiel(true) }} style={{ background: 'none', border: '1.5px solid #C7D6FF', color: '#1B2F6E', padding: '7px 12px', borderRadius: '12px', cursor: 'pointer', fontSize: '0.8rem', fontFamily: 'Outfit, sans-serif', fontWeight: '500' }}>Gegevens</button>
             <button onClick={handleLogout} style={{ background: '#2F5BFF', color: 'white', border: 'none', padding: '9px 20px', borderRadius: '12px', cursor: 'pointer', fontSize: '0.84rem', fontFamily: 'Outfit, sans-serif', fontWeight: '600' }}>Uitloggen</button>
           </>
         )}
@@ -963,7 +907,7 @@ async function zoekAdres(pc: string, hn: string) {
               <span style={{ fontWeight: '600', color: '#10204D' }}>{klant?.naam || ''}</span>
               <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{user?.email}</span>
             </span>
-            <button onClick={() => { setProfielHuisnummer(haalHuisnummerUitAdres(profielForm.adres)); setToonProfiel(true) }} style={{ background: 'none', border: '1.5px solid #C7D6FF', color: '#1B2F6E', padding: '12px 16px', borderRadius: '12px', cursor: 'pointer', fontSize: '0.84rem', fontWeight: '600', textAlign: 'left', fontFamily: 'Outfit, sans-serif' }}>Gegevens bewerken</button>
+            <button onClick={() => { setToonProfiel(true) }} style={{ background: 'none', border: '1.5px solid #C7D6FF', color: '#1B2F6E', padding: '12px 16px', borderRadius: '12px', cursor: 'pointer', fontSize: '0.84rem', fontWeight: '600', textAlign: 'left', fontFamily: 'Outfit, sans-serif' }}>Gegevens bewerken</button>
             <button onClick={handleLogout} style={{ background: '#2F5BFF', color: 'white', border: 'none', padding: '12px 16px', borderRadius: '12px', cursor: 'pointer', fontSize: '0.84rem', fontWeight: '700', textAlign: 'center', fontFamily: 'Outfit, sans-serif' }}>Uitloggen</button>
           </div>
         )}
@@ -989,7 +933,7 @@ async function zoekAdres(pc: string, hn: string) {
         {!klant?.naam?.trim() && (
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', background: 'white', border: '1px solid #C7D6FF', borderRadius: '14px', padding: '12px 16px', marginBottom: '18px' }}>
             <span style={{ color: '#10204D', fontSize: '0.88rem' }}>Vul uw naam in als kascommissielid.</span>
-            <button type="button" onClick={() => { setProfielHuisnummer(haalHuisnummerUitAdres(profielForm.adres)); setToonProfiel(true) }} style={{ background: '#EAF1FF', border: '1px solid #C7D6FF', color: '#2F5BFF', padding: '9px 16px', borderRadius: '12px', cursor: 'pointer', fontSize: '0.84rem', fontWeight: 700, fontFamily: 'Outfit, sans-serif' }}>Naam invullen</button>
+            <button type="button" onClick={() => { setToonProfiel(true) }} style={{ background: '#EAF1FF', border: '1px solid #C7D6FF', color: '#2F5BFF', padding: '9px 16px', borderRadius: '12px', cursor: 'pointer', fontSize: '0.84rem', fontWeight: 700, fontFamily: 'Outfit, sans-serif' }}>Naam invullen</button>
           </div>
         )}
 
