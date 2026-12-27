@@ -4,6 +4,7 @@ import { supabase } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
 import { RapportRenderer } from '@/components/RapportRenderer'
 import Navbar from '@/components/Navbar'
+import { standaardControlejaar } from '@/lib/boekjaar'
 import { User } from '@supabase/supabase-js'
 import { zoekAdresViaPostcode } from '@/lib/pdok'
 import { ADMIN_EMAIL } from '@/lib/constants'
@@ -69,7 +70,7 @@ export default function MijnOmgeving() {
   const [rapportLoading, setRapportLoading] = useState(false)
   const [deleteLoading, setDeleteLoading] = useState<string | null>(null)
   const [files, setFiles] = useState<FileList | null>(null)
-  const standaardBoekjaar = (new Date().getFullYear() - 1).toString()
+  const standaardBoekjaar = standaardControlejaar()
   const [boekjaar, setBoekjaar] = useState(standaardBoekjaar)
   const [toelichting, setToelichting] = useState('')
   const [uploadSuccess, setUploadSuccess] = useState(false)
@@ -177,7 +178,7 @@ export default function MijnOmgeving() {
 
       // Selecteer de VvE die het meest aandacht nodig heeft:
       // Prioriteit: betaald maar geen rapport > geen klaar rapport > klaar
-      const huidigBoekjaar = (new Date().getFullYear() - 1).toString()
+      const huidigBoekjaar = standaardControlejaar()
       let priorityVve = vList[0]
       let bestPriority = 99
 
@@ -1017,7 +1018,7 @@ async function zoekAdres(pc: string, hn: string) {
               >
                 <option value="" disabled>Selecteer een vereniging...</option>
                 {verenigingen.map(v => {
-                  const huidigBoekjaar = (new Date().getFullYear() - 1).toString()
+                  const huidigBoekjaar = standaardControlejaar()
                   const vRaps = alleRapporten.filter(r => r.vereniging_id === v.id)
                   const heeftGenereren = vRaps.some(r => r.betaald && !r.rapport_tekst)
                   const heeftKlaar = vRaps.some(r => r.betaald && r.rapport_tekst && r.boekjaar === huidigBoekjaar)
