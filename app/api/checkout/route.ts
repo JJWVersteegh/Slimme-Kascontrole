@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
       payment_method_types: ['ideal', 'card'],
       mode: 'payment',
       customer_email: email,
-      ...(discounts ? { discounts } : { allow_promotion_codes: true }),
+      ...(discounts ? { discounts } : {}),
       line_items: [{
         price_data: {
           currency: 'eur',
