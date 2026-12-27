@@ -34,6 +34,9 @@ p{color:var(--soft)}
 section{padding:96px 0;scroll-margin-top:72px}
 .alt{background:var(--paper)}
 .seizoen{font-weight:600;color:var(--blue);margin-bottom:12px}
+.punten{list-style:none;margin-top:20px;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:0.95rem;color:var(--soft)}
+.punten li::before{content:'✓';color:var(--blue);font-weight:700;margin-right:7px}
+.snel{display:block;font-size:0.55em;margin-top:12px;letter-spacing:-0.01em}
 .hulp{margin-top:36px;font-size:0.94rem;scroll-margin-top:96px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
 .top{align-items:start}
@@ -147,8 +150,9 @@ footer a{color:#9ca3af;text-decoration:none;margin-right:18px}
   <div class="wrap two">
     <div>
       <p class="seizoen">2027: weer tijd voor de ledenvergadering</p>
-      <h1>Kascontrole voor uw <em>VvE of vereniging</em></h1>
-      <p class="lead">Upload de financiële stukken en u heeft binnen minuten een helder rapport. Wij doen het handmatige controlewerk, u voert het gesprek over de inhoud. Eenmalig €59 incl. btw, geen abonnement.</p>
+      <h1>Kascontrole voor uw <em>VvE of vereniging</em><span class="snel">Klaar in een paar minuten</span></h1>
+      <p class="lead">Upload de financiële stukken. Wij doen het handmatige controlewerk, u voert het gesprek over de inhoud.</p>
+      <ul class="punten"><li>Eenmalig €59 incl. btw</li><li>Geen abonnement</li></ul>
       <div class="actions">
         <a href="/registreer" class="btn">Account aanmaken</a>
         <a href="/voorbeeld-rapport" class="btn btn-line">Voorbeeldrapport bekijken</a>
