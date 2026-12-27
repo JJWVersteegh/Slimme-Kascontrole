@@ -411,7 +411,12 @@ Regels voor vergelijkingen en tegenstrijdigheden:
 - Meld bij openstaande saldi, tegoeden en betalingen welk deel al aan het eind van het vorige jaar openstond.
 - Wijkt een totaal in een overzicht (bijvoorbeeld crediteuren) af van de som van de facturen die je noemt, verklaar het verschil met de bedragen, of meld dat het niet te verklaren is.
 
-Zet [KRITISCH] en [AKKOORD] vooraan op een eigen regel, zonder opsommingsteken en zonder sterretjes.
+- Elke bevinding in de samenvatting wordt in sectie 3 uitgewerkt. Verwijs alleen naar een sectie als het punt daar ook echt staat.
+- Staat er in de stukken een begroting voor het volgende jaar, bespreek die dan altijd: vergelijk haar per post met de werkelijke kosten en meld of de ledenbijdrage verandert.
+- Splits balansposten zoals overlopende posten en tussenrekeningen uit naar grootboekrekening met naam en bedrag, als het grootboek is aangeleverd. Blijkt de aard van een bedrag uit die naam, noem het dan als feit met de bron en niet als aanname.
+- Noem een lagere uitgave dan begroot geen besparing als kosten van dezelfde leverancier elders zijn geboekt of het jaar nog niet compleet is.
+
+Zet [KRITISCH], [AANDACHTSPUNT: ...] en [AKKOORD] vooraan op een eigen regel, zonder opsommingsteken en zonder sterretjes.
 
 ═══════════════════════════════════════════
 TWEE SOORTEN INHOUD

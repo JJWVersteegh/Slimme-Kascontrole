@@ -50,7 +50,8 @@ export function RapportRenderer({ tekst }: { tekst: string }) {
     .rapport-table th { white-space: normal !important; min-width: unset !important; word-break: break-word; padding: 4px 6px !important; font-size: 8pt !important; }
     .rapport-table td { white-space: normal !important; min-width: unset !important; word-break: break-word; padding: 4px 6px !important; font-size: 8pt !important; }
     h1, h2, h3 { page-break-after: avoid !important; break-after: avoid !important; }
-    h2.section-break { page-break-before: always !important; break-before: always !important; }
+    .rapport-kop { page-break-after: avoid !important; break-after: avoid !important; }
+    hr { display: none !important; }
     h1 + *, h2 + *, h3 + * { page-break-before: avoid !important; break-before: avoid !important; }
     tr { page-break-inside: avoid; }
     .rapport-box { page-break-inside: avoid; }
@@ -137,8 +138,13 @@ export function RapportRenderer({ tekst }: { tekst: string }) {
     }
 
     // Aandachtspunt box
-    if (trimmed.startsWith('[AANDACHTSPUNT:') || trimmed.includes('[AANDACHT]')) {
-      const text = trimmed.replace(/\[AANDACHTSPUNT:/gi, '').replace(/\[AANDACHT\]/gi, '').replace(/\]/, '').trim()
+    const zonderTeken = trimmed.replace(/^[-•*]\s+/, '').replace(/^\*\*(?=\[AANDACHT)/i, '')
+    if (zonderTeken.startsWith('[AANDACHTSPUNT:') || trimmed.includes('[AANDACHT]')) {
+      // "[AANDACHTSPUNT: kopje] toelichting": kopje vet, toelichting erachter
+      const delen = zonderTeken.match(/^\[AANDACHTSPUNT:\s*([^\]]*)\]\s*(.*)$/i)
+      const text = !delen
+        ? bloktekst(zonderTeken, /\[AANDACHT\]/gi)
+        : delen[2].replace(/^\*\*\s*/, '') ? `**${delen[1].replace(/\*\*/g, '')}** — ${delen[2].replace(/^\*\*\s*/, '')}` : delen[1]
       elements.push(
         <div key={k()} className='rapport-box' style={{ background: '#fffbeb', border: '1px solid #fcd34d', borderLeft: '4px solid #f59e0b', borderRadius: '0 8px 8px 0', padding: '16px 20px', margin: '12px 0' }}>
           <div style={{ fontWeight: '700', color: '#92400e', marginBottom: '6px', fontSize: '0.9rem' }}>Aandachtspunt</div>
@@ -178,8 +184,7 @@ export function RapportRenderer({ tekst }: { tekst: string }) {
 
     // H2
     if (trimmed.startsWith('## ')) {
-      const isSectionHeading = /^\d+\./.test(trimmed.slice(3).trim())
-      elements.push(<h2 key={k()} className={isSectionHeading ? 'section-break' : ''} style={{ fontFamily: 'Outfit, sans-serif', fontSize: '1.05rem', fontWeight: '700', color: '#1B2F6E', marginTop: '28px', marginBottom: '8px' }}>{trimmed.slice(3)}</h2>)
+      elements.push(<h2 key={k()} style={{ fontFamily: 'Outfit, sans-serif', fontSize: '1.05rem', fontWeight: '700', color: '#1B2F6E', marginTop: '28px', marginBottom: '8px' }}>{trimmed.slice(3)}</h2>)
       continue
     }
 
@@ -230,8 +235,8 @@ export function RapportRenderer({ tekst }: { tekst: string }) {
       continue
     }
 
-    // Normal paragraph
-    elements.push(<p key={k()} style={{ margin: '4px 0', color: '#10204D', lineHeight: 1.7 }} dangerouslySetInnerHTML={{ __html: formatInline(trimmed) }} />)
+    // Normal paragraph; een regel die alleen uit vette tekst bestaat is een tussenkopje
+    elements.push(<p key={k()} className={/^\*\*[^*]+\*\*:?$/.test(trimmed) ? 'rapport-kop' : undefined} style={{ margin: '4px 0', color: '#10204D', lineHeight: 1.7 }} dangerouslySetInnerHTML={{ __html: formatInline(trimmed) }} />)
   }
 
   if (inTable) flushTable()
