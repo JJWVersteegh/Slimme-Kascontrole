@@ -25,7 +25,7 @@ interface NavbarProps {
 export default function Navbar({ links = publicLinks, rightContent, mobileExtra, className = '' }: NavbarProps) {
   const [open, setOpen] = useState(false)
   const [isLoggedIn, setIsLoggedIn] = useState(false)
-  const isSingleBackLink = links.length === 1
+  const isSingleBackLink = links.length === 1 && !mobileExtra // met extra knoppen is het menu nodig
 
   useEffect(() => {
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
@@ -48,6 +48,7 @@ export default function Navbar({ links = publicLinks, rightContent, mobileExtra,
     <>
       <style>{`
         .skc-nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,0.97);backdrop-filter:blur(12px);border-bottom:1px solid #e2e8f0;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;box-sizing:border-box;width:100%;max-width:100%;transition:box-shadow 0.3s}
+        @media print{.skc-mobile-menu{display:none!important}}
         .skc-nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
         .skc-nav-logo-icon{background:#2F5BFF;width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
         .skc-nav-links{display:flex;gap:28px;list-style:none;align-items:center;flex-wrap:nowrap;white-space:nowrap;margin:0;padding:0}

@@ -1,5 +1,6 @@
 'use client'
 import React from 'react'
+import { voegLabelsSamen, bloktekst, aandachtstekst, isNumericCell } from '@/lib/rapportTekst'
 
 function formatInline(text: string): string {
   return text
@@ -11,24 +12,8 @@ function formatCell(text: string): string {
   const formatted = formatInline(text.trim())
   if (text.includes('✓') && !text.includes('✗')) return `<span style="color:#16a34a;font-weight:600">${formatted}</span>`
   if (text.includes('✗')) return `<span style="color:#dc2626;font-weight:600">${formatted}</span>`
-  if (/^[−\-]\s*€/.test(text.trim())) return `<span style="color:#dc2626">${formatted}</span>`
-  if (/^\+\s*€/.test(text.trim())) return `<span style="color:#16a34a">${formatted}</span>`
+  // Geen kleur op plus en min: bij kosten is "meer" niet goed en "minder" niet slecht
   return formatted
-}
-
-function isNumericCell(text: string): boolean {
-  const t = text.replace(/\*\*/g, '').trim()
-  // Bedragen met €, percentages, of puur numerieke waarden (met punt/komma)
-  // De hele cel moet een getal zijn: een berekening of een sectienummer (3.1) blijft links
-  if (/^\d{1,2}\.\d$/.test(t)) return false
-  return /^[+\-−]?\s*(€\s*)?[+\-−]?\d[\d.,]*\s*%?$/.test(t) || t === '–' || t === '-'
-}
-
-// Tekst voor een Kritisch- of Akkoordblok: zonder opsommingsteken, label en losse sterretjes
-function bloktekst(regel: string, label: RegExp): string {
-  let t = regel.replace(/^[-•*]\s+/, '').replace(label, '').replace(/\*{4}/g, '').trim()
-  if ((t.match(/\*\*/g)?.length ?? 0) % 2 === 1) t = t.replace('**', '')
-  return t.trim()
 }
 
 function parseTableRow(line: string): string[] {
@@ -56,7 +41,7 @@ export function RapportRenderer({ tekst }: { tekst: string }) {
     tr { page-break-inside: avoid; }
     .rapport-box { page-break-inside: avoid; }
   }`
-  const lines = tekst.split('\n')
+  const lines = voegLabelsSamen(tekst)
   const elements: React.ReactNode[] = []
   let tableRows: string[][] = []
   let inTable = false
@@ -138,13 +123,8 @@ export function RapportRenderer({ tekst }: { tekst: string }) {
     }
 
     // Aandachtspunt box
-    const zonderTeken = trimmed.replace(/^[-•*]\s+/, '').replace(/^\*\*(?=\[AANDACHT)/i, '')
-    if (zonderTeken.startsWith('[AANDACHTSPUNT:') || trimmed.includes('[AANDACHT]')) {
-      // "[AANDACHTSPUNT: kopje] toelichting": kopje vet, toelichting erachter
-      const delen = zonderTeken.match(/^\[AANDACHTSPUNT:\s*([^\]]*)\]\s*(.*)$/i)
-      const text = !delen
-        ? bloktekst(zonderTeken, /\[AANDACHT\]/gi)
-        : delen[2].replace(/^\*\*\s*/, '') ? `**${delen[1].replace(/\*\*/g, '')}** — ${delen[2].replace(/^\*\*\s*/, '')}` : delen[1]
+    const text = aandachtstekst(trimmed)
+    if (text !== null) {
       elements.push(
         <div key={k()} className='rapport-box' style={{ background: '#fffbeb', border: '1px solid #fcd34d', borderLeft: '4px solid #f59e0b', borderRadius: '0 8px 8px 0', padding: '16px 20px', margin: '12px 0' }}>
           <div style={{ fontWeight: '700', color: '#92400e', marginBottom: '6px', fontSize: '0.9rem' }}>Aandachtspunt</div>
@@ -223,8 +203,9 @@ export function RapportRenderer({ tekst }: { tekst: string }) {
       continue
     }
 
-    // Empty line
+    // Empty line; niet direct na een kopje, anders kan het kopje los onderaan een pagina komen
     if (trimmed === '') {
+      if (/^#{1,3} /.test((lines[i - 1] || '').trim())) continue
       elements.push(<div key={k()} style={{ height: '6px' }} />)
       continue
     }

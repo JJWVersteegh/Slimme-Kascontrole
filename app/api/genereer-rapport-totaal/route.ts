@@ -428,7 +428,10 @@ Regels voor vergelijkingen en tegenstrijdigheden:
 - Splits balansposten zoals overlopende posten en tussenrekeningen uit naar grootboekrekening met naam en bedrag, als het grootboek is aangeleverd. Blijkt de aard van een bedrag uit die naam, noem het dan als feit met de bron en niet als aanname.
 - Noem een lagere uitgave dan begroot geen besparing als kosten van dezelfde leverancier elders zijn geboekt of het jaar nog niet compleet is.
 
-Zet [KRITISCH], [AANDACHTSPUNT: ...] en [AKKOORD] vooraan op een eigen regel, zonder opsommingsteken en zonder sterretjes.
+- Vergelijk de grootste kostenpost altijd met het vorige jaar, over dezelfde maanden.
+- Noemt de samenvatting een twijfel en is er ook een stuk dat het tegendeel aangeeft, noem dat dan in dezelfde bullet.
+
+Begin de regel met [KRITISCH], [AANDACHTSPUNT: ...] of [AKKOORD] en zet de tekst direct erachter op DEZELFDE regel, zonder opsommingsteken en zonder sterretjes.
 
 ═══════════════════════════════════════════
 TWEE SOORTEN INHOUD

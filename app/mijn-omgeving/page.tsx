@@ -120,6 +120,27 @@ export default function MijnOmgeving() {
     if (toonRapport) window.scrollTo(0, 0)
   }, [toonRapport])
 
+  const [pdfBezig, setPdfBezig] = useState(false)
+
+  async function downloadPdf() {
+    if (!rapportTekstVoorWeergave || pdfBezig) return
+    setPdfBezig(true)
+    try {
+      const moment = huidigRapport?.gegenereerd_op ? new Date(huidigRapport.gegenereerd_op) : null
+      const { downloadRapportPdf } = await import('@/lib/rapportPdf')
+      await downloadRapportPdf(rapportTekstVoorWeergave, {
+        vereniging: geselecteerdeVereniging?.naam || '',
+        boekjaar: rapportBoekjaar,
+        gegenereerd: moment ? `Gegenereerd op ${moment.toLocaleDateString('nl-NL')} om ${moment.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' })}` : undefined,
+      })
+    } catch (e) {
+      console.error(e)
+      alert('PDF maken mislukt')
+    } finally {
+      setPdfBezig(false)
+    }
+  }
+
   async function downloadWord() {
     const { data: { session } } = await supabase.auth.getSession()
     const params = new URLSearchParams({ boekjaar: rapportBoekjaar })
@@ -719,14 +740,16 @@ async function zoekAdres(pc: string, hn: string) {
         links={[{ href: '/', label: '← Terug naar home' }]}
         rightContent={(
           <div style={{ display: 'flex', gap: '8px' }}>
-            <button onClick={() => window.print()} style={{ background: '#2F5BFF', color: 'white', padding: '10px 20px', borderRadius: '12px', border: 'none', cursor: 'pointer', fontWeight: '600', fontSize: '0.84rem', fontFamily: 'Outfit, sans-serif' }}>Afdrukken / PDF</button>
+            <button onClick={() => window.print()} style={{ background: '#2F5BFF', color: 'white', padding: '10px 20px', borderRadius: '12px', border: 'none', cursor: 'pointer', fontWeight: '600', fontSize: '0.84rem', fontFamily: 'Outfit, sans-serif' }}>Afdrukken</button>
+            <button onClick={downloadPdf} disabled={pdfBezig} style={{ background: 'white', color: '#2F5BFF', padding: '10px 20px', borderRadius: '12px', border: '1.5px solid #2F5BFF', cursor: 'pointer', fontWeight: '600', fontSize: '0.84rem', fontFamily: 'Outfit, sans-serif' }}>{pdfBezig ? 'PDF maken...' : 'Download PDF'}</button>
             <button onClick={downloadWord} style={{ background: 'white', color: '#2F5BFF', padding: '10px 20px', borderRadius: '12px', border: '1.5px solid #2F5BFF', cursor: 'pointer', fontWeight: '600', fontSize: '0.84rem', fontFamily: 'Outfit, sans-serif' }}>Download Word</button>
             <button onClick={() => setToonRapport(false)} style={{ background: 'white', color: '#1B2F6E', padding: '10px 20px', borderRadius: '12px', border: '1.5px solid #C7D6FF', cursor: 'pointer', fontWeight: '600', fontSize: '0.84rem', fontFamily: 'Outfit, sans-serif' }}>← Terug</button>
           </div>
         )}
         mobileExtra={(
           <div style={{ borderTop: '1px solid #e2e8f0', marginTop: '8px', paddingTop: '12px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <button onClick={() => window.print()} style={{ background: '#2F5BFF', color: 'white', padding: '12px 16px', borderRadius: '12px', border: 'none', cursor: 'pointer', fontWeight: '700', fontSize: '0.84rem', fontFamily: 'Outfit, sans-serif' }}>Afdrukken / PDF</button>
+            <button onClick={() => window.print()} style={{ background: '#2F5BFF', color: 'white', padding: '12px 16px', borderRadius: '12px', border: 'none', cursor: 'pointer', fontWeight: '700', fontSize: '0.84rem', fontFamily: 'Outfit, sans-serif' }}>Afdrukken</button>
+            <button onClick={downloadPdf} disabled={pdfBezig} style={{ background: 'white', color: '#2F5BFF', padding: '12px 16px', borderRadius: '12px', border: '1.5px solid #2F5BFF', cursor: 'pointer', fontWeight: '700', fontSize: '0.84rem', fontFamily: 'Outfit, sans-serif' }}>{pdfBezig ? 'PDF maken...' : 'Download PDF'}</button>
             <button onClick={downloadWord} style={{ background: 'white', color: '#2F5BFF', padding: '12px 16px', borderRadius: '12px', border: '1.5px solid #2F5BFF', cursor: 'pointer', fontWeight: '700', fontSize: '0.84rem', fontFamily: 'Outfit, sans-serif' }}>Download Word</button>
             <button onClick={() => setToonRapport(false)} style={{ background: 'white', color: '#1B2F6E', padding: '12px 16px', borderRadius: '12px', border: '1.5px solid #C7D6FF', cursor: 'pointer', fontWeight: '600', fontSize: '0.84rem', fontFamily: 'Outfit, sans-serif' }}>← Terug</button>
           </div>
