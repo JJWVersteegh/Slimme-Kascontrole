@@ -914,7 +914,6 @@ async function zoekAdres(pc: string, hn: string) {
           { href: '/#waarom', label: 'Waarom' },
           { href: '/#handleidingen', label: 'Handleidingen' },
           { href: '/#over-ons', label: 'Over ons' },
-          { href: '/#tarieven', label: 'Tarieven' },
           { href: '/#contact', label: 'Contact' },
         ]}
         rightContent={(
@@ -924,7 +923,6 @@ async function zoekAdres(pc: string, hn: string) {
               <li><a href="/#waarom">Waarom</a></li>
               <li><a href="/#handleidingen">Handleidingen</a></li>
               <li><a href="/#over-ons">Over ons</a></li>
-              <li><a href="/#tarieven">Tarieven</a></li>
               <li><a href="/#contact">Contact</a></li>
             </ul>
             <span style={{ fontSize: '0.78rem', color: '#475578', display: 'flex', flexDirection: 'column', alignItems: 'flex-end', lineHeight: 1.3 }}>

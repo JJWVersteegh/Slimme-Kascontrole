@@ -3,7 +3,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
-  title: 'Twinq exporteren voor kascontrole | Slimme Kascontrole',
+  title: 'Twinq exporteren voor kascontrole',
   description: 'Exporteer uw Twinq-bestanden en upload ze voor uw kascontrolerapport. Stap-voor-stap uitleg.',
   alternates: { canonical: '/bronnen/twinq' },
 }

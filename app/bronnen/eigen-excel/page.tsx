@@ -3,7 +3,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
-  title: 'Eigen Excel kasboek gebruiken | Slimme Kascontrole',
+  title: 'Eigen Excel kasboek gebruiken',
   description: 'Gebruik uw eigen Excel-kasboek voor uw kascontrolerapport. Download de template en upload uw bestanden.',
   alternates: { canonical: '/bronnen/eigen-excel' },
 }

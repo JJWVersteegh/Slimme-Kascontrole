@@ -1,0 +1,12 @@
+# Slimme Kascontrole
+
+> Online kascontrolerapport voor VvE's, verenigingen en stichtingen in Nederland. U uploadt de financiële stukken en ontvangt een rapport voor de ledenvergadering. Eenmalig €59 incl. btw, geen abonnement. Aanbieder: Vertras B.V., Bergschenhoek.
+
+## Pagina's
+- [Homepage](https://www.slimmekascontrole.nl/): wat het is en hoe het werkt
+- [VvE kascontrole](https://www.slimmekascontrole.nl/vve-kascontrole)
+- [De kascommissie](https://www.slimmekascontrole.nl/vve-kascommissie)
+- [Checklist kascontrole](https://www.slimmekascontrole.nl/vve-kascontrole-checklist)
+- [Voorbeeldrapport](https://www.slimmekascontrole.nl/voorbeeld-rapport)
+- [Sportverenigingen](https://www.slimmekascontrole.nl/sportvereniging-kascontrole)
+- [Stichtingen](https://www.slimmekascontrole.nl/stichting-kascontrole)

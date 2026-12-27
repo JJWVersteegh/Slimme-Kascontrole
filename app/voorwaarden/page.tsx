@@ -3,7 +3,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
-  title: 'Algemene Voorwaarden | Slimme Kascontrole',
+  title: 'Algemene Voorwaarden',
   description: 'Lees de algemene voorwaarden van Slimme Kascontrole, een dienst van Vertras B.V.',
   alternates: { canonical: '/voorwaarden' },
 }

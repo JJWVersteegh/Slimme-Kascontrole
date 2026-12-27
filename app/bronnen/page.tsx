@@ -3,7 +3,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
-  title: 'Bronnen & Koppelingen | Slimme Kascontrole',
+  title: 'Bronnen & Koppelingen',
   description: 'Exporteer uw financiële bestanden vanuit Twinq, Isabel, Yuki of eigen Excel voor uw kascontrolerapport.',
   alternates: { canonical: '/bronnen' },
 }

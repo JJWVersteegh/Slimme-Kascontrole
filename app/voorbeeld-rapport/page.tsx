@@ -1,5 +1,11 @@
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+export const metadata = {
+  title: 'Voorbeeld kascontrolerapport VvE (PDF)',
+  description: 'Bekijk een voorbeeld van een kascommissierapport voor een VvE: banksaldi, begroting, openstaande posten en advies aan de ledenvergadering. Met fictieve gegevens.',
+  alternates: { canonical: '/voorbeeld-rapport' },
+}
+
 export default function VoorbeeldRapportPage() {
   return (
     <>

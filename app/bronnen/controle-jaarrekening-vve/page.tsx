@@ -2,10 +2,10 @@ import type { Metadata } from 'next'
 import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
-  title: 'Controle Jaarrekening VvE – Professioneel en volledig | Slimme Kascontrole',
+  title: 'Controle Jaarrekening VvE – Professioneel en volledig',
   description: 'Laat de jaarrekening van uw VvE professioneel controleren. Volledig rapport in minuten. Eenmalig €59 incl. btw — geen abonnement. Klaar voor de ALV.',
-  alternates: { canonical: '/controle-jaarrekening-vve' },
-  openGraph: { title: 'Controle Jaarrekening VvE – Professioneel en volledig | Slimme Kascontrole', description: 'Laat de jaarrekening van uw VvE professioneel controleren. Volledig rapport in minuten. Eenmalig €59.', url: 'https://www.slimmekascontrole.nl/controle-jaarrekening-vve', images: [{ url: '/og-image.jpg', width: 1200, height: 630 }] },
+  alternates: { canonical: '/bronnen/controle-jaarrekening-vve' },
+  openGraph: { title: 'Controle Jaarrekening VvE – Professioneel en volledig | Slimme Kascontrole', description: 'Laat de jaarrekening van uw VvE professioneel controleren. Volledig rapport in minuten. Eenmalig €59.', url: 'https://www.slimmekascontrole.nl/bronnen/controle-jaarrekening-vve', images: [{ url: '/og-image.jpg', width: 1200, height: 630 }] },
   twitter: { card: 'summary_large_image', title: 'Controle Jaarrekening VvE – Professioneel en volledig | Slimme Kascontrole', images: ['/og-image.jpg'] },
 }
 

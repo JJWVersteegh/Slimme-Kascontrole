@@ -12,9 +12,6 @@ export const metadata: Metadata = {
     template: "%s | Slimme Kascontrole",
   },
   description: "Professioneel kascontrolerapport voor uw VvE, sportvereniging of stichting. Volledig gecontroleerd, klaar voor de ALV. Eenmalig €59 incl. btw.",
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     locale: "nl_NL",

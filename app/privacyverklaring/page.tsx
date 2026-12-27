@@ -3,7 +3,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 
 export const metadata: Metadata = {
-  title: 'Privacyverklaring | Slimme Kascontrole',
+  title: 'Privacyverklaring',
   description: 'Lees hoe Slimme Kascontrole omgaat met uw persoonsgegevens. AVG-conform, veilig en transparant.',
   alternates: { canonical: '/privacyverklaring' },
 }
