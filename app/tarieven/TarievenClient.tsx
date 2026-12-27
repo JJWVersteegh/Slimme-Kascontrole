@@ -68,17 +68,17 @@ export default function TarievenClient() {
 
   return (
     <>
-    <main style={{ minHeight: '100vh', paddingTop: '72px', background: '#f8fafc', fontFamily: 'Inter, sans-serif' }}>
+    <main style={{ minHeight: '100vh', paddingTop: '72px', background: '#F6F9FF', fontFamily: 'Outfit, sans-serif' }}>
       <Navbar links={[{ href: '/mijn-omgeving', label: 'Mijn omgeving →' }]} />
 
       <div style={{ maxWidth: '560px', margin: '0 auto', padding: '80px 24px' }}>
         <div style={{ textAlign: 'center', marginBottom: '48px' }}>
-          <p style={{ fontSize: '0.75rem', fontWeight: '600', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#2563EB', marginBottom: '12px' }}>Tarieven</p>
-          <h1 style={{ fontSize: '2.4rem', fontWeight: '700', color: '#1e3a8a', marginBottom: '16px' }}>Eenmalig tarief</h1>
-          <p style={{ color: '#475569', fontSize: '1.05rem', marginBottom: '32px' }}>Eerlijke prijs, geen verrassingen. Vul uw gegevens in en betaal direct via iDEAL.</p>
+          <p style={{ fontSize: '0.75rem', fontWeight: '600', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#2F5BFF', marginBottom: '12px' }}>Tarieven</p>
+          <h1 style={{ fontSize: '2.4rem', fontWeight: '700', color: '#1B2F6E', marginBottom: '16px' }}>Eenmalig tarief</h1>
+          <p style={{ color: '#475578', fontSize: '1.05rem', marginBottom: '32px' }}>Eerlijke prijs, geen verrassingen. Vul uw gegevens in en betaal direct via iDEAL.</p>
         </div>
 
-        <div style={{ background: '#1e3a8a', borderRadius: '16px', padding: '40px 36px', color: 'white', position: 'relative', marginBottom: '24px' }}>
+        <div style={{ background: '#1B2F6E', borderRadius: '16px', padding: '40px 36px', color: 'white', position: 'relative', marginBottom: '24px' }}>
           <div style={{ position: 'absolute', top: '-12px', left: '50%', transform: 'translateX(-50%)', background: '#f59e0b', color: 'white', fontSize: '0.7rem', fontWeight: '700', padding: '4px 14px', borderRadius: '20px', letterSpacing: '0.05em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>Eenmalig — geen abonnement</div>
           <div style={{ textAlign: 'center', marginBottom: '28px' }}>
             <div style={{ fontSize: '3.5rem', fontWeight: '700', lineHeight: 1, marginBottom: '4px' }}>€ 59</div>
@@ -86,7 +86,7 @@ export default function TarievenClient() {
           </div>
           {['Volledig gecontroleerd kascontrolerapport', 'AI-analyse & afwijkingsdetectie', 'Meerdere boekjaren uploaden', 'Trendanalyse over meerdere jaren', 'PDF-export', 'E-mail ondersteuning'].map(f => (
             <div key={f} style={{ display: 'flex', gap: '10px', marginBottom: '12px', fontSize: '0.9rem', color: 'rgba(255,255,255,0.9)' }}>
-              <span style={{ color: '#93c5fd', fontWeight: '700', flexShrink: 0 }}>✓</span> {f}
+              <span style={{ color: '#9DB6FF', fontWeight: '700', flexShrink: 0 }}>✓</span> {f}
             </div>
           ))}
 
@@ -104,14 +104,14 @@ export default function TarievenClient() {
             <button
               onClick={handleBestellen}
               disabled={loading}
-              style={{ display: 'block', width: '100%', padding: '15px', borderRadius: '8px', background: '#f59e0b', color: 'white', border: 'none', fontSize: '1rem', fontWeight: '700', cursor: loading ? 'not-allowed' : 'pointer', opacity: loading ? 0.7 : 1, fontFamily: 'Inter, sans-serif' }}
+              style={{ display: 'block', width: '100%', padding: '15px', borderRadius: '8px', background: '#f59e0b', color: 'white', border: 'none', fontSize: '1rem', fontWeight: '700', cursor: loading ? 'not-allowed' : 'pointer', opacity: loading ? 0.7 : 1, fontFamily: 'Outfit, sans-serif' }}
             >
               {loading ? 'Laden...' : '🔒 Nu bestellen – iDEAL of creditcard'}
             </button>
           </div>
         </div>
 
-        <p style={{ textAlign: 'center', fontSize: '0.85rem', color: '#475569' }}>
+        <p style={{ textAlign: 'center', fontSize: '0.85rem', color: '#475578' }}>
           Veilige betaling via Stripe · Factuur per e-mail · Na betaling direct aan de slag
         </p>
       </div>

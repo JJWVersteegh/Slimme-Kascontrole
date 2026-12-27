@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function IsabelYukiBron() {
   return (
-    <main style={{ minHeight: '100vh', paddingTop: '72px', background: '#f8fafc', fontFamily: 'Outfit, sans-serif' }}>
+    <main style={{ minHeight: '100vh', paddingTop: '72px', background: '#F6F9FF', fontFamily: 'Outfit, sans-serif' }}>
       <style>{`
         .site-nav { box-sizing: border-box; width: 100%; }
         @media (max-width: 900px) {
@@ -28,14 +28,14 @@ export default function IsabelYukiBron() {
 
         {/* Header */}
         <div style={{ fontSize: '2rem', marginBottom: '12px' }}>💼</div>
-        <h1 style={{ fontFamily: 'Outfit, sans-serif', fontSize: '2.2rem', fontWeight: '700', color: '#0f172a', marginBottom: '12px' }}>Bestanden exporteren uit Isabel / Yuki</h1>
-        <p style={{ color: '#475569', fontSize: '1rem', lineHeight: 1.7, marginBottom: '48px', maxWidth: '640px' }}>
+        <h1 style={{ fontFamily: 'Outfit, sans-serif', fontSize: '2.2rem', fontWeight: '700', color: '#10204D', marginBottom: '12px' }}>Bestanden exporteren uit Isabel / Yuki</h1>
+        <p style={{ color: '#475578', fontSize: '1rem', lineHeight: 1.7, marginBottom: '48px', maxWidth: '640px' }}>
           Isabel en Yuki zijn populaire boekhoudpakketten voor Nederlandse verenigingen en VvE's. Hieronder leggen we uit welke exports u nodig heeft en hoe u ze downloadt.
         </p>
 
         {/* Tabs Isabel vs Yuki */}
-        <div style={{ background: '#eff6ff', borderRadius: '16px', padding: '28px', marginBottom: '40px', border: '1px solid #bfdbfe' }}>
-          <h2 style={{ fontWeight: '700', color: '#1e3a8a', fontSize: '1rem', marginBottom: '16px' }}>📋 Wat heeft u nodig?</h2>
+        <div style={{ background: '#EAF1FF', borderRadius: '16px', padding: '28px', marginBottom: '40px', border: '1px solid #C7D6FF' }}>
+          <h2 style={{ fontWeight: '700', color: '#1B2F6E', fontSize: '1rem', marginBottom: '16px' }}>📋 Wat heeft u nodig?</h2>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
             {[
               '✓ Jaarrekening / resultatenrekening',
@@ -45,13 +45,13 @@ export default function IsabelYukiBron() {
               '✓ Crediteuren overzicht',
               '✓ Begroting vs. werkelijk',
             ].map((item, i) => (
-              <div key={i} style={{ fontSize: '0.88rem', color: '#1e3a8a', fontWeight: '500' }}>{item}</div>
+              <div key={i} style={{ fontSize: '0.88rem', color: '#1B2F6E', fontWeight: '500' }}>{item}</div>
             ))}
           </div>
         </div>
 
         {/* Isabel sectie */}
-        <h2 style={{ fontWeight: '700', color: '#0f172a', fontSize: '1.2rem', marginBottom: '20px', paddingBottom: '12px', borderBottom: '2px solid #e2e8f0' }}>Exporteren uit Isabel</h2>
+        <h2 style={{ fontWeight: '700', color: '#10204D', fontSize: '1.2rem', marginBottom: '20px', paddingBottom: '12px', borderBottom: '2px solid #e2e8f0' }}>Exporteren uit Isabel</h2>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginBottom: '48px' }}>
           {[
@@ -90,11 +90,11 @@ export default function IsabelYukiBron() {
             },
           ].map((item, idx) => (
             <div key={idx} style={{ background: 'white', borderRadius: '12px', padding: '24px', border: '1px solid #e2e8f0' }}>
-              <h3 style={{ fontWeight: '700', color: '#0f172a', fontSize: '0.95rem', marginBottom: '12px' }}>{item.titel}</h3>
+              <h3 style={{ fontWeight: '700', color: '#10204D', fontSize: '0.95rem', marginBottom: '12px' }}>{item.titel}</h3>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                 {item.stappen.map((stap, i) => (
-                  <div key={i} style={{ display: 'flex', gap: '10px', fontSize: '0.85rem', color: '#0f172a' }}>
-                    <span style={{ color: '#2563EB', fontWeight: '700', flexShrink: 0 }}>{i + 1}.</span>
+                  <div key={i} style={{ display: 'flex', gap: '10px', fontSize: '0.85rem', color: '#10204D' }}>
+                    <span style={{ color: '#2F5BFF', fontWeight: '700', flexShrink: 0 }}>{i + 1}.</span>
                     <span>{stap}</span>
                   </div>
                 ))}
@@ -104,7 +104,7 @@ export default function IsabelYukiBron() {
         </div>
 
         {/* Yuki sectie */}
-        <h2 style={{ fontWeight: '700', color: '#0f172a', fontSize: '1.2rem', marginBottom: '20px', paddingBottom: '12px', borderBottom: '2px solid #e2e8f0' }}>Exporteren uit Yuki</h2>
+        <h2 style={{ fontWeight: '700', color: '#10204D', fontSize: '1.2rem', marginBottom: '20px', paddingBottom: '12px', borderBottom: '2px solid #e2e8f0' }}>Exporteren uit Yuki</h2>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginBottom: '48px' }}>
           {[
@@ -151,11 +151,11 @@ export default function IsabelYukiBron() {
             },
           ].map((item, idx) => (
             <div key={idx} style={{ background: 'white', borderRadius: '12px', padding: '24px', border: '1px solid #e2e8f0' }}>
-              <h3 style={{ fontWeight: '700', color: '#0f172a', fontSize: '0.95rem', marginBottom: '12px' }}>{item.titel}</h3>
+              <h3 style={{ fontWeight: '700', color: '#10204D', fontSize: '0.95rem', marginBottom: '12px' }}>{item.titel}</h3>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                 {item.stappen.map((stap, i) => (
-                  <div key={i} style={{ display: 'flex', gap: '10px', fontSize: '0.85rem', color: '#0f172a' }}>
-                    <span style={{ color: '#2563EB', fontWeight: '700', flexShrink: 0 }}>{i + 1}.</span>
+                  <div key={i} style={{ display: 'flex', gap: '10px', fontSize: '0.85rem', color: '#10204D' }}>
+                    <span style={{ color: '#2F5BFF', fontWeight: '700', flexShrink: 0 }}>{i + 1}.</span>
                     <span>{stap}</span>
                   </div>
                 ))}
@@ -183,10 +183,10 @@ export default function IsabelYukiBron() {
           </p>
         </div>
         {/* CTA */}
-        <div style={{ background: '#1e3a8a', borderRadius: '16px', padding: '32px', textAlign: 'center' }}>
+        <div style={{ background: '#1B2F6E', borderRadius: '16px', padding: '32px', textAlign: 'center' }}>
           <h2 style={{ color: 'white', fontSize: '1.3rem', fontWeight: '700', marginBottom: '10px' }}>Klaar met downloaden?</h2>
           <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.9rem', marginBottom: '24px' }}>Upload uw bestanden in uw Slimme Kascontrole omgeving en genereer uw rapport.</p>
-          <a href="/mijn-omgeving" style={{ background: '#2563EB', color: 'white', padding: '13px 28px', borderRadius: '8px', textDecoration: 'none', fontWeight: '700', fontSize: '0.95rem' }}>Ga naar mijn omgeving →</a>
+          <a href="/mijn-omgeving" style={{ background: '#2F5BFF', color: 'white', padding: '13px 28px', borderRadius: '8px', textDecoration: 'none', fontWeight: '700', fontSize: '0.95rem' }}>Ga naar mijn omgeving →</a>
         </div>
 
       </div>

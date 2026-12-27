@@ -11,11 +11,11 @@ export const metadata: Metadata = {
 export default function Privacyverklaring() {
   return (
     <>
-    <main style={{ minHeight: '100vh', paddingTop: '72px', background: '#f8fafc', fontFamily: 'Outfit, sans-serif' }}>
+    <main style={{ minHeight: '100vh', paddingTop: '72px', background: '#F6F9FF', fontFamily: 'Outfit, sans-serif' }}>
       <Navbar links={[{ href: '/', label: '← Terug naar home' }]} />
       <div style={{ maxWidth: '720px', margin: '0 auto', padding: '64px 24px' }}>
-        <h1 style={{ fontSize: '2rem', fontWeight: '700', color: '#0f172a', marginBottom: '8px' }}>Privacyverklaring</h1>
-        <p style={{ color: '#475569', marginBottom: '40px', fontSize: '0.9rem' }}>Slimme Kascontrole · Vertras B.V. · Versie 1.0 · Mei 2025</p>
+        <h1 style={{ fontSize: '2rem', fontWeight: '700', color: '#10204D', marginBottom: '8px' }}>Privacyverklaring</h1>
+        <p style={{ color: '#475578', marginBottom: '40px', fontSize: '0.9rem' }}>Slimme Kascontrole · Vertras B.V. · Versie 1.0 · Mei 2025</p>
         {[
           {
             t: '1. Wie zijn wij',
@@ -59,14 +59,14 @@ export default function Privacyverklaring() {
           },
         ].map((item, i) => (
           <div key={i} style={{ marginBottom: '28px' }}>
-            <h2 style={{ fontSize: '1rem', fontWeight: '700', color: '#0f172a', marginBottom: '8px' }}>{item.t}</h2>
-            <p style={{ fontSize: '0.92rem', color: '#475569', lineHeight: 1.7 }}>{item.c}</p>
+            <h2 style={{ fontSize: '1rem', fontWeight: '700', color: '#10204D', marginBottom: '8px' }}>{item.t}</h2>
+            <p style={{ fontSize: '0.92rem', color: '#475578', lineHeight: 1.7 }}>{item.c}</p>
           </div>
         ))}
-        <div style={{ marginTop: '40px', padding: '20px', background: '#eff6ff', borderRadius: '12px', border: '1px solid #bfdbfe' }}>
-          <p style={{ fontSize: '0.88rem', color: '#1e3a8a', lineHeight: 1.7 }}>
+        <div style={{ marginTop: '40px', padding: '20px', background: '#EAF1FF', borderRadius: '12px', border: '1px solid #C7D6FF' }}>
+          <p style={{ fontSize: '0.88rem', color: '#1B2F6E', lineHeight: 1.7 }}>
             <strong>Contact:</strong> Vertras B.V. · Bergschenhoek, Nederland<br />
-            E-mail: <a href="mailto:info@vertras.nl" style={{ color: '#2563EB' }}>info@vertras.nl</a> · Tel: <a href="tel:0624235829" style={{ color: '#2563EB' }}>06-24235829</a>
+            E-mail: <a href="mailto:info@vertras.nl" style={{ color: '#2F5BFF' }}>info@vertras.nl</a> · Tel: <a href="tel:0624235829" style={{ color: '#2F5BFF' }}>06-24235829</a>
           </p>
         </div>
       </div>

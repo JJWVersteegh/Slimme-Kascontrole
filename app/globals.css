@@ -3,17 +3,17 @@
 @tailwind utilities;
 
 :root {
-  --blue:        #2563EB;
-  --blue-dark:   #1D4ED8;
-  --blue-deeper: #1e3a8a;
-  --blue-light:  #93c5fd;
-  --blue-pale:   #eff6ff;
-  --blue-mid:    #3b82f6;
+  --blue:        #2F5BFF;
+  --blue-dark:   #2448D8;
+  --blue-deeper: #1B2F6E;
+  --blue-light:  #9DB6FF;
+  --blue-pale:   #EAF1FF;
+  --blue-mid:    #4D73FF;
   --gold:        #f59e0b;
   --white:       #ffffff;
-  --ink:         #0f172a;
-  --ink-soft:    #475569;
-  --cream:       #f8fafc;
+  --ink:         #10204D;
+  --ink-soft:    #475578;
+  --cream:       #F6F9FF;
   --border:      #e2e8f0;
 }
 

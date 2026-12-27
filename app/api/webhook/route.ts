@@ -348,7 +348,7 @@ export async function POST(req: NextRequest) {
         to: bevestigingEmail,
         subject: `✓ Betaling ontvangen – Kascontrole boekjaar ${boekjaar}`,
         html: `<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto">
-          <div style="background:#1e3a8a;padding:32px;text-align:center">
+          <div style="background:#1B2F6E;padding:32px;text-align:center">
             <h1 style="color:white;margin:0">✓ Betaling ontvangen!</h1>
           </div>
           <div style="padding:40px 32px">
@@ -356,7 +356,7 @@ export async function POST(req: NextRequest) {
             <p>Uw factuur ontvangt u apart per e-mail van Moneybird.</p>
             <p>Uw geüploade bestanden staan klaar. Klik hieronder om uw rapport te genereren.</p>
             <div style="text-align:center;margin:32px 0">
-              <a href="${baseUrl}/mijn-omgeving" style="background:#2563EB;color:white;padding:16px 32px;border-radius:8px;text-decoration:none;font-weight:bold">Genereer mijn rapport →</a>
+              <a href="${baseUrl}/mijn-omgeving" style="background:#2F5BFF;color:white;padding:16px 32px;border-radius:8px;text-decoration:none;font-weight:bold">Genereer mijn rapport →</a>
             </div>
           </div>
         </div>`,

@@ -61,13 +61,13 @@ export default function RapportGenerator() {
 
   const inputStyle = {
     width: '100%', padding: '12px 14px', borderRadius: '8px',
-    border: '1.5px solid #c8e0d4', fontSize: '0.95rem',
-    background: 'white', outline: 'none', fontFamily: 'Inter, sans-serif'
+    border: '1.5px solid #C7D6FF', fontSize: '0.95rem',
+    background: 'white', outline: 'none', fontFamily: 'Outfit, sans-serif'
   }
 
   const labelStyle = {
     display: 'block' as const, fontWeight: '600' as const,
-    color: '#1e3a8a', marginBottom: '6px', fontSize: '0.9rem'
+    color: '#1B2F6E', marginBottom: '6px', fontSize: '0.9rem'
   }
 
   return (
@@ -87,16 +87,16 @@ export default function RapportGenerator() {
         }
       `}</style>
 
-      <main style={{ minHeight: '100vh', background: '#f8fafc', fontFamily: 'Inter, sans-serif' }}>
+      <main style={{ minHeight: '100vh', background: '#F6F9FF', fontFamily: 'Outfit, sans-serif' }}>
         {/* Nav */}
-        <nav className="no-print" style={{ background: 'white', borderBottom: '1px solid #e0ede6', padding: '16px 48px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <nav className="no-print" style={{ background: 'white', borderBottom: '1px solid #DBE6FF', padding: '16px 48px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <a href="/" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}>
-            <div style={{ background: '#2563EB', width: '32px', height: '32px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <svg width="18" height="18" viewBox="0 0 22 22" fill="none"><polyline points="3,12 9,18 19,6" stroke="white" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            <div style={{ background: '#2F5BFF', width: '32px', height: '32px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <svg width="18" height="18" viewBox="0 0 22 22" fill="none"><polyline points="3,12 9,18 19,6" stroke="white" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" /><circle cx="18.5" cy="17" r="2.4" fill="#5EEAD4"/></svg>
             </div>
-            <span style={{ fontWeight: '700', color: '#1e3a8a' }}>Slimme Kascontrole</span>
+            <span style={{ fontWeight: '700', color: '#1B2F6E' }}>Slimme Kascontrole</span>
           </a>
-          <a href="/mijn-omgeving" style={{ color: '#1e3a8a', textDecoration: 'none', fontSize: '0.9rem' }}>← Mijn omgeving</a>
+          <a href="/mijn-omgeving" style={{ color: '#1B2F6E', textDecoration: 'none', fontSize: '0.9rem' }}>← Mijn omgeving</a>
         </nav>
 
         <div style={{ maxWidth: '800px', margin: '0 auto', padding: '48px 24px' }}>
@@ -108,15 +108,15 @@ export default function RapportGenerator() {
                 <div key={s} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <div style={{
                     width: '32px', height: '32px', borderRadius: '50%',
-                    background: stap >= s ? '#1e3a8a' : '#e0ede6',
-                    color: stap >= s ? 'white' : '#475569',
+                    background: stap >= s ? '#1B2F6E' : '#DBE6FF',
+                    color: stap >= s ? 'white' : '#475578',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     fontWeight: '700', fontSize: '0.85rem'
                   }}>{s}</div>
-                  <span style={{ fontSize: '0.85rem', color: stap >= s ? '#1e3a8a' : '#475569', fontWeight: stap === s ? '600' : '400' }}>
+                  <span style={{ fontSize: '0.85rem', color: stap >= s ? '#1B2F6E' : '#475578', fontWeight: stap === s ? '600' : '400' }}>
                     {s === 1 ? 'Verenigingsgegevens' : 'Financiële gegevens'}
                   </span>
-                  {s < 2 && <div style={{ width: '40px', height: '2px', background: stap > s ? '#1e3a8a' : '#e0ede6' }} />}
+                  {s < 2 && <div style={{ width: '40px', height: '2px', background: stap > s ? '#1B2F6E' : '#DBE6FF' }} />}
                 </div>
               ))}
             </div>
@@ -125,11 +125,11 @@ export default function RapportGenerator() {
           {/* STAP 1: Verenigingsgegevens */}
           {stap === 1 && (
             <div>
-              <h1 style={{ fontSize: '1.8rem', fontWeight: '700', color: '#1e3a8a', marginBottom: '8px' }}>Kascontrolerapport genereren</h1>
-              <p style={{ color: '#475569', marginBottom: '40px' }}>Vul de gegevens in en ontvang automatisch een professioneel rapport.</p>
+              <h1 style={{ fontSize: '1.8rem', fontWeight: '700', color: '#1B2F6E', marginBottom: '8px' }}>Kascontrolerapport genereren</h1>
+              <p style={{ color: '#475578', marginBottom: '40px' }}>Vul de gegevens in en ontvang automatisch een professioneel rapport.</p>
 
-              <div style={{ background: 'white', borderRadius: '16px', padding: '32px', border: '1px solid #e0ede6', marginBottom: '24px' }}>
-                <h2 style={{ fontSize: '1.1rem', fontWeight: '700', color: '#1e3a8a', marginBottom: '24px' }}>Stap 1 — Verenigingsgegevens</h2>
+              <div style={{ background: 'white', borderRadius: '16px', padding: '32px', border: '1px solid #DBE6FF', marginBottom: '24px' }}>
+                <h2 style={{ fontSize: '1.1rem', fontWeight: '700', color: '#1B2F6E', marginBottom: '24px' }}>Stap 1 — Verenigingsgegevens</h2>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
                   <div>
                     <label style={labelStyle}>Naam vereniging *</label>
@@ -157,7 +157,7 @@ export default function RapportGenerator() {
                   if (!vereniging || !beheerder) { setError('Vul alle verplichte velden in'); return }
                   setError(''); setStap(2)
                 }}
-                style={{ background: '#1e3a8a', color: 'white', padding: '14px 32px', borderRadius: '8px', border: 'none', fontSize: '1rem', fontWeight: '700', cursor: 'pointer' }}
+                style={{ background: '#1B2F6E', color: 'white', padding: '14px 32px', borderRadius: '8px', border: 'none', fontSize: '1rem', fontWeight: '700', cursor: 'pointer' }}
               >
                 Volgende stap →
               </button>
@@ -168,11 +168,11 @@ export default function RapportGenerator() {
           {/* STAP 2: Financiële gegevens */}
           {stap === 2 && (
             <div>
-              <h1 style={{ fontSize: '1.8rem', fontWeight: '700', color: '#1e3a8a', marginBottom: '8px' }}>Financiële gegevens</h1>
-              <p style={{ color: '#475569', marginBottom: '32px' }}>Vul de cijfers in uit de jaarrekening of bankafschriften.</p>
+              <h1 style={{ fontSize: '1.8rem', fontWeight: '700', color: '#1B2F6E', marginBottom: '8px' }}>Financiële gegevens</h1>
+              <p style={{ color: '#475578', marginBottom: '32px' }}>Vul de cijfers in uit de jaarrekening of bankafschriften.</p>
 
-              <div style={{ background: 'white', borderRadius: '16px', padding: '32px', border: '1px solid #e0ede6', marginBottom: '24px' }}>
-                <h2 style={{ fontSize: '1.1rem', fontWeight: '700', color: '#1e3a8a', marginBottom: '24px' }}>Stap 2 — Financiële gegevens</h2>
+              <div style={{ background: 'white', borderRadius: '16px', padding: '32px', border: '1px solid #DBE6FF', marginBottom: '24px' }}>
+                <h2 style={{ fontSize: '1.1rem', fontWeight: '700', color: '#1B2F6E', marginBottom: '24px' }}>Stap 2 — Financiële gegevens</h2>
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '20px' }}>
                   <div>
@@ -221,7 +221,7 @@ export default function RapportGenerator() {
               <div style={{ display: 'flex', gap: '16px' }}>
                 <button
                   onClick={() => setStap(1)}
-                  style={{ background: 'white', color: '#1e3a8a', padding: '14px 24px', borderRadius: '8px', border: '1.5px solid #c8e0d4', fontSize: '1rem', fontWeight: '600', cursor: 'pointer' }}
+                  style={{ background: 'white', color: '#1B2F6E', padding: '14px 24px', borderRadius: '8px', border: '1.5px solid #C7D6FF', fontSize: '1rem', fontWeight: '600', cursor: 'pointer' }}
                 >
                   ← Terug
                 </button>
@@ -233,15 +233,15 @@ export default function RapportGenerator() {
                     setError(''); genereerRapport()
                   }}
                   disabled={loading}
-                  style={{ background: '#1e3a8a', color: 'white', padding: '14px 32px', borderRadius: '8px', border: 'none', fontSize: '1rem', fontWeight: '700', cursor: loading ? 'not-allowed' : 'pointer', opacity: loading ? 0.7 : 1 }}
+                  style={{ background: '#1B2F6E', color: 'white', padding: '14px 32px', borderRadius: '8px', border: 'none', fontSize: '1rem', fontWeight: '700', cursor: loading ? 'not-allowed' : 'pointer', opacity: loading ? 0.7 : 1 }}
                 >
                   {loading ? '⏳ Rapport genereren...' : '🤖 Genereer AI rapport'}
                 </button>
               </div>
               {error && <p style={{ color: '#d44', marginTop: '12px', fontSize: '0.9rem' }}>{error}</p>}
               {loading && (
-                <div style={{ marginTop: '20px', background: '#eff6ff', borderRadius: '8px', padding: '16px' }}>
-                  <p style={{ color: '#1e3a8a', margin: 0, fontSize: '0.9rem' }}>⏳ AI analyseert de financiële gegevens en schrijft uw rapport... Dit duurt ongeveer 15-30 seconden.</p>
+                <div style={{ marginTop: '20px', background: '#EAF1FF', borderRadius: '8px', padding: '16px' }}>
+                  <p style={{ color: '#1B2F6E', margin: 0, fontSize: '0.9rem' }}>⏳ AI analyseert de financiële gegevens en schrijft uw rapport... Dit duurt ongeveer 15-30 seconden.</p>
                 </div>
               )}
             </div>
@@ -252,19 +252,19 @@ export default function RapportGenerator() {
             <div>
               <div className="no-print" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '32px' }}>
                 <div>
-                  <h1 style={{ fontSize: '1.8rem', fontWeight: '700', color: '#1e3a8a', marginBottom: '4px' }}>Rapport gegenereerd ✓</h1>
-                  <p style={{ color: '#475569' }}>{rapport.vereniging} — Boekjaar {rapport.boekjaar}</p>
+                  <h1 style={{ fontSize: '1.8rem', fontWeight: '700', color: '#1B2F6E', marginBottom: '4px' }}>Rapport gegenereerd ✓</h1>
+                  <p style={{ color: '#475578' }}>{rapport.vereniging} — Boekjaar {rapport.boekjaar}</p>
                 </div>
                 <div style={{ display: 'flex', gap: '12px' }}>
                   <button
                     onClick={() => { setStap(1); setRapport(null) }}
-                    style={{ background: 'white', color: '#1e3a8a', padding: '12px 20px', borderRadius: '8px', border: '1.5px solid #c8e0d4', fontSize: '0.9rem', fontWeight: '600', cursor: 'pointer' }}
+                    style={{ background: 'white', color: '#1B2F6E', padding: '12px 20px', borderRadius: '8px', border: '1.5px solid #C7D6FF', fontSize: '0.9rem', fontWeight: '600', cursor: 'pointer' }}
                   >
                     Nieuw rapport
                   </button>
                   <button
                     onClick={printRapport}
-                    style={{ background: '#1e3a8a', color: 'white', padding: '12px 24px', borderRadius: '8px', border: 'none', fontSize: '0.9rem', fontWeight: '700', cursor: 'pointer' }}
+                    style={{ background: '#1B2F6E', color: 'white', padding: '12px 24px', borderRadius: '8px', border: 'none', fontSize: '0.9rem', fontWeight: '700', cursor: 'pointer' }}
                   >
                     🖨️ Afdrukken / PDF
                   </button>
@@ -272,18 +272,18 @@ export default function RapportGenerator() {
               </div>
 
               {/* Rapport inhoud */}
-              <div className="rapport-content" style={{ background: 'white', borderRadius: '16px', padding: '48px', border: '1px solid #e0ede6', lineHeight: '1.8' }}>
+              <div className="rapport-content" style={{ background: 'white', borderRadius: '16px', padding: '48px', border: '1px solid #DBE6FF', lineHeight: '1.8' }}>
                 {/* Rapport header */}
-                <div style={{ textAlign: 'center', borderBottom: '2px solid #0d3d2e', paddingBottom: '24px', marginBottom: '32px' }}>
+                <div style={{ textAlign: 'center', borderBottom: '2px solid #10204D', paddingBottom: '24px', marginBottom: '32px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', marginBottom: '16px' }}>
-                    <div style={{ background: '#2563EB', width: '40px', height: '40px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><polyline points="3,12 9,18 19,6" stroke="white" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                    <div style={{ background: '#2F5BFF', width: '40px', height: '40px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><polyline points="3,12 9,18 19,6" stroke="white" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" /><circle cx="18.5" cy="17" r="2.4" fill="#5EEAD4"/></svg>
                     </div>
-                    <span style={{ fontWeight: '700', color: '#1e3a8a', fontSize: '1.1rem' }}>slimmekascontrole.nl</span>
+                    <span style={{ fontWeight: '700', color: '#10204D', fontSize: '1.1rem' }}>slimme<span style={{ color: '#2F5BFF' }}>kascontrole.nl</span></span>
                   </div>
-                  <h2 style={{ fontSize: '1.4rem', fontWeight: '700', color: '#1e3a8a', margin: '0 0 8px' }}>KASCOMMISSIE RAPPORT</h2>
-                  <h3 style={{ fontSize: '1.1rem', fontWeight: '600', color: '#1e3a8a', margin: '0 0 4px' }}>{rapport.vereniging}</h3>
-                  <p style={{ color: '#475569', margin: 0 }}>Boekjaar {rapport.boekjaar} · Opgesteld door slimmekascontrole.nl</p>
+                  <h2 style={{ fontSize: '1.4rem', fontWeight: '700', color: '#1B2F6E', margin: '0 0 8px' }}>KASCOMMISSIE RAPPORT</h2>
+                  <h3 style={{ fontSize: '1.1rem', fontWeight: '600', color: '#1B2F6E', margin: '0 0 4px' }}>{rapport.vereniging}</h3>
+                  <p style={{ color: '#475578', margin: 0 }}>Boekjaar {rapport.boekjaar} · Opgesteld door slimmekascontrole.nl</p>
                 </div>
 
                 {/* Rapport tekst */}
@@ -293,10 +293,10 @@ export default function RapportGenerator() {
                       return <div key={i} className="aandachtspunt"><strong>⚠️ Aandachtspunt</strong><br />{line.replace('[AANDACHTSPUNT:', '').replace(']', '')}</div>
                     }
                     if (line.startsWith('# ')) {
-                      return <h2 key={i} style={{ fontSize: '1.2rem', fontWeight: '700', color: '#1e3a8a', marginTop: '28px', marginBottom: '12px' }}>{line.replace('# ', '')}</h2>
+                      return <h2 key={i} style={{ fontSize: '1.2rem', fontWeight: '700', color: '#1B2F6E', marginTop: '28px', marginBottom: '12px' }}>{line.replace('# ', '')}</h2>
                     }
                     if (line.startsWith('## ')) {
-                      return <h3 key={i} style={{ fontSize: '1.05rem', fontWeight: '700', color: '#1e3a8a', marginTop: '20px', marginBottom: '8px' }}>{line.replace('## ', '')}</h3>
+                      return <h3 key={i} style={{ fontSize: '1.05rem', fontWeight: '700', color: '#1B2F6E', marginTop: '20px', marginBottom: '8px' }}>{line.replace('## ', '')}</h3>
                     }
                     if (line.startsWith('**') && line.endsWith('**')) {
                       return <p key={i} style={{ fontWeight: '700', margin: '4px 0' }}>{line.replace(/\*\*/g, '')}</p>

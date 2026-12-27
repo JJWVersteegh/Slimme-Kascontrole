@@ -19,12 +19,13 @@ const html = `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet"/>
 <style>
-:root{--ink:#111827;--soft:#4b5563;--line:#e5e7eb;--blue:#1d4ed8;--paper:#faf9f7}
+:root{--ink:#10204D;--soft:#475578;--line:#dbe3f5;--blue:#2F5BFF;--paper:#EAF1FF}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:hidden}
 body{font-family:'Outfit',sans-serif;color:var(--ink);background:white;line-height:1.7;overflow-x:hidden}
 a{color:var(--blue)}
-h1,h2{font-family:'Playfair Display',serif;letter-spacing:-0.01em;line-height:1.15}
+h1,h2{font-family:'Outfit',sans-serif;font-weight:600;letter-spacing:-0.025em;line-height:1.12}
+h1 em{font-style:normal;color:var(--blue)}
 h1{font-size:clamp(2.1rem,4.4vw,3.3rem);margin-bottom:22px}
 h2{font-size:clamp(1.6rem,2.8vw,2.2rem);margin-bottom:16px}
 h3{font-size:1.02rem;margin-bottom:6px}
@@ -37,8 +38,9 @@ section{padding:96px 0;scroll-margin-top:72px}
 .lead{font-size:1.08rem;max-width:520px}
 
 nav{position:fixed;top:0;left:0;right:0;z-index:200;height:72px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 40px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;line-height:1.1;color:var(--blue)}
-.logo i{width:36px;height:36px;border-radius:8px;background:var(--blue);display:flex;align-items:center;justify-content:center}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:1.2rem;letter-spacing:-0.01em;color:var(--ink)}
+.logo b{font-weight:600;color:var(--blue)}
+.logo i{width:36px;height:36px;border-radius:11px;background:var(--blue);display:flex;align-items:center;justify-content:center}
 .nav-links{display:flex;gap:28px;list-style:none;align-items:center}
 .nav-links a{font-size:0.92rem;text-decoration:none;color:var(--soft)}
 .nav-links a:hover{color:var(--ink)}
@@ -47,7 +49,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:72px;background:white
 .mobile-menu{display:none;position:fixed;top:72px;left:0;right:0;background:white;border-bottom:1px solid var(--line);z-index:199;padding:12px 24px 20px}
 .mobile-menu a{display:block;padding:11px 0;color:var(--ink);text-decoration:none}
 
-.btn{display:inline-block;padding:13px 26px;border-radius:8px;font-weight:600;text-decoration:none;border:1.5px solid var(--blue);background:var(--blue);color:white!important;font-family:'Outfit',sans-serif;font-size:0.95rem;cursor:pointer}
+.btn{display:inline-block;padding:13px 26px;border-radius:12px;font-weight:600;text-decoration:none;border:1.5px solid var(--blue);background:var(--blue);color:white!important;font-family:'Outfit',sans-serif;font-size:0.95rem;cursor:pointer}
 .btn-line{background:transparent;color:var(--blue)!important}
 .btn-small{padding:8px 18px;font-size:0.88rem}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 14px}
@@ -55,7 +57,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:72px;background:white
 .textlink{background:none;border:none;padding:0;color:var(--blue);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
 
 .hero{padding:150px 0 96px;background:var(--paper)}
-.sheet{background:white;border:1px solid var(--line);border-radius:6px;padding:30px;box-shadow:0 24px 60px rgba(17,24,39,.10);font-size:0.86rem}
+.sheet{background:white;border:1px solid var(--line);border-radius:16px;padding:30px;box-shadow:0 24px 60px rgba(47,91,255,.14);font-size:0.86rem}
 .sheet header{border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:18px}
 .sheet strong{display:block}
 .sheet table{width:100%;border-collapse:collapse;margin-bottom:22px}
@@ -66,8 +68,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:72px;background:white
 .caption{font-size:0.82rem;margin-top:12px;text-align:center}
 
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:44px;counter-reset:stap}
-.step{border-top:2px solid var(--ink);padding-top:18px;counter-increment:stap}
-.step::before{content:counter(stap);font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--blue)}
+.step{border-top:3px solid var(--blue);padding-top:18px;counter-increment:stap}
+.step::before{content:counter(stap);font-weight:600;font-size:1.6rem;color:var(--blue)}
 .step p{font-size:0.92rem}
 
 .rows{list-style:none;border-top:1px solid var(--line)}
@@ -78,7 +80,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:72px;background:white
 
 .founder{display:flex;gap:16px;align-items:center;margin-top:24px}
 .founder img{width:80px;height:80px;border-radius:50%;object-fit:cover;object-position:center top}
-.portrait{width:100%;max-width:400px;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:6px;display:block}
+.portrait{width:100%;max-width:400px;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:20px;display:block}
 
 details{border-bottom:1px solid var(--line);padding:16px 0}
 summary{cursor:pointer;font-weight:600}
@@ -86,8 +88,8 @@ details p{margin-top:8px;font-size:0.94rem}
 
 .cta{background:var(--ink);text-align:center}
 .cta h2{color:white}
-.cta p{color:#d1d5db;margin-bottom:28px}
-footer{background:var(--ink);border-top:1px solid #374151;padding:28px 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:0.82rem;color:#9ca3af}
+.cta p{color:#c7d6ff;margin-bottom:28px}
+footer{background:var(--ink);border-top:1px solid #2a3b6e;padding:28px 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:0.82rem;color:#9ca3af}
 footer a{color:#9ca3af;text-decoration:none;margin-right:18px}
 
 #video-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:999;align-items:center;justify-content:center;padding:20px}
@@ -112,7 +114,7 @@ footer a{color:#9ca3af;text-decoration:none;margin-right:18px}
 <body>
 
 <nav id="navbar">
-  <a href="/" class="logo"><i><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><polyline points="3,12 9,18 19,6" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>slimme<br/>kascontrole</span></a>
+  <a href="/" class="logo"><i><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><polyline points="3,12 9,18 19,6" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18.5" cy="17" r="2.4" fill="#5EEAD4"/></svg></i><span>slimme<b>kascontrole</b></span></a>
   <ul class="nav-links">
     <li><a href="#hoe-het-werkt">Hoe het werkt</a></li>
     <li><a href="#waarom">Waarom</a></li>
@@ -140,7 +142,7 @@ footer a{color:#9ca3af;text-decoration:none;margin-right:18px}
 <section class="hero">
   <div class="wrap two">
     <div>
-      <h1>Kascontrole voor uw VvE of vereniging</h1>
+      <h1>Kascontrole voor uw <em>VvE of vereniging</em></h1>
       <p class="lead">Upload de financiële stukken en u heeft binnen minuten een helder rapport voor de ledenvergadering. Eenmalig €59 incl. btw, geen abonnement.</p>
       <div class="actions">
         <a href="/registreer" class="btn">Account aanmaken</a>
@@ -283,7 +285,7 @@ footer a{color:#9ca3af;text-decoration:none;margin-right:18px}
 <div id="video-modal" onclick="if(event.target===this){document.getElementById('video-modal').style.display='none';document.getElementById('instructie-video').pause()}">
   <div style="width:100%;max-width:860px;position:relative">
     <button onclick="document.getElementById('video-modal').style.display='none';document.getElementById('instructie-video').pause()" aria-label="Sluiten" style="position:absolute;top:-44px;right:0;background:none;border:none;color:white;font-size:1.8rem;cursor:pointer">&times;</button>
-    <video id="instructie-video" controls preload="none" style="width:100%;display:block;background:#111827">
+    <video id="instructie-video" controls preload="none" style="width:100%;display:block;background:#10204D">
       <source src="/instructiefilm.mp4" type="video/mp4"/>
     </video>
   </div>

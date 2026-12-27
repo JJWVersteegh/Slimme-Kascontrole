@@ -637,7 +637,7 @@ async function zoekAdres(pc: string, hn: string) {
     router.push('/registreer')
   }
 
-  const inp: any = { width: '100%', padding: '11px 14px', borderRadius: '8px', border: '1.5px solid #bfdbfe', fontSize: '0.84rem', background: 'white', outline: 'none', fontFamily: 'Outfit, sans-serif' }
+  const inp: any = { width: '100%', padding: '11px 14px', borderRadius: '8px', border: '1.5px solid #C7D6FF', fontSize: '0.84rem', background: 'white', outline: 'none', fontFamily: 'Outfit, sans-serif' }
   const boekjaren = [...new Set(uploads.map(u => u.boekjaar))].sort().reverse()
   const rapportJaarNum = parseInt(rapportBoekjaar)
   const huidigRapport = rapporten.find(r => r.boekjaar === rapportBoekjaar)
@@ -665,43 +665,43 @@ async function zoekAdres(pc: string, hn: string) {
   ]
 
   if (loading) return (
-    <main style={{ minHeight: '100vh', paddingTop: '72px', background: '#f8fafc', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Outfit, sans-serif' }}>
-      <p style={{ color: '#475569' }}>Laden...</p>
+    <main style={{ minHeight: '100vh', paddingTop: '72px', background: '#F6F9FF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Outfit, sans-serif' }}>
+      <p style={{ color: '#475578' }}>Laden...</p>
     </main>
   )
 
   if (toonRapport && rapportTekstVoorWeergave) return (
-    <main style={{ minHeight: '100vh', paddingTop: '72px', background: '#f8fafc', fontFamily: 'Outfit, sans-serif' }}>
+    <main style={{ minHeight: '100vh', paddingTop: '72px', background: '#F6F9FF', fontFamily: 'Outfit, sans-serif' }}>
       <style>{`@media print { .no-print { display: none !important; } @page { size: A4 portrait; margin: 10mm; } html, body { background: white !important; overflow: visible !important; } main { background: white !important; overflow: visible !important; padding-top: 0 !important; min-height: 0 !important; } .rapport-outer { padding: 0 !important; margin: 0 !important; max-width: 100% !important; } .rapport-wrapper { box-shadow: none !important; border: none !important; border-radius: 0 !important; padding: 0 !important; margin: 0 !important; max-width: 100% !important; } }`}</style>
       <Navbar
         className="no-print"
         links={[{ href: '/', label: '← Terug naar home' }]}
         rightContent={(
           <div style={{ display: 'flex', gap: '8px' }}>
-            <button onClick={() => window.print()} style={{ background: '#2563EB', color: 'white', padding: '10px 20px', borderRadius: '8px', border: 'none', cursor: 'pointer', fontWeight: '600', fontSize: '0.84rem', fontFamily: 'Outfit, sans-serif' }}>🖨️ Afdrukken / PDF</button>
-            <button onClick={downloadWord} style={{ background: 'white', color: '#2563EB', padding: '10px 20px', borderRadius: '8px', border: '1.5px solid #2563EB', cursor: 'pointer', fontWeight: '600', fontSize: '0.84rem', fontFamily: 'Outfit, sans-serif' }}>📝 Download Word</button>
-            <button onClick={() => setToonRapport(false)} style={{ background: 'white', color: '#1e3a8a', padding: '10px 20px', borderRadius: '8px', border: '1.5px solid #bfdbfe', cursor: 'pointer', fontWeight: '600', fontSize: '0.84rem', fontFamily: 'Outfit, sans-serif' }}>← Terug</button>
+            <button onClick={() => window.print()} style={{ background: '#2F5BFF', color: 'white', padding: '10px 20px', borderRadius: '8px', border: 'none', cursor: 'pointer', fontWeight: '600', fontSize: '0.84rem', fontFamily: 'Outfit, sans-serif' }}>🖨️ Afdrukken / PDF</button>
+            <button onClick={downloadWord} style={{ background: 'white', color: '#2F5BFF', padding: '10px 20px', borderRadius: '8px', border: '1.5px solid #2F5BFF', cursor: 'pointer', fontWeight: '600', fontSize: '0.84rem', fontFamily: 'Outfit, sans-serif' }}>📝 Download Word</button>
+            <button onClick={() => setToonRapport(false)} style={{ background: 'white', color: '#1B2F6E', padding: '10px 20px', borderRadius: '8px', border: '1.5px solid #C7D6FF', cursor: 'pointer', fontWeight: '600', fontSize: '0.84rem', fontFamily: 'Outfit, sans-serif' }}>← Terug</button>
           </div>
         )}
         mobileExtra={(
           <div style={{ borderTop: '1px solid #e2e8f0', marginTop: '8px', paddingTop: '12px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <button onClick={() => window.print()} style={{ background: '#2563EB', color: 'white', padding: '12px 16px', borderRadius: '8px', border: 'none', cursor: 'pointer', fontWeight: '700', fontSize: '0.84rem', fontFamily: 'Outfit, sans-serif' }}>🖨️ Afdrukken / PDF</button>
-            <button onClick={downloadWord} style={{ background: 'white', color: '#2563EB', padding: '12px 16px', borderRadius: '8px', border: '1.5px solid #2563EB', cursor: 'pointer', fontWeight: '700', fontSize: '0.84rem', fontFamily: 'Outfit, sans-serif' }}>📝 Download Word</button>
-            <button onClick={() => setToonRapport(false)} style={{ background: 'white', color: '#1e3a8a', padding: '12px 16px', borderRadius: '8px', border: '1.5px solid #bfdbfe', cursor: 'pointer', fontWeight: '600', fontSize: '0.84rem', fontFamily: 'Outfit, sans-serif' }}>← Terug</button>
+            <button onClick={() => window.print()} style={{ background: '#2F5BFF', color: 'white', padding: '12px 16px', borderRadius: '8px', border: 'none', cursor: 'pointer', fontWeight: '700', fontSize: '0.84rem', fontFamily: 'Outfit, sans-serif' }}>🖨️ Afdrukken / PDF</button>
+            <button onClick={downloadWord} style={{ background: 'white', color: '#2F5BFF', padding: '12px 16px', borderRadius: '8px', border: '1.5px solid #2F5BFF', cursor: 'pointer', fontWeight: '700', fontSize: '0.84rem', fontFamily: 'Outfit, sans-serif' }}>📝 Download Word</button>
+            <button onClick={() => setToonRapport(false)} style={{ background: 'white', color: '#1B2F6E', padding: '12px 16px', borderRadius: '8px', border: '1.5px solid #C7D6FF', cursor: 'pointer', fontWeight: '600', fontSize: '0.84rem', fontFamily: 'Outfit, sans-serif' }}>← Terug</button>
           </div>
         )}
       />
       <div className="rapport-outer" style={{ maxWidth: '860px', margin: '0 auto', padding: '48px 24px' }}>
         <div className="rapport-wrapper" style={{ background: 'white', borderRadius: '16px', padding: '56px', border: '1px solid #e2e8f0', boxShadow: '0 4px 24px rgba(0,0,0,0.06)' }}>
-          <div style={{ textAlign: 'center', borderBottom: '3px solid #2563EB', paddingBottom: '28px', marginBottom: '36px' }}>
+          <div style={{ textAlign: 'center', borderBottom: '3px solid #2F5BFF', paddingBottom: '28px', marginBottom: '36px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', marginBottom: '16px' }}>
-              <div style={{ background: '#2563EB', width: '44px', height: '44px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <svg width="24" height="24" viewBox="0 0 22 22" fill="none"><polyline points="3,12 9,18 19,6" stroke="white" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              <div style={{ background: '#2F5BFF', width: '44px', height: '44px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <svg width="24" height="24" viewBox="0 0 22 22" fill="none"><polyline points="3,12 9,18 19,6" stroke="white" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" /><circle cx="18.5" cy="17" r="2.4" fill="#5EEAD4"/></svg>
               </div>
-              <span style={{ fontWeight: '700', color: '#1D4ED8', fontSize: '1.1rem', fontFamily: 'Outfit, sans-serif' }}>slimmekascontrole.nl</span>
+              <span style={{ fontWeight: '700', color: '#10204D', fontSize: '1.1rem', fontFamily: 'Outfit, sans-serif' }}>slimme<span style={{ color: '#2F5BFF' }}>kascontrole.nl</span></span>
             </div>
-            <h1 style={{ fontFamily: 'Outfit, sans-serif', fontSize: '1.6rem', fontWeight: '600', color: '#0f172a', margin: '0 0 8px' }}>KASCOMMISSIE RAPPORT</h1>
-            <p style={{ color: '#475569', margin: 0, fontSize: '0.84rem' }}>{geselecteerdeVereniging?.naam} · Boekjaar {rapportBoekjaar}</p>
+            <h1 style={{ fontFamily: 'Outfit, sans-serif', fontSize: '1.6rem', fontWeight: '600', color: '#10204D', margin: '0 0 8px' }}>KASCOMMISSIE RAPPORT</h1>
+            <p style={{ color: '#475578', margin: 0, fontSize: '0.84rem' }}>{geselecteerdeVereniging?.naam} · Boekjaar {rapportBoekjaar}</p>
             {huidigRapport?.gegenereerd_op && (
               <p style={{ color: '#94a3b8', margin: '4px 0 0', fontSize: '0.78rem' }}>
                 Gegenereerd op {new Date(huidigRapport.gegenereerd_op).toLocaleDateString('nl-NL')} om {new Date(huidigRapport.gegenereerd_op).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' })}
@@ -715,15 +715,15 @@ async function zoekAdres(pc: string, hn: string) {
   )
 
   return (
-    <main style={{ minHeight: '100vh', paddingTop: '72px', background: '#f8fafc', fontFamily: 'Outfit, sans-serif' }}>
+    <main style={{ minHeight: '100vh', paddingTop: '72px', background: '#F6F9FF', fontFamily: 'Outfit, sans-serif' }}>
 
       {/* Delete rapport modal */}
       {bevestigDeleteRapport && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
           <div style={{ background: 'white', borderRadius: '16px', padding: '32px', maxWidth: '400px', width: '100%' }}>
             <div style={{ fontSize: '2rem', marginBottom: '12px' }}>🗑️</div>
-            <h3 style={{ fontWeight: '600', color: '#0f172a', marginBottom: '8px' }}>Boekjaar verwijderen?</h3>
-            <p style={{ color: '#475569', fontSize: '0.84rem', marginBottom: '24px', lineHeight: 1.6 }}>De rapport-/betaalregel voor boekjaar {bevestigDeleteRapport.boekjaar} wordt permanent verwijderd. Eventuele uploads kunt u apart verwijderen bij de uploads.</p>
+            <h3 style={{ fontWeight: '600', color: '#10204D', marginBottom: '8px' }}>Boekjaar verwijderen?</h3>
+            <p style={{ color: '#475578', fontSize: '0.84rem', marginBottom: '24px', lineHeight: 1.6 }}>De rapport-/betaalregel voor boekjaar {bevestigDeleteRapport.boekjaar} wordt permanent verwijderd. Eventuele uploads kunt u apart verwijderen bij de uploads.</p>
             <div style={{ display: 'flex', gap: '12px' }}>
               <button onClick={() => setBevestigDeleteRapport(null)} style={{ flex: 1, padding: '12px', background: 'white', border: '1.5px solid #e2e8f0', borderRadius: '8px', cursor: 'pointer', fontWeight: '600', fontFamily: 'Outfit, sans-serif' }}>Annuleren</button>
               <button onClick={() => handleDeleteRapport(bevestigDeleteRapport)} disabled={deleteRapportLoading} style={{ flex: 1, padding: '12px', background: '#ef4444', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '600', fontFamily: 'Outfit, sans-serif' }}>
@@ -739,8 +739,8 @@ async function zoekAdres(pc: string, hn: string) {
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
           <div style={{ background: 'white', borderRadius: '16px', padding: '32px', maxWidth: '400px', width: '100%' }}>
             <div style={{ fontSize: '2rem', marginBottom: '12px' }}>🗑️</div>
-            <h3 style={{ fontWeight: '600', color: '#0f172a', marginBottom: '8px' }}>Upload permanent verwijderen?</h3>
-            <p style={{ color: '#475569', fontSize: '0.84rem', marginBottom: '24px', lineHeight: 1.6 }}>De bestanden worden <strong>permanent</strong> verwijderd en kunnen niet worden hersteld.</p>
+            <h3 style={{ fontWeight: '600', color: '#10204D', marginBottom: '8px' }}>Upload permanent verwijderen?</h3>
+            <p style={{ color: '#475578', fontSize: '0.84rem', marginBottom: '24px', lineHeight: 1.6 }}>De bestanden worden <strong>permanent</strong> verwijderd en kunnen niet worden hersteld.</p>
             <div style={{ display: 'flex', gap: '12px' }}>
               <button onClick={() => setBevestigDelete(null)} style={{ flex: 1, padding: '12px', background: 'white', border: '1.5px solid #e2e8f0', borderRadius: '8px', cursor: 'pointer', fontWeight: '600', fontFamily: 'Outfit, sans-serif' }}>Annuleren</button>
               <button onClick={() => handleDelete(bevestigDelete)} disabled={!!deleteLoading} style={{ flex: 1, padding: '12px', background: '#ef4444', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '600', fontFamily: 'Outfit, sans-serif' }}>
@@ -755,19 +755,19 @@ async function zoekAdres(pc: string, hn: string) {
       {toonProfiel && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px', overflowY: 'auto' }}>
           <div style={{ background: 'white', borderRadius: '16px', padding: '32px', maxWidth: '480px', width: '100%', margin: 'auto' }}>
-            <h3 style={{ fontWeight: '600', color: '#0f172a', marginBottom: '20px' }}>✏️ Persoonlijke gegevens</h3>
+            <h3 style={{ fontWeight: '600', color: '#10204D', marginBottom: '20px' }}>✏️ Persoonlijke gegevens</h3>
             <form onSubmit={handleProfielSave}>
               <div style={{ marginBottom: '14px' }}>
-                <label style={{ display: 'block', fontWeight: '600', color: '#0f172a', marginBottom: '5px', fontSize: '0.84rem' }}>Uw naam <span style={{ fontWeight: '400', color: '#94a3b8', fontSize: '0.78rem' }}>(kascommissielid)</span></label>
+                <label style={{ display: 'block', fontWeight: '600', color: '#10204D', marginBottom: '5px', fontSize: '0.84rem' }}>Uw naam <span style={{ fontWeight: '400', color: '#94a3b8', fontSize: '0.78rem' }}>(kascommissielid)</span></label>
                 <input value={profielForm.naam} onChange={e => setProfielForm(p => ({ ...p, naam: e.target.value }))} placeholder="Volledige naam" style={inp} />
               </div>
               <div style={{ marginBottom: '14px' }}>
-                <label style={{ display: 'block', fontWeight: '600', color: '#0f172a', marginBottom: '5px', fontSize: '0.84rem' }}>Postcode + huisnummer <span style={{ fontWeight: '400', color: '#94a3b8', fontSize: '0.78rem' }}>(adres wordt automatisch ingevuld)</span></label>
+                <label style={{ display: 'block', fontWeight: '600', color: '#10204D', marginBottom: '5px', fontSize: '0.84rem' }}>Postcode + huisnummer <span style={{ fontWeight: '400', color: '#94a3b8', fontSize: '0.78rem' }}>(adres wordt automatisch ingevuld)</span></label>
                 <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 2fr) minmax(90px, 1fr)', gap: '8px', marginBottom: '6px', width: '100%', maxWidth: '100%', overflow: 'hidden' }}>
                   <input value={profielForm.postcode} onChange={e => setProfielForm(p => ({ ...p, postcode: e.target.value }))} onKeyDown={e => e.key === 'Enter' && e.preventDefault()} placeholder="1234 AB" style={inp} />
                   <input value={profielHuisnummer} onChange={e => setProfielHuisnummer(e.target.value)} onBlur={e => zoekAdresProfiel(profielForm.postcode, e.target.value)} onKeyDown={e => e.key === 'Enter' && e.preventDefault()} placeholder="Nr" style={inp} />
                 </div>
-                <button type="button" onClick={() => zoekAdresProfiel(profielForm.postcode, profielHuisnummer)} style={{ background: 'none', border: 'none', color: '#2563EB', fontSize: '0.78rem', cursor: 'pointer', padding: '0 0 6px', fontFamily: 'Outfit, sans-serif' }}>
+                <button type="button" onClick={() => zoekAdresProfiel(profielForm.postcode, profielHuisnummer)} style={{ background: 'none', border: 'none', color: '#2F5BFF', fontSize: '0.78rem', cursor: 'pointer', padding: '0 0 6px', fontFamily: 'Outfit, sans-serif' }}>
                   🔍 {profielAdresLaden ? 'Adres opzoeken...' : 'Adres opzoeken'}
                 </button>
                 {!profielAdresLaden && profielForm.adres === 'niet gevonden' && (
@@ -784,13 +784,13 @@ async function zoekAdres(pc: string, hn: string) {
                 </div>
               </div>
               <div style={{ marginBottom: '14px' }}>
-                <label style={{ display: 'block', fontWeight: '600', color: '#0f172a', marginBottom: '5px', fontSize: '0.84rem' }}>Telefoonnummer <span style={{ fontWeight: '400', color: '#94a3b8' }}>(optioneel)</span></label>
+                <label style={{ display: 'block', fontWeight: '600', color: '#10204D', marginBottom: '5px', fontSize: '0.84rem' }}>Telefoonnummer <span style={{ fontWeight: '400', color: '#94a3b8' }}>(optioneel)</span></label>
                 <input value={profielForm.telefoon} onChange={e => setProfielForm(p => ({ ...p, telefoon: e.target.value }))} placeholder="06-12345678" style={inp} />
               </div>
               {profielSuccess && <p style={{ color: '#16a34a', fontSize: '0.85rem', marginBottom: '12px' }}>✓ Opgeslagen!</p>}
               <div style={{ display: 'flex', gap: '12px', marginTop: '20px' }}>
                 <button type="button" onClick={() => setToonProfiel(false)} style={{ flex: 1, padding: '12px', background: 'white', border: '1.5px solid #e2e8f0', borderRadius: '8px', cursor: 'pointer', fontWeight: '600', fontFamily: 'Outfit, sans-serif' }}>Annuleren</button>
-                <button type="submit" disabled={profielSaving} style={{ flex: 1, padding: '12px', background: '#2563EB', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '700', fontFamily: 'Outfit, sans-serif' }}>
+                <button type="submit" disabled={profielSaving} style={{ flex: 1, padding: '12px', background: '#2F5BFF', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '700', fontFamily: 'Outfit, sans-serif' }}>
                   {profielSaving ? 'Opslaan...' : 'Opslaan'}
                 </button>
               </div>
@@ -803,25 +803,25 @@ async function zoekAdres(pc: string, hn: string) {
       {toonVerenigingForm && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px', overflowY: 'auto' }}>
           <div style={{ background: 'white', borderRadius: '16px', padding: '32px', maxWidth: '480px', width: '100%', margin: 'auto' }}>
-            <h3 style={{ fontWeight: '600', color: '#0f172a', marginBottom: '20px' }}>
+            <h3 style={{ fontWeight: '600', color: '#10204D', marginBottom: '20px' }}>
               {bewerkVereniging ? '✏️ Vereniging bewerken' : '➕ Nieuwe vereniging toevoegen'}
             </h3>
             <form onSubmit={handleVerenigingSave}>
               <div style={{ marginBottom: '14px' }}>
-                <label style={{ display: 'block', fontWeight: '600', color: '#0f172a', marginBottom: '5px', fontSize: '0.84rem' }}>Naam vereniging / VvE *</label>
+                <label style={{ display: 'block', fontWeight: '600', color: '#10204D', marginBottom: '5px', fontSize: '0.84rem' }}>Naam vereniging / VvE *</label>
                 <input value={verenigingForm.naam} onChange={e => setVerenigingForm(p => ({ ...p, naam: e.target.value }))} placeholder="bijv. VvE Bergschenhoek" required style={inp} />
               </div>
               <div style={{ marginBottom: '14px' }}>
-                <label style={{ display: 'block', fontWeight: '600', color: '#0f172a', marginBottom: '5px', fontSize: '0.84rem' }}>KvK-nummer <span style={{ fontWeight: '400', color: '#94a3b8' }}>(optioneel)</span></label>
+                <label style={{ display: 'block', fontWeight: '600', color: '#10204D', marginBottom: '5px', fontSize: '0.84rem' }}>KvK-nummer <span style={{ fontWeight: '400', color: '#94a3b8' }}>(optioneel)</span></label>
                 <input value={verenigingForm.kvk} onChange={e => setVerenigingForm(p => ({ ...p, kvk: e.target.value }))} placeholder="12345678" style={inp} />
               </div>
               <div style={{ marginBottom: '14px' }}>
-                <label style={{ display: 'block', fontWeight: '600', color: '#0f172a', marginBottom: '5px', fontSize: '0.84rem' }}>Postcode + huisnummer <span style={{ fontWeight: '400', color: '#94a3b8', fontSize: '0.78rem' }}>(adres wordt automatisch ingevuld)</span></label>
+                <label style={{ display: 'block', fontWeight: '600', color: '#10204D', marginBottom: '5px', fontSize: '0.84rem' }}>Postcode + huisnummer <span style={{ fontWeight: '400', color: '#94a3b8', fontSize: '0.78rem' }}>(adres wordt automatisch ingevuld)</span></label>
                 <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 2fr) minmax(90px, 1fr)', gap: '8px', marginBottom: '6px', width: '100%', maxWidth: '100%', overflow: 'hidden' }}>
                   <input value={verenigingForm.postcode} onChange={e => setVerenigingForm(p => ({ ...p, postcode: e.target.value }))} onKeyDown={e => e.key === 'Enter' && e.preventDefault()} placeholder="1234 AB" style={inp} />
                   <input value={verenigingHuisnummer} onChange={e => setVerenigingHuisnummer(e.target.value)} onBlur={e => zoekAdres(verenigingForm.postcode, e.target.value)} onKeyDown={e => e.key === 'Enter' && e.preventDefault()} placeholder="Nr" style={inp} />
                 </div>
-                <button type="button" onClick={() => zoekAdres(verenigingForm.postcode, verenigingHuisnummer)} style={{ background: 'none', border: 'none', color: '#2563EB', fontSize: '0.78rem', cursor: 'pointer', padding: '0 0 6px', fontFamily: 'Outfit, sans-serif' }}>
+                <button type="button" onClick={() => zoekAdres(verenigingForm.postcode, verenigingHuisnummer)} style={{ background: 'none', border: 'none', color: '#2F5BFF', fontSize: '0.78rem', cursor: 'pointer', padding: '0 0 6px', fontFamily: 'Outfit, sans-serif' }}>
                   🔍 {adresLaden ? 'Adres opzoeken...' : 'Adres opzoeken'}
                 </button>
                 {!adresLaden && verenigingForm.adres === 'niet gevonden' && (
@@ -840,7 +840,7 @@ async function zoekAdres(pc: string, hn: string) {
 
               <div style={{ display: 'flex', gap: '12px', marginTop: '20px' }}>
                 <button type="button" onClick={() => setToonVerenigingForm(false)} style={{ flex: 1, padding: '12px', background: 'white', border: '1.5px solid #e2e8f0', borderRadius: '8px', cursor: 'pointer', fontWeight: '600', fontFamily: 'Outfit, sans-serif' }}>Annuleren</button>
-                <button type="submit" disabled={verenigingSaving} style={{ flex: 1, padding: '12px', background: '#2563EB', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '700', fontFamily: 'Outfit, sans-serif' }}>
+                <button type="submit" disabled={verenigingSaving} style={{ flex: 1, padding: '12px', background: '#2F5BFF', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: '700', fontFamily: 'Outfit, sans-serif' }}>
                   {verenigingSaving ? 'Opslaan...' : 'Opslaan'}
                 </button>
               </div>
@@ -855,10 +855,10 @@ async function zoekAdres(pc: string, hn: string) {
           .nav-hamburger { display: flex !important; }
           .nav-padding { padding: 0 20px !important; }
         }
-        .nav-mobile-menu a { display: block; padding: 12px 16px; color: #0f172a; text-decoration: none; font-weight: 500; border-radius: 8px; font-size: 0.95rem; }
-        .nav-mobile-menu a:hover { background: #f8fafc; }
-        .ver-tab { padding: 8px 16px; border-radius: 8px; border: 1.5px solid #e2e8f0; background: white; cursor: pointer; font-family: Outfit, sans-serif; font-size: 0.85rem; font-weight: 500; color: #475569; transition: all 0.15s; white-space: nowrap; }
-        .ver-tab.actief { background: #2563EB; border-color: #2563EB; color: white; }
+        .nav-mobile-menu a { display: block; padding: 12px 16px; color: #10204D; text-decoration: none; font-weight: 500; border-radius: 8px; font-size: 0.95rem; }
+        .nav-mobile-menu a:hover { background: #F6F9FF; }
+        .ver-tab { padding: 8px 16px; border-radius: 8px; border: 1.5px solid #e2e8f0; background: white; cursor: pointer; font-family: Outfit, sans-serif; font-size: 0.85rem; font-weight: 500; color: #475578; transition: all 0.15s; white-space: nowrap; }
+        .ver-tab.actief { background: #2F5BFF; border-color: #2F5BFF; color: white; }
         @media (max-width: 768px) {
           .workflow-grid { grid-template-columns: 1fr !important; }
           .step-grid { grid-template-columns: 1fr !important; }
@@ -889,22 +889,22 @@ async function zoekAdres(pc: string, hn: string) {
               <li><a href="/#tarieven">Tarieven</a></li>
               <li><a href="/#contact">Contact</a></li>
             </ul>
-            <span style={{ fontSize: '0.78rem', color: '#475569', display: 'flex', flexDirection: 'column', alignItems: 'flex-end', lineHeight: 1.3 }}>
-              <span style={{ fontWeight: '600', color: '#0f172a' }}>{klant?.naam || ''}</span>
+            <span style={{ fontSize: '0.78rem', color: '#475578', display: 'flex', flexDirection: 'column', alignItems: 'flex-end', lineHeight: 1.3 }}>
+              <span style={{ fontWeight: '600', color: '#10204D' }}>{klant?.naam || ''}</span>
               <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{user?.email}</span>
             </span>
-            <button onClick={() => { setProfielHuisnummer(haalHuisnummerUitAdres(profielForm.adres)); setToonProfiel(true) }} style={{ background: 'none', border: '1.5px solid #bfdbfe', color: '#1e3a8a', padding: '7px 12px', borderRadius: '6px', cursor: 'pointer', fontSize: '0.8rem', fontFamily: 'Outfit, sans-serif', fontWeight: '500' }}>✏️ Gegevens</button>
-            <button onClick={handleLogout} style={{ background: '#2563EB', color: 'white', border: 'none', padding: '9px 20px', borderRadius: '6px', cursor: 'pointer', fontSize: '0.84rem', fontFamily: 'Outfit, sans-serif', fontWeight: '600' }}>Uitloggen</button>
+            <button onClick={() => { setProfielHuisnummer(haalHuisnummerUitAdres(profielForm.adres)); setToonProfiel(true) }} style={{ background: 'none', border: '1.5px solid #C7D6FF', color: '#1B2F6E', padding: '7px 12px', borderRadius: '6px', cursor: 'pointer', fontSize: '0.8rem', fontFamily: 'Outfit, sans-serif', fontWeight: '500' }}>✏️ Gegevens</button>
+            <button onClick={handleLogout} style={{ background: '#2F5BFF', color: 'white', border: 'none', padding: '9px 20px', borderRadius: '6px', cursor: 'pointer', fontSize: '0.84rem', fontFamily: 'Outfit, sans-serif', fontWeight: '600' }}>Uitloggen</button>
           </>
         )}
         mobileExtra={(
           <div style={{ borderTop: '1px solid #e2e8f0', marginTop: '8px', paddingTop: '12px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            <span style={{ fontSize: '0.78rem', color: '#475569', padding: '0 16px', display: 'flex', flexDirection: 'column', gap: '2px' }}>
-              <span style={{ fontWeight: '600', color: '#0f172a' }}>{klant?.naam || ''}</span>
+            <span style={{ fontSize: '0.78rem', color: '#475578', padding: '0 16px', display: 'flex', flexDirection: 'column', gap: '2px' }}>
+              <span style={{ fontWeight: '600', color: '#10204D' }}>{klant?.naam || ''}</span>
               <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{user?.email}</span>
             </span>
-            <button onClick={() => { setProfielHuisnummer(haalHuisnummerUitAdres(profielForm.adres)); setToonProfiel(true) }} style={{ background: 'none', border: '1.5px solid #bfdbfe', color: '#1e3a8a', padding: '12px 16px', borderRadius: '8px', cursor: 'pointer', fontSize: '0.84rem', fontWeight: '600', textAlign: 'left', fontFamily: 'Outfit, sans-serif' }}>✏️ Gegevens bewerken</button>
-            <button onClick={handleLogout} style={{ background: '#2563EB', color: 'white', border: 'none', padding: '12px 16px', borderRadius: '8px', cursor: 'pointer', fontSize: '0.84rem', fontWeight: '700', textAlign: 'center', fontFamily: 'Outfit, sans-serif' }}>Uitloggen</button>
+            <button onClick={() => { setProfielHuisnummer(haalHuisnummerUitAdres(profielForm.adres)); setToonProfiel(true) }} style={{ background: 'none', border: '1.5px solid #C7D6FF', color: '#1B2F6E', padding: '12px 16px', borderRadius: '8px', cursor: 'pointer', fontSize: '0.84rem', fontWeight: '600', textAlign: 'left', fontFamily: 'Outfit, sans-serif' }}>✏️ Gegevens bewerken</button>
+            <button onClick={handleLogout} style={{ background: '#2F5BFF', color: 'white', border: 'none', padding: '12px 16px', borderRadius: '8px', cursor: 'pointer', fontSize: '0.84rem', fontWeight: '700', textAlign: 'center', fontFamily: 'Outfit, sans-serif' }}>Uitloggen</button>
           </div>
         )}
       />
@@ -912,23 +912,23 @@ async function zoekAdres(pc: string, hn: string) {
       <div style={{ maxWidth: '1040px', margin: '0 auto', padding: '48px 24px' }}>
         <div style={{ marginBottom: '26px', display: 'flex', justifyContent: 'space-between', gap: '20px', alignItems: 'flex-end', flexWrap: 'wrap' }}>
           <div>
-            <p style={{ fontSize: '0.7rem', fontWeight: '700', letterSpacing: '0.15em', textTransform: 'uppercase', color: '#2563EB', margin: '0 0 10px' }}>Mijn omgeving</p>
-            <h1 style={{ fontSize: '1.4rem', fontWeight: '700', color: '#0f172a', margin: '0 0 6px', letterSpacing: '-0.02em' }}>Uw kascontrole dashboard</h1>
-            <p style={{ color: '#475569', fontSize: '0.92rem', margin: 0 }}>Volg 4 eenvoudige stappen en ontvang uw professioneel kascontrolerapport.</p>
+            <p style={{ fontSize: '0.7rem', fontWeight: '700', letterSpacing: '0.15em', textTransform: 'uppercase', color: '#2F5BFF', margin: '0 0 10px' }}>Mijn omgeving</p>
+            <h1 style={{ fontSize: '1.4rem', fontWeight: '700', color: '#10204D', margin: '0 0 6px', letterSpacing: '-0.02em' }}>Uw kascontrole dashboard</h1>
+            <p style={{ color: '#475578', fontSize: '0.92rem', margin: 0 }}>Volg 4 eenvoudige stappen en ontvang uw professioneel kascontrolerapport.</p>
           </div>
           {geselecteerdeVereniging && (
             <div style={{ background: 'white', border: '1px solid #e2e8f0', borderRadius: '16px', padding: '14px 16px', minWidth: '220px', boxShadow: '0 1px 2px rgba(15,23,42,0.04)' }}>
               <div style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '4px' }}>Geselecteerd</div>
-              <div style={{ color: '#0f172a', fontWeight: '700' }}>{geselecteerdeVereniging.naam}</div>
+              <div style={{ color: '#10204D', fontWeight: '700' }}>{geselecteerdeVereniging.naam}</div>
               <div style={{ color: '#64748b', fontSize: '0.85rem', marginTop: '2px' }}>Boekjaar {rapportBoekjaar}</div>
-              <button onClick={() => openVerenigingForm(geselecteerdeVereniging)} style={{ marginTop: '10px', background: '#eff6ff', border: '1px solid #bfdbfe', color: '#2563EB', cursor: 'pointer', fontSize: '0.75rem', padding: '5px 10px', borderRadius: '8px', fontWeight: '700', fontFamily: 'Outfit, sans-serif' }}>✏️ Bewerken</button>
+              <button onClick={() => openVerenigingForm(geselecteerdeVereniging)} style={{ marginTop: '10px', background: '#EAF1FF', border: '1px solid #C7D6FF', color: '#2F5BFF', cursor: 'pointer', fontSize: '0.75rem', padding: '5px 10px', borderRadius: '8px', fontWeight: '700', fontFamily: 'Outfit, sans-serif' }}>✏️ Bewerken</button>
             </div>
           )}
         </div>
 
         <p style={{ color: '#64748b', fontSize: '0.88rem', margin: '0 0 18px', lineHeight: 1.6 }}>Doorloop onderstaande stappen om uw kascontrolerapport te ontvangen. De actieve stap is blauw gemarkeerd.</p>
 
-        <div style={{ background: geselecteerdeVereniging ? 'white' : '#eff6ff', border: '1px solid #e2e8f0', borderLeft: `4px solid ${geselecteerdeVereniging ? '#22c55e' : '#2563EB'}`, borderRadius: '16px', padding: '22px', marginBottom: '22px', boxShadow: geselecteerdeVereniging ? 'none' : '0 2px 12px rgba(37,99,235,0.08)' }}>
+        <div style={{ background: geselecteerdeVereniging ? 'white' : '#EAF1FF', border: '1px solid #e2e8f0', borderLeft: `4px solid ${geselecteerdeVereniging ? '#22c55e' : '#2F5BFF'}`, borderRadius: '16px', padding: '22px', marginBottom: '22px', boxShadow: geselecteerdeVereniging ? 'none' : '0 2px 12px rgba(47,91,255,0.08)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', marginBottom: '18px', flexWrap: 'wrap' }}>
             <div>
               {geselecteerdeVereniging ? (
@@ -939,26 +939,26 @@ async function zoekAdres(pc: string, hn: string) {
                 </div>
               ) : (
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
-                  <div style={{ width: '32px', height: '32px', borderRadius: '999px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#2563EB', color: 'white', fontWeight: '700', fontSize: '0.95rem', flexShrink: 0 }}>1</div>
-                  <span style={{ color: '#2563EB', fontSize: '0.82rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.08em', whiteSpace: 'nowrap' }}>Stap 1</span>
-                  <span style={{ background: '#dbeafe', color: '#1D4ED8', fontSize: '0.72rem', fontWeight: '700', padding: '3px 10px', borderRadius: '999px', whiteSpace: 'nowrap' }}>Aan de beurt</span>
+                  <div style={{ width: '32px', height: '32px', borderRadius: '999px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#2F5BFF', color: 'white', fontWeight: '700', fontSize: '0.95rem', flexShrink: 0 }}>1</div>
+                  <span style={{ color: '#2F5BFF', fontSize: '0.82rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.08em', whiteSpace: 'nowrap' }}>Stap 1</span>
+                  <span style={{ background: '#DBE6FF', color: '#2448D8', fontSize: '0.72rem', fontWeight: '700', padding: '3px 10px', borderRadius: '999px', whiteSpace: 'nowrap' }}>Aan de beurt</span>
                 </div>
               )}
-              <h2 style={{ fontSize: '1.15rem', fontWeight: '700', color: '#0f172a', margin: 0 }}>Kies de vereniging</h2>
-              <p style={{ color: '#475569', margin: '6px 0 0', fontSize: '0.84rem' }}>Selecteer voor welke vereniging u wilt uploaden of rapporteren.</p>
+              <h2 style={{ fontSize: '1.15rem', fontWeight: '700', color: '#10204D', margin: 0 }}>Kies de vereniging</h2>
+              <p style={{ color: '#475578', margin: '6px 0 0', fontSize: '0.84rem' }}>Selecteer voor welke vereniging u wilt uploaden of rapporteren.</p>
             </div>
             {verenigingen.length < 10 && (
-              <button onClick={() => openVerenigingForm()} style={{ background: '#2563EB', color: 'white', border: 'none', padding: '11px 18px', borderRadius: '12px', cursor: 'pointer', fontSize: '0.84rem', fontWeight: '700', fontFamily: 'Outfit, sans-serif', boxShadow: 'none' }}>
+              <button onClick={() => openVerenigingForm()} style={{ background: '#2F5BFF', color: 'white', border: 'none', padding: '11px 18px', borderRadius: '12px', cursor: 'pointer', fontSize: '0.84rem', fontWeight: '700', fontFamily: 'Outfit, sans-serif', boxShadow: 'none' }}>
                 + Vereniging toevoegen
               </button>
             )}
           </div>
 
           {verenigingen.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '34px', color: '#64748b', background: 'white', border: '1px dashed #bfdbfe', borderRadius: '18px' }}>
+            <div style={{ textAlign: 'center', padding: '34px', color: '#64748b', background: 'white', border: '1px dashed #C7D6FF', borderRadius: '18px' }}>
               <div style={{ fontSize: '2.2rem', marginBottom: '8px' }}>🏢</div>
               <p style={{ marginTop: 0 }}>Nog geen verenigingen. Voeg uw eerste vereniging toe.</p>
-              <button onClick={() => openVerenigingForm()} style={{ background: '#2563EB', color: 'white', border: 'none', padding: '12px 22px', borderRadius: '12px', cursor: 'pointer', fontWeight: '700', fontFamily: 'Outfit, sans-serif', marginTop: '8px' }}>
+              <button onClick={() => openVerenigingForm()} style={{ background: '#2F5BFF', color: 'white', border: 'none', padding: '12px 22px', borderRadius: '12px', cursor: 'pointer', fontWeight: '700', fontFamily: 'Outfit, sans-serif', marginTop: '8px' }}>
                 + Vereniging toevoegen
               </button>
             </div>
@@ -970,7 +970,7 @@ async function zoekAdres(pc: string, hn: string) {
                   const v = verenigingen.find(v => v.id === e.target.value)
                   if (v) handleWisselVereniging(v)
                 }}
-                style={{ ...inp, minHeight: '54px', fontSize: '0.84rem', fontWeight: '700', borderRadius: '14px', borderColor: '#93c5fd', flex: '1', minWidth: '220px', maxWidth: '400px' }}
+                style={{ ...inp, minHeight: '54px', fontSize: '0.84rem', fontWeight: '700', borderRadius: '14px', borderColor: '#9DB6FF', flex: '1', minWidth: '220px', maxWidth: '400px' }}
               >
                 <option value="" disabled>Selecteer een vereniging...</option>
                 {verenigingen.map(v => {
@@ -997,19 +997,19 @@ async function zoekAdres(pc: string, hn: string) {
                 <span style={{ color: '#166534', fontSize: '0.82rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.08em', whiteSpace: 'nowrap' }}>Stap 2 — Gereed</span>
                 <span className="stap-value-chip" style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', color: '#166534', fontSize: '0.72rem', fontWeight: '600', padding: '2px 8px', borderRadius: '999px' }}>Boekjaar {rapportBoekjaar}</span>
               </div>
-              <h2 style={{ fontWeight: '700', color: '#0f172a', fontSize: '1.15rem', marginBottom: '6px' }}>Kies het boekjaar</h2>
-              <p style={{ color: '#475569', fontSize: '0.84rem', marginBottom: '18px' }}>Voor welk boekjaar wilt u een kascontrolerapport maken voor <strong>{geselecteerdeVereniging.naam}</strong>?</p>
+              <h2 style={{ fontWeight: '700', color: '#10204D', fontSize: '1.15rem', marginBottom: '6px' }}>Kies het boekjaar</h2>
+              <p style={{ color: '#475578', fontSize: '0.84rem', marginBottom: '18px' }}>Voor welk boekjaar wilt u een kascontrolerapport maken voor <strong>{geselecteerdeVereniging.naam}</strong>?</p>
               <div className="upload-grid" style={{ display: 'grid', gridTemplateColumns: 'minmax(180px, 260px) 1fr', gap: '16px', alignItems: 'stretch' }}>
-                <select value={rapportBoekjaar} onChange={e => { setRapportBoekjaar(e.target.value); setBoekjaar(e.target.value) }} style={{ ...inp, minHeight: '54px', fontSize: '0.84rem', fontWeight: '700', borderRadius: '14px', borderColor: '#93c5fd' }}>
+                <select value={rapportBoekjaar} onChange={e => { setRapportBoekjaar(e.target.value); setBoekjaar(e.target.value) }} style={{ ...inp, minHeight: '54px', fontSize: '0.84rem', fontWeight: '700', borderRadius: '14px', borderColor: '#9DB6FF' }}>
                   {jaren.map(j => <option key={j} value={j}>Boekjaar {j}</option>)}
                 </select>
-                <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '16px', padding: '14px 16px', color: '#475569', fontSize: '0.84rem', lineHeight: 1.6 }}>
+                <div style={{ background: '#F6F9FF', border: '1px solid #e2e8f0', borderRadius: '16px', padding: '14px 16px', color: '#475578', fontSize: '0.84rem', lineHeight: 1.6 }}>
                   Selecteer het boekjaar waarover u een kascontrolerapport wilt ontvangen.
                 </div>
               </div>
             </div>
 
-            <div style={{ background: heeftUploadsVoorRapportjaar ? 'white' : '#eff6ff', borderRadius: '16px', padding: '22px', border: '1px solid #e2e8f0', borderLeft: `4px solid ${heeftUploadsVoorRapportjaar ? '#22c55e' : '#2563EB'}`, marginBottom: '26px', boxShadow: heeftUploadsVoorRapportjaar ? 'none' : '0 2px 12px rgba(37,99,235,0.08)' }}>
+            <div style={{ background: heeftUploadsVoorRapportjaar ? 'white' : '#EAF1FF', borderRadius: '16px', padding: '22px', border: '1px solid #e2e8f0', borderLeft: `4px solid ${heeftUploadsVoorRapportjaar ? '#22c55e' : '#2F5BFF'}`, marginBottom: '26px', boxShadow: heeftUploadsVoorRapportjaar ? 'none' : '0 2px 12px rgba(47,91,255,0.08)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: '16px', alignItems: 'flex-start', flexWrap: 'wrap', marginBottom: '18px' }}>
                 <div>
                   {heeftUploadsVoorRapportjaar ? (
@@ -1020,20 +1020,20 @@ async function zoekAdres(pc: string, hn: string) {
                     </div>
                   ) : (
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
-                      <div style={{ width: '32px', height: '32px', borderRadius: '999px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#2563EB', color: 'white', fontWeight: '700', fontSize: '0.95rem', flexShrink: 0 }}>3</div>
-                      <span style={{ color: '#2563EB', fontSize: '0.82rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.08em', whiteSpace: 'nowrap' }}>Stap 3</span>
-                      <span style={{ background: '#dbeafe', color: '#1D4ED8', fontSize: '0.72rem', fontWeight: '700', padding: '3px 10px', borderRadius: '999px', whiteSpace: 'nowrap' }}>Aan de beurt</span>
+                      <div style={{ width: '32px', height: '32px', borderRadius: '999px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#2F5BFF', color: 'white', fontWeight: '700', fontSize: '0.95rem', flexShrink: 0 }}>3</div>
+                      <span style={{ color: '#2F5BFF', fontSize: '0.82rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.08em', whiteSpace: 'nowrap' }}>Stap 3</span>
+                      <span style={{ background: '#DBE6FF', color: '#2448D8', fontSize: '0.72rem', fontWeight: '700', padding: '3px 10px', borderRadius: '999px', whiteSpace: 'nowrap' }}>Aan de beurt</span>
                     </div>
                   )}
-                  <h2 style={{ fontSize: '1.15rem', fontWeight: '700', color: '#0f172a', margin: 0 }}>Upload uw bestanden</h2>
-                  <p style={{ color: '#475569', margin: '6px 0 0', fontSize: '0.84rem' }}>Voeg de financiële documenten toe voor {geselecteerdeVereniging.naam}.</p>
+                  <h2 style={{ fontSize: '1.15rem', fontWeight: '700', color: '#10204D', margin: 0 }}>Upload uw bestanden</h2>
+                  <p style={{ color: '#475578', margin: '6px 0 0', fontSize: '0.84rem' }}>Voeg de financiële documenten toe voor {geselecteerdeVereniging.naam}.</p>
                 </div>
                 <div style={{ background: heeftUploadsVoorRapportjaar ? '#f0fdf4' : '#fffbeb', border: `1px solid ${heeftUploadsVoorRapportjaar ? '#bbf7d0' : '#fde68a'}`, color: heeftUploadsVoorRapportjaar ? '#166534' : '#92400e', padding: '9px 12px', borderRadius: '999px', fontSize: '0.78rem', fontWeight: '700' }}>
                   {heeftUploadsVoorRapportjaar ? `✓ ${uploadsVoorRapportjaar.length} upload(s) voor ${rapportBoekjaar}` : `Nog geen uploads voor ${rapportBoekjaar}`}
                 </div>
               </div>
 
-              <div style={{ background: '#eff6ff', borderRadius: '16px', padding: '14px 16px', marginBottom: '18px', fontSize: '0.84rem', color: '#1e3a8a', lineHeight: 1.65 }}>
+              <div style={{ background: '#EAF1FF', borderRadius: '16px', padding: '14px 16px', marginBottom: '18px', fontSize: '0.84rem', color: '#1B2F6E', lineHeight: 1.65 }}>
                 Upload de bestanden van boekjaar <strong>{rapportBoekjaar}</strong>. U kunt <strong>meerdere bestanden tegelijk selecteren</strong> — houd Ctrl (Windows) of ⌘ (Mac) ingedrukt bij het selecteren. Wilt u ook een trendanalyse? Upload dan per jaar de bestanden en druk elke keer op de uploadknop. Optioneel zijn {rapportJaarNum - 2}, {rapportJaarNum - 1} en {rapportJaarNum + 1}.<br />
                 <strong>Lever zo veel mogelijk aan:</strong> hoe meer informatie u uploadt, hoe vollediger het rapport. Denk naast de jaarrekening ook aan het jaarverslag, begroting, debiteuren­overzicht, facturen van grote uitgaven, contracten, correspondentie met de beheerder of leveranciers, ALV-notulen en andere relevante documenten.<br />
                 <span style={{ color: '#64748b', fontSize: '0.88em' }}>Ondersteunde typen: PDF, Excel, CSV, Word, PNG, JPG, HEIC · Max 10MB per bestand</span>
@@ -1042,21 +1042,21 @@ async function zoekAdres(pc: string, hn: string) {
               <form onSubmit={handleUpload}>
                 <div className="upload-grid" style={{ display: 'grid', gridTemplateColumns: '220px 1fr', gap: '16px', marginBottom: '16px', alignItems: 'stretch' }}>
                   <div>
-                    <label style={{ display: 'block', fontWeight: '600', color: '#0f172a', marginBottom: '7px', fontSize: '0.84rem' }}>Boekjaar van deze bestanden</label>
+                    <label style={{ display: 'block', fontWeight: '600', color: '#10204D', marginBottom: '7px', fontSize: '0.84rem' }}>Boekjaar van deze bestanden</label>
                     <select value={boekjaar} onChange={e => setBoekjaar(e.target.value)} style={{ ...inp, minHeight: '52px', borderRadius: '14px' }}>
                       {uploadJaren.map(j => <option key={j} value={j}>{j}</option>)}
                     </select>
                   </div>
                   <div>
-                    <label style={{ display: 'block', fontWeight: '600', color: '#0f172a', marginBottom: '7px', fontSize: '0.84rem' }}>Bestanden</label>
-                    <div onClick={() => document.getElementById('fileInput')?.click()} style={{ border: '2px dashed #60a5fa', borderRadius: '16px', padding: '18px 20px', minHeight: '52px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', background: files ? '#f0fdf4' : '#f8fafc', fontSize: '0.84rem', color: files ? '#166534' : '#475569', fontWeight: '700' }}>
+                    <label style={{ display: 'block', fontWeight: '600', color: '#10204D', marginBottom: '7px', fontSize: '0.84rem' }}>Bestanden</label>
+                    <div onClick={() => document.getElementById('fileInput')?.click()} style={{ border: '2px dashed #60a5fa', borderRadius: '16px', padding: '18px 20px', minHeight: '52px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', background: files ? '#f0fdf4' : '#F6F9FF', fontSize: '0.84rem', color: files ? '#166534' : '#475578', fontWeight: '700' }}>
                       {files ? `✓ ${files.length} bestand(en) geselecteerd` : '📎 Klik om bestanden te selecteren (meerdere tegelijk mogelijk)'}
                     </div>
                     <input id="fileInput" type="file" multiple accept=".pdf,.xlsx,.xls,.csv,.txt,.ods,.docx,.doc,.png,.jpg,.jpeg,.heic" style={{ display: 'none' }} onChange={e => setFiles(e.target.files)} />
                   </div>
                 </div>
                 <div style={{ marginBottom: '16px' }}>
-                  <label style={{ display: 'block', fontWeight: '600', color: '#0f172a', marginBottom: '7px', fontSize: '0.84rem' }}>Toelichting <span style={{ fontWeight: '400', color: '#94a3b8' }}>(optioneel — wordt meegenomen in het rapport)</span></label>
+                  <label style={{ display: 'block', fontWeight: '600', color: '#10204D', marginBottom: '7px', fontSize: '0.84rem' }}>Toelichting <span style={{ fontWeight: '400', color: '#94a3b8' }}>(optioneel — wordt meegenomen in het rapport)</span></label>
                   <textarea value={toelichting} onChange={e => setToelichting(e.target.value)} placeholder="Bijzonderheden voor dit boekjaar, aandachtspunten of context die relevant is voor de kascontrole..." rows={2} style={{ ...inp, resize: 'vertical', borderRadius: '14px' }} />
                 </div>
                 {uploadSuccess && <p style={{ color: '#16a34a', fontSize: '0.84rem', marginBottom: '12px', fontWeight: '700' }}>✓ Bestanden geüpload!</p>}
@@ -1074,7 +1074,7 @@ async function zoekAdres(pc: string, hn: string) {
                   </div>
                 )}
                 {uploadError && <p style={{ color: '#ef4444', fontSize: '0.84rem', marginBottom: '12px', fontWeight: '700' }}>{uploadError}</p>}
-                <button type="submit" disabled={uploading} style={{ background: '#0f172a', color: 'white', padding: '14px 26px', borderRadius: '14px', border: 'none', fontSize: '0.84rem', fontWeight: '700', cursor: uploading ? 'not-allowed' : 'pointer', fontFamily: 'Outfit, sans-serif', boxShadow: '0 12px 24px rgba(15,23,42,0.18)' }}>
+                <button type="submit" disabled={uploading} style={{ background: '#10204D', color: 'white', padding: '14px 26px', borderRadius: '14px', border: 'none', fontSize: '0.84rem', fontWeight: '700', cursor: uploading ? 'not-allowed' : 'pointer', fontFamily: 'Outfit, sans-serif', boxShadow: '0 12px 24px rgba(15,23,42,0.18)' }}>
                   {uploading ? 'Uploaden...' : '📤 Upload bestanden'}
                 </button>
               </form>
@@ -1083,21 +1083,21 @@ async function zoekAdres(pc: string, hn: string) {
               <div style={{ borderTop: '1px solid #e2e8f0', marginTop: '24px', paddingTop: '20px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
                   <span style={{ fontSize: '1rem' }}>📋</span>
-                  <h2 style={{ fontSize: '0.95rem', fontWeight: '700', color: '#0f172a', margin: 0 }}>MJOP uploaden <span style={{ fontWeight: '400', color: '#64748b', fontSize: '0.82rem' }}>(optioneel — voor meerjarenanalyse)</span></h2>
+                  <h2 style={{ fontSize: '0.95rem', fontWeight: '700', color: '#10204D', margin: 0 }}>MJOP uploaden <span style={{ fontWeight: '400', color: '#64748b', fontSize: '0.82rem' }}>(optioneel — voor meerjarenanalyse)</span></h2>
                   {heeftMjop && <span style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', color: '#166534', fontSize: '0.72rem', fontWeight: '700', padding: '2px 8px', borderRadius: '999px' }}>✓ MJOP aanwezig</span>}
                 </div>
-                <p style={{ color: '#475569', fontSize: '0.82rem', marginBottom: '14px', lineHeight: 1.55 }}>
+                <p style={{ color: '#475578', fontSize: '0.82rem', marginBottom: '14px', lineHeight: 1.55 }}>
                   Upload het Meerjarenonderhoudsplan (PDF of Excel). Wij analyseren de geplande kosten per jaar en vergelijken deze met de huidige reserveringen — inclusief advies of de VvE-bijdrage toereikend is.
                 </p>
                 <form onSubmit={handleMjopUpload} style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
                   <div
                     onClick={() => document.getElementById('mjopFileInput')?.click()}
-                    style={{ border: `2px dashed ${heeftMjop ? '#86efac' : '#93c5fd'}`, borderRadius: '12px', padding: '12px 18px', cursor: 'pointer', background: mjopFiles ? '#f0fdf4' : '#f8fafc', fontSize: '0.82rem', color: mjopFiles ? '#166534' : '#475569', fontWeight: '600', minWidth: '220px' }}
+                    style={{ border: `2px dashed ${heeftMjop ? '#86efac' : '#9DB6FF'}`, borderRadius: '12px', padding: '12px 18px', cursor: 'pointer', background: mjopFiles ? '#f0fdf4' : '#F6F9FF', fontSize: '0.82rem', color: mjopFiles ? '#166534' : '#475578', fontWeight: '600', minWidth: '220px' }}
                   >
                     {mjopFiles ? `✓ ${mjopFiles[0].name}` : heeftMjop ? '🔄 Vervang MJOP' : '📎 Selecteer MJOP (PDF of Excel)'}
                   </div>
                   <input id="mjopFileInput" type="file" accept=".pdf,.xlsx,.xls,.ods,.csv" style={{ display: 'none' }} onChange={e => setMjopFiles(e.target.files)} />
-                  <button type="submit" disabled={mjopUploading || !mjopFiles} style={{ background: mjopFiles ? '#0f172a' : '#e2e8f0', color: mjopFiles ? 'white' : '#94a3b8', padding: '11px 20px', borderRadius: '12px', border: 'none', fontSize: '0.82rem', fontWeight: '700', cursor: mjopFiles && !mjopUploading ? 'pointer' : 'not-allowed', fontFamily: 'Outfit, sans-serif' }}>
+                  <button type="submit" disabled={mjopUploading || !mjopFiles} style={{ background: mjopFiles ? '#10204D' : '#e2e8f0', color: mjopFiles ? 'white' : '#94a3b8', padding: '11px 20px', borderRadius: '12px', border: 'none', fontSize: '0.82rem', fontWeight: '700', cursor: mjopFiles && !mjopUploading ? 'pointer' : 'not-allowed', fontFamily: 'Outfit, sans-serif' }}>
                     {mjopUploading ? 'Uploaden...' : '📤 Upload MJOP'}
                   </button>
                 </form>
@@ -1108,16 +1108,16 @@ async function zoekAdres(pc: string, hn: string) {
               <div style={{ borderTop: '1px solid #e2e8f0', marginTop: '20px', paddingTop: '18px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', marginBottom: '12px' }}>
                   <div>
-                    <h2 style={{ fontSize: '0.84rem', fontWeight: '600', color: '#0f172a', margin: 0 }}>Geüploade bestanden</h2>
+                    <h2 style={{ fontSize: '0.84rem', fontWeight: '600', color: '#10204D', margin: 0 }}>Geüploade bestanden</h2>
                     <p style={{ color: '#64748b', fontSize: '0.84rem', margin: '4px 0 0' }}>Controleer welke boekjaren al zijn aangeleverd.</p>
                   </div>
-                  {boekjaren.length > 0 && <span style={{ fontSize: '0.78rem', color: '#475569', background: '#f8fafc', padding: '7px 10px', borderRadius: '999px', fontWeight: '700', border: '1px solid #e2e8f0' }}>{uploads.length} upload(s) · {boekjaren.join(', ')}</span>}
+                  {boekjaren.length > 0 && <span style={{ fontSize: '0.78rem', color: '#475578', background: '#F6F9FF', padding: '7px 10px', borderRadius: '999px', fontWeight: '700', border: '1px solid #e2e8f0' }}>{uploads.length} upload(s) · {boekjaren.join(', ')}</span>}
                 </div>
                 <div style={{ borderRadius: '12px', border: '1px solid #e2e8f0', overflow: 'hidden' }}>
                   {uploads.length === 0 ? (
                     <div style={{ padding: '24px', textAlign: 'center' }}>
                       <div style={{ fontSize: '2rem', marginBottom: '8px' }}>📂</div>
-                      <p style={{ color: '#475569', fontSize: '0.84rem', margin: 0 }}>Nog geen uploads voor {geselecteerdeVereniging.naam}.</p>
+                      <p style={{ color: '#475578', fontSize: '0.84rem', margin: 0 }}>Nog geen uploads voor {geselecteerdeVereniging.naam}.</p>
                     </div>
                   ) : (
                     <div>
@@ -1125,8 +1125,8 @@ async function zoekAdres(pc: string, hn: string) {
                         <div key={upload.id} style={{ padding: '14px 18px', borderBottom: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
                           <div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '2px', flexWrap: 'wrap' }}>
-                              <span style={{ fontWeight: '600', color: '#0f172a' }}>Boekjaar {upload.boekjaar}</span>
-                              <span style={{ background: upload.boekjaar === rapportBoekjaar ? '#dbeafe' : '#f1f5f9', color: upload.boekjaar === rapportBoekjaar ? '#2563EB' : '#64748b', padding: '3px 9px', borderRadius: '20px', fontSize: '0.72rem', fontWeight: '700' }}>{upload.bestanden?.length || 0} bestand(en)</span>
+                              <span style={{ fontWeight: '600', color: '#10204D' }}>Boekjaar {upload.boekjaar}</span>
+                              <span style={{ background: upload.boekjaar === rapportBoekjaar ? '#DBE6FF' : '#f1f5f9', color: upload.boekjaar === rapportBoekjaar ? '#2F5BFF' : '#64748b', padding: '3px 9px', borderRadius: '20px', fontSize: '0.72rem', fontWeight: '700' }}>{upload.bestanden?.length || 0} bestand(en)</span>
                             </div>
                             <p style={{ fontSize: '0.8rem', color: '#94a3b8', margin: 0 }}>
                               {new Date(upload.upload_datum).toLocaleDateString('nl-NL')}
@@ -1145,15 +1145,15 @@ async function zoekAdres(pc: string, hn: string) {
             {rapporten.filter(r => r.rapport_tekst && r.boekjaar !== rapportBoekjaar).length > 0 && (
               <div style={{ background: 'white', borderRadius: '20px', border: '1px solid #e2e8f0', overflow: 'hidden', marginBottom: '26px', boxShadow: '0 12px 32px rgba(15,23,42,0.04)' }}>
                 <div style={{ padding: '18px 24px', borderBottom: '1px solid #e2e8f0' }}>
-                  <h2 style={{ fontSize: '0.84rem', fontWeight: '600', color: '#0f172a', margin: 0 }}>📋 Eerdere rapporten</h2>
+                  <h2 style={{ fontSize: '0.84rem', fontWeight: '600', color: '#10204D', margin: 0 }}>📋 Eerdere rapporten</h2>
                 </div>
                 {rapporten.filter(r => r.rapport_tekst && r.boekjaar !== rapportBoekjaar).map(r => (
                   <div key={r.boekjaar} style={{ padding: '16px 24px', borderBottom: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
                     <div>
-                      <span style={{ fontWeight: '600', color: '#0f172a' }}>Boekjaar {r.boekjaar}</span>
+                      <span style={{ fontWeight: '600', color: '#10204D' }}>Boekjaar {r.boekjaar}</span>
                       {r.gegenereerd_op && <span style={{ fontSize: '0.8rem', color: '#94a3b8', marginLeft: '12px' }}>Gegenereerd op {new Date(r.gegenereerd_op).toLocaleDateString('nl-NL')} om {new Date(r.gegenereerd_op).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' })}</span>}
                     </div>
-                    <button onClick={() => { setRapportBoekjaar(r.boekjaar); setToonRapport(true); window.scrollTo(0, 0) }} style={{ background: 'white', color: '#2563EB', padding: '9px 16px', borderRadius: '10px', border: '1.5px solid #2563EB', fontSize: '0.85rem', fontWeight: '700', cursor: 'pointer', fontFamily: 'Outfit, sans-serif' }}>
+                    <button onClick={() => { setRapportBoekjaar(r.boekjaar); setToonRapport(true); window.scrollTo(0, 0) }} style={{ background: 'white', color: '#2F5BFF', padding: '9px 16px', borderRadius: '10px', border: '1.5px solid #2F5BFF', fontSize: '0.85rem', fontWeight: '700', cursor: 'pointer', fontFamily: 'Outfit, sans-serif' }}>
                       📄 Bekijk
                     </button>
                   </div>
@@ -1162,14 +1162,14 @@ async function zoekAdres(pc: string, hn: string) {
             )}
 
             {!huidigJaarBetaald ? (
-              <div id="stap4" style={{ background: heeftUploadsVoorRapportjaar ? '#eff6ff' : 'white', borderRadius: '16px', padding: '22px', border: '1px solid #e2e8f0', borderLeft: `4px solid ${heeftUploadsVoorRapportjaar ? '#2563EB' : '#cbd5e1'}`, marginBottom: '22px', boxShadow: heeftUploadsVoorRapportjaar ? '0 2px 12px rgba(37,99,235,0.08)' : 'none' }}>
+              <div id="stap4" style={{ background: heeftUploadsVoorRapportjaar ? '#EAF1FF' : 'white', borderRadius: '16px', padding: '22px', border: '1px solid #e2e8f0', borderLeft: `4px solid ${heeftUploadsVoorRapportjaar ? '#2F5BFF' : '#cbd5e1'}`, marginBottom: '22px', boxShadow: heeftUploadsVoorRapportjaar ? '0 2px 12px rgba(47,91,255,0.08)' : 'none' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
-                  <div style={{ width: heeftUploadsVoorRapportjaar ? '32px' : '26px', height: heeftUploadsVoorRapportjaar ? '32px' : '26px', borderRadius: '999px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: heeftUploadsVoorRapportjaar ? '#2563EB' : '#f1f5f9', color: heeftUploadsVoorRapportjaar ? 'white' : '#94a3b8', fontWeight: '700', fontSize: heeftUploadsVoorRapportjaar ? '0.95rem' : '0.84rem', flexShrink: 0 }}>4</div>
-                  <span style={{ color: heeftUploadsVoorRapportjaar ? '#2563EB' : '#94a3b8', fontSize: '0.82rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Stap 4</span>
-                  {heeftUploadsVoorRapportjaar && <span style={{ background: '#dbeafe', color: '#1D4ED8', fontSize: '0.72rem', fontWeight: '700', padding: '3px 10px', borderRadius: '999px' }}>Aan de beurt</span>}
+                  <div style={{ width: heeftUploadsVoorRapportjaar ? '32px' : '26px', height: heeftUploadsVoorRapportjaar ? '32px' : '26px', borderRadius: '999px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: heeftUploadsVoorRapportjaar ? '#2F5BFF' : '#f1f5f9', color: heeftUploadsVoorRapportjaar ? 'white' : '#94a3b8', fontWeight: '700', fontSize: heeftUploadsVoorRapportjaar ? '0.95rem' : '0.84rem', flexShrink: 0 }}>4</div>
+                  <span style={{ color: heeftUploadsVoorRapportjaar ? '#2F5BFF' : '#94a3b8', fontSize: '0.82rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Stap 4</span>
+                  {heeftUploadsVoorRapportjaar && <span style={{ background: '#DBE6FF', color: '#2448D8', fontSize: '0.72rem', fontWeight: '700', padding: '3px 10px', borderRadius: '999px' }}>Aan de beurt</span>}
                 </div>
-                <h2 style={{ fontWeight: '700', color: '#0f172a', fontSize: '1.15rem', marginBottom: '6px' }}>Betaal en ontvang het rapport</h2>
-                <p style={{ color: '#475569', fontSize: '0.84rem', marginBottom: '16px', lineHeight: 1.6 }}>
+                <h2 style={{ fontWeight: '700', color: '#10204D', fontSize: '1.15rem', marginBottom: '6px' }}>Betaal en ontvang het rapport</h2>
+                <p style={{ color: '#475578', fontSize: '0.84rem', marginBottom: '16px', lineHeight: 1.6 }}>
                   Betaal éénmalig €59 via iDEAL voor <strong>{geselecteerdeVereniging.naam}</strong> boekjaar <strong>{rapportBoekjaar}</strong>. Daarna kunt u het rapport genereren.
                 </p>
                 {heeftUploadsVoorRapportjaar && (
@@ -1180,32 +1180,32 @@ async function zoekAdres(pc: string, hn: string) {
                         value={kortingscode}
                         onChange={e => { setKortingscode(e.target.value.toUpperCase()); setKortingscodeError('') }}
                         placeholder="Kortingscode (optioneel)"
-                        style={{ padding: '10px 14px', borderRadius: '8px', border: kortingscodeError ? '1.5px solid #ef4444' : '1.5px solid #c8e0d4', fontSize: '0.88rem', fontFamily: 'Outfit, sans-serif', width: '220px', outline: 'none', background: 'white' }}
+                        style={{ padding: '10px 14px', borderRadius: '8px', border: kortingscodeError ? '1.5px solid #ef4444' : '1.5px solid #C7D6FF', fontSize: '0.88rem', fontFamily: 'Outfit, sans-serif', width: '220px', outline: 'none', background: 'white' }}
                       />
                     </div>
                     {kortingscodeError && <p style={{ color: '#ef4444', fontSize: '0.78rem', marginTop: '4px' }}>{kortingscodeError}</p>}
                   </div>
                 )}
-                <button onClick={handleBetaal} disabled={betaalLoading || !heeftUploadsVoorRapportjaar} style={{ background: !heeftUploadsVoorRapportjaar ? '#94a3b8' : '#2563EB', color: 'white', padding: '15px 30px', borderRadius: '14px', border: 'none', fontSize: '0.84rem', fontWeight: '700', cursor: !heeftUploadsVoorRapportjaar ? 'not-allowed' : 'pointer', fontFamily: 'Outfit, sans-serif', boxShadow: !heeftUploadsVoorRapportjaar ? 'none' : '0 12px 24px rgba(37,99,235,0.2)' }}>
+                <button onClick={handleBetaal} disabled={betaalLoading || !heeftUploadsVoorRapportjaar} style={{ background: !heeftUploadsVoorRapportjaar ? '#94a3b8' : '#2F5BFF', color: 'white', padding: '15px 30px', borderRadius: '14px', border: 'none', fontSize: '0.84rem', fontWeight: '700', cursor: !heeftUploadsVoorRapportjaar ? 'not-allowed' : 'pointer', fontFamily: 'Outfit, sans-serif', boxShadow: !heeftUploadsVoorRapportjaar ? 'none' : '0 12px 24px rgba(47,91,255,0.2)' }}>
                   {betaalLoading ? 'Laden...' : !heeftUploadsVoorRapportjaar ? `⬆️ Upload eerst bestanden voor ${rapportBoekjaar}` : '🔒 Betaal €59 via iDEAL'}
                 </button>
               </div>
             ) : (
-              <div id="stap4" style={{ background: huidigJaarGegenereerd ? '#f0fdf4' : '#eff6ff', borderRadius: '16px', padding: '22px', border: '1px solid #e2e8f0', borderLeft: `4px solid ${huidigJaarGegenereerd ? '#22c55e' : '#2563EB'}`, marginBottom: '22px', boxShadow: huidigJaarGegenereerd ? 'none' : '0 2px 12px rgba(37,99,235,0.08)' }}>
+              <div id="stap4" style={{ background: huidigJaarGegenereerd ? '#f0fdf4' : '#EAF1FF', borderRadius: '16px', padding: '22px', border: '1px solid #e2e8f0', borderLeft: `4px solid ${huidigJaarGegenereerd ? '#22c55e' : '#2F5BFF'}`, marginBottom: '22px', boxShadow: huidigJaarGegenereerd ? 'none' : '0 2px 12px rgba(47,91,255,0.08)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', flexWrap: 'wrap' }}>
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
-                      <div style={{ width: '32px', height: '32px', borderRadius: '999px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: huidigJaarGegenereerd ? '#16a34a' : '#2563EB', color: 'white', fontWeight: '700', fontSize: '0.95rem', flexShrink: 0 }}>
+                      <div style={{ width: '32px', height: '32px', borderRadius: '999px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: huidigJaarGegenereerd ? '#16a34a' : '#2F5BFF', color: 'white', fontWeight: '700', fontSize: '0.95rem', flexShrink: 0 }}>
                         {huidigJaarGegenereerd ? '✓' : '4'}
                       </div>
                       <div>
-                        <span style={{ color: huidigJaarGegenereerd ? '#166534' : '#2563EB', fontSize: '0.82rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Stap 4</span>
-                        {!huidigJaarGegenereerd && <span style={{ background: '#dbeafe', color: '#1D4ED8', fontSize: '0.72rem', fontWeight: '700', padding: '3px 10px', borderRadius: '999px', marginLeft: '8px' }}>Aan de beurt</span>}
+                        <span style={{ color: huidigJaarGegenereerd ? '#166534' : '#2F5BFF', fontSize: '0.82rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Stap 4</span>
+                        {!huidigJaarGegenereerd && <span style={{ background: '#DBE6FF', color: '#2448D8', fontSize: '0.72rem', fontWeight: '700', padding: '3px 10px', borderRadius: '999px', marginLeft: '8px' }}>Aan de beurt</span>}
                         {huidigJaarGegenereerd && <span style={{ background: '#dcfce7', color: '#166534', fontSize: '0.72rem', fontWeight: '700', padding: '3px 10px', borderRadius: '999px', marginLeft: '8px' }}>Rapport klaar!</span>}
                       </div>
                     </div>
-                    <h2 style={{ fontWeight: '700', color: '#0f172a', fontSize: '1.15rem', margin: 0 }}>{huidigJaarGegenereerd ? 'Rapport beschikbaar' : 'Genereer uw rapport'}</h2>
-                    <p style={{ color: '#475569', margin: '6px 0 0', fontSize: '0.84rem' }}>{rapportLoading ? `Rapport wordt gegenereerd — dit duurt circa 3–5 minuten. Sluit dit venster niet.` : huidigJaarGegenereerd ? `Gegenereerd op ${new Date(huidigRapport!.gegenereerd_op!).toLocaleDateString('nl-NL')} om ${new Date(huidigRapport!.gegenereerd_op!).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' })}` : `Uw bestanden staan klaar. Klik op "Genereer rapport" om te starten — dit duurt circa 3–5 minuten.`}</p>
+                    <h2 style={{ fontWeight: '700', color: '#10204D', fontSize: '1.15rem', margin: 0 }}>{huidigJaarGegenereerd ? 'Rapport beschikbaar' : 'Genereer uw rapport'}</h2>
+                    <p style={{ color: '#475578', margin: '6px 0 0', fontSize: '0.84rem' }}>{rapportLoading ? `Rapport wordt gegenereerd — dit duurt circa 3–5 minuten. Sluit dit venster niet.` : huidigJaarGegenereerd ? `Gegenereerd op ${new Date(huidigRapport!.gegenereerd_op!).toLocaleDateString('nl-NL')} om ${new Date(huidigRapport!.gegenereerd_op!).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' })}` : `Uw bestanden staan klaar. Klik op "Genereer rapport" om te starten — dit duurt circa 3–5 minuten.`}</p>
                   </div>
                   <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
                     {huidigJaarGegenereerd && (

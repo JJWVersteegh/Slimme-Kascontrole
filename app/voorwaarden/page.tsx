@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function Voorwaarden() {
   return (
     <>
-    <main style={{ minHeight: '100vh', paddingTop: '72px', background: '#f8fafc', fontFamily: 'Outfit, sans-serif' }}>
+    <main style={{ minHeight: '100vh', paddingTop: '72px', background: '#F6F9FF', fontFamily: 'Outfit, sans-serif' }}>
       <style>{`
         .site-nav { box-sizing: border-box; width: 100%; }
         @media (max-width: 900px) {
@@ -23,8 +23,8 @@ export default function Voorwaarden() {
       `}</style>
       <Navbar links={[{ href: '/', label: '← Terug naar home' }]} />
       <div style={{ maxWidth: '720px', margin: '0 auto', padding: '64px 24px' }}>
-        <h1 style={{ fontSize: '2rem', fontWeight: '700', color: '#0f172a', marginBottom: '8px' }}>Algemene Voorwaarden</h1>
-        <p style={{ color: '#475569', marginBottom: '40px', fontSize: '0.9rem' }}>Slimme Kascontrole · Vertras B.V. · Versie 1.0 · Mei 2025</p>
+        <h1 style={{ fontSize: '2rem', fontWeight: '700', color: '#10204D', marginBottom: '8px' }}>Algemene Voorwaarden</h1>
+        <p style={{ color: '#475578', marginBottom: '40px', fontSize: '0.9rem' }}>Slimme Kascontrole · Vertras B.V. · Versie 1.0 · Mei 2025</p>
         {[
           { t: '1. Algemeen', c: 'Slimme Kascontrole is een dienst van Vertras B.V., gevestigd te Bergschenhoek, Nederland. Door gebruik te maken van onze dienst gaat u akkoord met deze voorwaarden.' },
           { t: '2. De dienst', c: 'Slimme Kascontrole biedt een platform voor het opstellen van kascontrolerapporten voor verenigingen, VvE\'s en stichtingen. U uploadt financiële bestanden, waarna wij een volledig kascontrolerapport opstellen.' },
@@ -36,12 +36,12 @@ export default function Voorwaarden() {
           { t: '8. Toepasselijk recht', c: 'Op deze voorwaarden is Nederlands recht van toepassing. Geschillen worden voorgelegd aan de bevoegde rechter in Rotterdam.' },
         ].map((item, i) => (
           <div key={i} style={{ marginBottom: '28px' }}>
-            <h2 style={{ fontSize: '1rem', fontWeight: '700', color: '#0f172a', marginBottom: '8px' }}>{item.t}</h2>
-            <p style={{ fontSize: '0.92rem', color: '#475569', lineHeight: 1.7 }}>{item.c}</p>
+            <h2 style={{ fontSize: '1rem', fontWeight: '700', color: '#10204D', marginBottom: '8px' }}>{item.t}</h2>
+            <p style={{ fontSize: '0.92rem', color: '#475578', lineHeight: 1.7 }}>{item.c}</p>
           </div>
         ))}
-        <div style={{ marginTop: '40px', padding: '20px', background: '#eff6ff', borderRadius: '10px', border: '1px solid #bfdbfe' }}>
-          <p style={{ fontSize: '0.88rem', color: '#1e3a8a' }}>
+        <div style={{ marginTop: '40px', padding: '20px', background: '#EAF1FF', borderRadius: '10px', border: '1px solid #C7D6FF' }}>
+          <p style={{ fontSize: '0.88rem', color: '#1B2F6E' }}>
             <strong>Contact:</strong> Vertras B.V. · info@vertras.nl · 06-24235829 · Bergschenhoek, Nederland
           </p>
         </div>

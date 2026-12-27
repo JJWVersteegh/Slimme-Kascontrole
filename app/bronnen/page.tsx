@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function BronnenOverzicht() {
   return (
-    <main style={{ minHeight: '100vh', paddingTop: '72px', background: '#f8fafc', fontFamily: 'Outfit, sans-serif' }}>
+    <main style={{ minHeight: '100vh', paddingTop: '72px', background: '#F6F9FF', fontFamily: 'Outfit, sans-serif' }}>
       <style>{`
         .site-nav { box-sizing: border-box; width: 100%; }
         @media (max-width: 900px) {
@@ -28,9 +28,9 @@ export default function BronnenOverzicht() {
       <Navbar links={[{ href: '/', label: '← Terug naar home' }]} />
 
       <div style={{ maxWidth: '900px', margin: '0 auto', padding: '64px 24px' }}>
-        <p style={{ fontSize: '0.75rem', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#2563EB', marginBottom: '12px' }}>Handleidingen</p>
-        <h1 style={{ fontSize: '2.2rem', fontWeight: '700', color: '#0f172a', marginBottom: '16px' }}>Hoe haalt u uw gegevens op?</h1>
-        <p style={{ color: '#475569', fontSize: '1rem', lineHeight: 1.7, marginBottom: '48px', maxWidth: '640px' }}>
+        <p style={{ fontSize: '0.75rem', fontWeight: '700', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#2F5BFF', marginBottom: '12px' }}>Handleidingen</p>
+        <h1 style={{ fontSize: '2.2rem', fontWeight: '700', color: '#10204D', marginBottom: '16px' }}>Hoe haalt u uw gegevens op?</h1>
+        <p style={{ color: '#475578', fontSize: '1rem', lineHeight: 1.7, marginBottom: '48px', maxWidth: '640px' }}>
           Voor een goede kascontrole heeft u financiële gegevens nodig uit uw boekhoudpakket of bank. Kies hieronder uw situatie en volg de stap-voor-stap handleiding.
         </p>
 
@@ -41,31 +41,31 @@ export default function BronnenOverzicht() {
             <div style={{ height: '48px', display: 'flex', alignItems: 'center', marginBottom: '16px' }}>
               <img src="/twinq-logo.jpg" alt="Twinq" style={{ maxHeight: '36px', objectFit: 'contain' }}/>
             </div>
-            <h2 style={{ fontWeight: '700', color: '#0f172a', fontSize: '1rem', marginBottom: '8px' }}>Twinq</h2>
-            <p style={{ color: '#475569', fontSize: '0.85rem', lineHeight: 1.6, marginBottom: '16px' }}>Exporteer de P&amp;L, balans, bankmutaties, debiteuren en crediteuren uit Twinq.</p>
-            <span style={{ color: '#2563EB', fontSize: '0.85rem', fontWeight: '600' }}>Bekijk handleiding →</span>
+            <h2 style={{ fontWeight: '700', color: '#10204D', fontSize: '1rem', marginBottom: '8px' }}>Twinq</h2>
+            <p style={{ color: '#475578', fontSize: '0.85rem', lineHeight: 1.6, marginBottom: '16px' }}>Exporteer de P&amp;L, balans, bankmutaties, debiteuren en crediteuren uit Twinq.</p>
+            <span style={{ color: '#2F5BFF', fontSize: '0.85rem', fontWeight: '600' }}>Bekijk handleiding →</span>
           </a>
 
           <a href="/bronnen/isabel-yuki" className="bron-card" style={{ background: 'white', borderRadius: '16px', padding: '32px 24px', border: '1px solid #e2e8f0', textDecoration: 'none', color: 'inherit', display: 'block' }}>
             <div style={{ height: '48px', display: 'flex', alignItems: 'center', marginBottom: '16px', fontSize: '2rem' }}>💼</div>
-            <h2 style={{ fontWeight: '700', color: '#0f172a', fontSize: '1rem', marginBottom: '8px' }}>Isabel / Yuki</h2>
-            <p style={{ color: '#475569', fontSize: '0.85rem', lineHeight: 1.6, marginBottom: '16px' }}>Exporteer uw jaarrekening, balans en bankafschriften uit Isabel of Yuki.</p>
-            <span style={{ color: '#2563EB', fontSize: '0.85rem', fontWeight: '600' }}>Bekijk handleiding →</span>
+            <h2 style={{ fontWeight: '700', color: '#10204D', fontSize: '1rem', marginBottom: '8px' }}>Isabel / Yuki</h2>
+            <p style={{ color: '#475578', fontSize: '0.85rem', lineHeight: 1.6, marginBottom: '16px' }}>Exporteer uw jaarrekening, balans en bankafschriften uit Isabel of Yuki.</p>
+            <span style={{ color: '#2F5BFF', fontSize: '0.85rem', fontWeight: '600' }}>Bekijk handleiding →</span>
           </a>
 
           <a href="/bronnen/eigen-excel" className="bron-card" style={{ background: 'white', borderRadius: '16px', padding: '32px 24px', border: '1px solid #e2e8f0', textDecoration: 'none', color: 'inherit', display: 'block' }}>
             <div style={{ height: '48px', display: 'flex', alignItems: 'center', marginBottom: '16px', fontSize: '2rem' }}>📁</div>
-            <h2 style={{ fontWeight: '700', color: '#0f172a', fontSize: '1rem', marginBottom: '8px' }}>Eigen Excel</h2>
-            <p style={{ color: '#475569', fontSize: '0.85rem', lineHeight: 1.6, marginBottom: '16px' }}>Werkt u met een eigen kasboek of Excel? Hier leest u hoe u dit aanlevert.</p>
-            <span style={{ color: '#2563EB', fontSize: '0.85rem', fontWeight: '600' }}>Bekijk handleiding →</span>
+            <h2 style={{ fontWeight: '700', color: '#10204D', fontSize: '1rem', marginBottom: '8px' }}>Eigen Excel</h2>
+            <p style={{ color: '#475578', fontSize: '0.85rem', lineHeight: 1.6, marginBottom: '16px' }}>Werkt u met een eigen kasboek of Excel? Hier leest u hoe u dit aanlevert.</p>
+            <span style={{ color: '#2F5BFF', fontSize: '0.85rem', fontWeight: '600' }}>Bekijk handleiding →</span>
           </a>
 
         </div>
 
         {/* Info blok */}
-        <div style={{ background: '#eff6ff', borderRadius: '16px', padding: '28px', border: '1px solid #bfdbfe' }}>
-          <h3 style={{ fontWeight: '700', color: '#1e3a8a', fontSize: '1rem', marginBottom: '8px' }}>💡 Tip: verzamel altijd meerdere jaren</h3>
-          <p style={{ color: '#475569', fontSize: '0.88rem', lineHeight: 1.7 }}>
+        <div style={{ background: '#EAF1FF', borderRadius: '16px', padding: '28px', border: '1px solid #C7D6FF' }}>
+          <h3 style={{ fontWeight: '700', color: '#1B2F6E', fontSize: '1rem', marginBottom: '8px' }}>💡 Tip: verzamel altijd meerdere jaren</h3>
+          <p style={{ color: '#475578', fontSize: '0.88rem', lineHeight: 1.7 }}>
             Voor een trendanalyse kunt u bestanden van meerdere jaren uploaden. Het rapport richt zich op het door u gekozen boekjaar, maar voorgaande jaren helpen om patronen te herkennen — zoals kosten die elk jaar stijgen of een debiteur die al jaren niet betaalt.
           </p>
         </div>

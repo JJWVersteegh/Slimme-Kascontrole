@@ -78,24 +78,21 @@ export default function ResetWachtwoord() {
 
         <div style={{ textAlign: 'center', marginBottom: '32px' }}>
           <a href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', textDecoration: 'none', marginBottom: '24px' }}>
-            <div style={{ background: '#2563EB', width: '44px', height: '44px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <svg width="24" height="24" viewBox="0 0 22 22" fill="none"><polyline points="3,12 9,18 19,6" stroke="white" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            <div style={{ background: '#2F5BFF', width: '44px', height: '44px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <svg width="24" height="24" viewBox="0 0 22 22" fill="none"><polyline points="3,12 9,18 19,6" stroke="white" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" /><circle cx="18.5" cy="17" r="2.4" fill="#5EEAD4"/></svg>
             </div>
-            <div style={{ textAlign: 'left' }}>
-              <div style={{ fontWeight: '700', color: '#2563EB', fontSize: '1rem', lineHeight: 1.1 }}>slimme</div>
-              <div style={{ fontWeight: '500', color: '#3b82f6', fontSize: '1rem', lineHeight: 1.1 }}>kascontrole</div>
-            </div>
+            <div style={{ fontWeight: 600, fontSize: '1.2rem', color: '#10204D', letterSpacing: '-0.01em', whiteSpace: 'nowrap', fontFamily: 'Outfit, sans-serif' }}>slimme<span style={{ color: '#2F5BFF' }}>kascontrole</span></div>
           </a>
 
           {!success ? (
             <>
-              <h1 style={{ fontSize: '1.6rem', fontWeight: '700', color: '#0f172a', marginBottom: '8px' }}>Nieuw wachtwoord instellen</h1>
-              <p style={{ color: '#475569', fontSize: '0.95rem' }}>Kies een nieuw wachtwoord voor uw account.</p>
+              <h1 style={{ fontSize: '1.6rem', fontWeight: '700', color: '#10204D', marginBottom: '8px' }}>Nieuw wachtwoord instellen</h1>
+              <p style={{ color: '#475578', fontSize: '0.95rem' }}>Kies een nieuw wachtwoord voor uw account.</p>
             </>
           ) : (
             <>
-              <h1 style={{ fontSize: '1.6rem', fontWeight: '700', color: '#0f172a', marginBottom: '8px' }}>Wachtwoord gewijzigd!</h1>
-              <p style={{ color: '#475569', fontSize: '0.95rem' }}>U wordt doorgestuurd naar uw omgeving...</p>
+              <h1 style={{ fontSize: '1.6rem', fontWeight: '700', color: '#10204D', marginBottom: '8px' }}>Wachtwoord gewijzigd!</h1>
+              <p style={{ color: '#475578', fontSize: '0.95rem' }}>U wordt doorgestuurd naar uw omgeving...</p>
             </>
           )}
         </div>
@@ -104,14 +101,14 @@ export default function ResetWachtwoord() {
           <div style={{ background: 'white', borderRadius: '16px', padding: '32px', boxShadow: '0 4px 24px rgba(0,0,0,0.08)', border: '1px solid #e2e8f0' }}>
             {!klaar ? (
               <div style={{ textAlign: 'center', padding: '20px 0' }}>
-                <div style={{ width: '32px', height: '32px', border: '3px solid #bfdbfe', borderTopColor: '#2563EB', borderRadius: '50%', animation: 'spin 0.8s linear infinite', margin: '0 auto 12px' }} />
+                <div style={{ width: '32px', height: '32px', border: '3px solid #C7D6FF', borderTopColor: '#2F5BFF', borderRadius: '50%', animation: 'spin 0.8s linear infinite', margin: '0 auto 12px' }} />
                 <p style={{ color: '#94a3b8', fontSize: '0.9rem' }}>Link wordt gecontroleerd...</p>
                 <style>{`@keyframes spin { to { transform: rotate(360deg) } }`}</style>
               </div>
             ) : (
               <form onSubmit={handleReset}>
                 <div style={{ marginBottom: '16px' }}>
-                  <label style={{ display: 'block', fontWeight: '600', color: '#0f172a', marginBottom: '6px', fontSize: '0.9rem' }}>Nieuw wachtwoord</label>
+                  <label style={{ display: 'block', fontWeight: '600', color: '#10204D', marginBottom: '6px', fontSize: '0.9rem' }}>Nieuw wachtwoord</label>
                   <input
                     type="password"
                     value={wachtwoord}
@@ -122,7 +119,7 @@ export default function ResetWachtwoord() {
                   />
                 </div>
                 <div style={{ marginBottom: '20px' }}>
-                  <label style={{ display: 'block', fontWeight: '600', color: '#0f172a', marginBottom: '6px', fontSize: '0.9rem' }}>Bevestig wachtwoord</label>
+                  <label style={{ display: 'block', fontWeight: '600', color: '#10204D', marginBottom: '6px', fontSize: '0.9rem' }}>Bevestig wachtwoord</label>
                   <input
                     type="password"
                     value={bevestig}
@@ -136,7 +133,7 @@ export default function ResetWachtwoord() {
                 <button
                   type="submit"
                   disabled={loading}
-                  style={{ width: '100%', padding: '14px', background: '#2563EB', color: 'white', border: 'none', borderRadius: '8px', fontSize: '1rem', fontWeight: '700', cursor: loading ? 'not-allowed' : 'pointer', fontFamily: 'Outfit, sans-serif', opacity: loading ? 0.7 : 1 }}
+                  style={{ width: '100%', padding: '14px', background: '#2F5BFF', color: 'white', border: 'none', borderRadius: '8px', fontSize: '1rem', fontWeight: '700', cursor: loading ? 'not-allowed' : 'pointer', fontFamily: 'Outfit, sans-serif', opacity: loading ? 0.7 : 1 }}
                 >
                   {loading ? 'Bezig...' : 'Wachtwoord opslaan'}
                 </button>
@@ -146,7 +143,7 @@ export default function ResetWachtwoord() {
         ) : (
           <div style={{ background: 'white', borderRadius: '16px', padding: '32px', boxShadow: '0 4px 24px rgba(0,0,0,0.08)', border: '1px solid #e2e8f0', textAlign: 'center' }}>
             <div style={{ fontSize: '3rem', marginBottom: '16px' }}>✅</div>
-            <p style={{ color: '#475569', fontSize: '0.95rem' }}>U wordt automatisch doorgestuurd...</p>
+            <p style={{ color: '#475578', fontSize: '0.95rem' }}>U wordt automatisch doorgestuurd...</p>
           </div>
         )}
       </div>

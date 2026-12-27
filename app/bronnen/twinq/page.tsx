@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function TwinqBron() {
   return (
-    <main style={{ minHeight: '100vh', paddingTop: '72px', background: '#f8fafc', fontFamily: 'Outfit, sans-serif' }}>
+    <main style={{ minHeight: '100vh', paddingTop: '72px', background: '#F6F9FF', fontFamily: 'Outfit, sans-serif' }}>
       <style>{`
         .site-nav { box-sizing: border-box; width: 100%; }
         @media (max-width: 900px) {
@@ -30,14 +30,14 @@ export default function TwinqBron() {
         <div style={{ display: 'flex', alignItems: 'center', gap: '20px', marginBottom: '12px' }}>
           <img src="/twinq-logo.jpg" alt="Twinq" style={{ height: '40px', objectFit: 'contain' }}/>
         </div>
-        <h1 style={{ fontFamily: 'Outfit, sans-serif', fontSize: '2.2rem', fontWeight: '700', color: '#0f172a', marginBottom: '12px' }}>Bestanden exporteren uit Twinq</h1>
-        <p style={{ color: '#475569', fontSize: '1rem', lineHeight: 1.7, marginBottom: '48px', maxWidth: '640px' }}>
+        <h1 style={{ fontFamily: 'Outfit, sans-serif', fontSize: '2.2rem', fontWeight: '700', color: '#10204D', marginBottom: '12px' }}>Bestanden exporteren uit Twinq</h1>
+        <p style={{ color: '#475578', fontSize: '1rem', lineHeight: 1.7, marginBottom: '48px', maxWidth: '640px' }}>
           Twinq bevat alle financiële informatie die nodig is voor een volledige kascontrole. Hieronder leggen we stap voor stap uit welke bestanden u moet downloaden en hoe.
         </p>
 
         {/* Wat heeft u nodig */}
-        <div style={{ background: '#eff6ff', borderRadius: '16px', padding: '28px', marginBottom: '40px', border: '1px solid #bfdbfe' }}>
-          <h2 style={{ fontWeight: '700', color: '#1e3a8a', fontSize: '1rem', marginBottom: '16px' }}>📋 Wat heeft u nodig uit Twinq?</h2>
+        <div style={{ background: '#EAF1FF', borderRadius: '16px', padding: '28px', marginBottom: '40px', border: '1px solid #C7D6FF' }}>
+          <h2 style={{ fontWeight: '700', color: '#1B2F6E', fontSize: '1rem', marginBottom: '16px' }}>📋 Wat heeft u nodig uit Twinq?</h2>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
             {[
               '✓ Winst- en verliesrekening (P&L)',
@@ -49,13 +49,13 @@ export default function TwinqBron() {
               '✓ Crediteuren overzicht',
               '✓ Werkelijk vs. begroot',
             ].map((item, i) => (
-              <div key={i} style={{ fontSize: '0.88rem', color: '#1e3a8a', fontWeight: '500' }}>{item}</div>
+              <div key={i} style={{ fontSize: '0.88rem', color: '#1B2F6E', fontWeight: '500' }}>{item}</div>
             ))}
           </div>
-          <div style={{ marginTop: '16px', borderTop: '1px solid #bfdbfe', paddingTop: '14px', display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
+          <div style={{ marginTop: '16px', borderTop: '1px solid #C7D6FF', paddingTop: '14px', display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
             <span style={{ fontSize: '1.2rem' }}>🏗️</span>
             <div>
-              <div style={{ fontSize: '0.88rem', color: '#1e3a8a', fontWeight: '700', marginBottom: '4px' }}>Optioneel: MJOP (Meerjarenonderhoudsplan)</div>
+              <div style={{ fontSize: '0.88rem', color: '#1B2F6E', fontWeight: '700', marginBottom: '4px' }}>Optioneel: MJOP (Meerjarenonderhoudsplan)</div>
               <div style={{ fontSize: '0.83rem', color: '#3b5a9a', lineHeight: 1.6 }}>
                 Heeft uw VvE een MJOP? Upload dit als PDF via de aparte MJOP-sectie in uw omgeving. Wij analyseren dan de geplande onderhoudskosten per jaar, vergelijken deze met de huidige reserveringen en geven een concreet advies: is de VvE-bijdrage toereikend, en zo niet — met hoeveel per jaar moet deze omhoog?
               </div>
@@ -71,7 +71,7 @@ export default function TwinqBron() {
             alt="Twinq Financiën menu met exportmogelijkheden"
             style={{ width: '100%', borderRadius: '12px', border: '1px solid #e2e8f0', boxShadow: '0 4px 16px rgba(0,0,0,0.08)' }}
           />
-          <p style={{ fontSize: '0.82rem', color: '#94a3b8', marginTop: '8px' }}>Via het menu <strong style={{ color: '#475569' }}>Financiën</strong> in Twinq vindt u alle benodigde exports voor de kascontrole.</p>
+          <p style={{ fontSize: '0.82rem', color: '#94a3b8', marginTop: '8px' }}>Via het menu <strong style={{ color: '#475578' }}>Financiën</strong> in Twinq vindt u alle benodigde exports voor de kascontrole.</p>
           <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '10px', padding: '16px 20px', marginTop: '16px' }}>
             <p style={{ fontSize: '0.88rem', color: '#166534', margin: '0 0 8px', fontWeight: '700' }}>💡 Zo werkt het:</p>
             <ol style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -180,14 +180,14 @@ export default function TwinqBron() {
           ].map((item) => (
             <div key={item.num} style={{ background: 'white', borderRadius: '16px', padding: '28px', border: '1px solid #e2e8f0' }}>
               <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
-                <div style={{ width: '36px', height: '36px', background: '#2563EB', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontWeight: '700', fontSize: '0.9rem', flexShrink: 0 }}>{item.num}</div>
+                <div style={{ width: '36px', height: '36px', background: '#2F5BFF', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontWeight: '700', fontSize: '0.9rem', flexShrink: 0 }}>{item.num}</div>
                 <div style={{ flex: 1 }}>
-                  <h3 style={{ fontWeight: '700', color: '#0f172a', fontSize: '1rem', marginBottom: '6px' }}>{item.titel}</h3>
-                  <p style={{ color: '#475569', fontSize: '0.88rem', lineHeight: 1.6, marginBottom: '14px' }}>{item.uitleg}</p>
+                  <h3 style={{ fontWeight: '700', color: '#10204D', fontSize: '1rem', marginBottom: '6px' }}>{item.titel}</h3>
+                  <p style={{ color: '#475578', fontSize: '0.88rem', lineHeight: 1.6, marginBottom: '14px' }}>{item.uitleg}</p>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                     {item.stappen.map((stap, i) => (
-                      <div key={i} style={{ display: 'flex', gap: '10px', fontSize: '0.85rem', color: '#0f172a' }}>
-                        <span style={{ color: '#2563EB', fontWeight: '700', flexShrink: 0 }}>{i + 1}.</span>
+                      <div key={i} style={{ display: 'flex', gap: '10px', fontSize: '0.85rem', color: '#10204D' }}>
+                        <span style={{ color: '#2F5BFF', fontWeight: '700', flexShrink: 0 }}>{i + 1}.</span>
                         <span>{stap}</span>
                       </div>
                     ))}
@@ -200,11 +200,11 @@ export default function TwinqBron() {
 
 
         {/* MJOP tip */}
-        <div style={{ background: '#eff6ff', borderRadius: '16px', padding: '28px', border: '1px solid #bfdbfe', marginTop: '24px' }}>
+        <div style={{ background: '#EAF1FF', borderRadius: '16px', padding: '28px', border: '1px solid #C7D6FF', marginTop: '24px' }}>
           <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
-            <div style={{ width: '36px', height: '36px', background: '#1e3a8a', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem', flexShrink: 0 }}>🏗️</div>
+            <div style={{ width: '36px', height: '36px', background: '#1B2F6E', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem', flexShrink: 0 }}>🏗️</div>
             <div>
-              <h3 style={{ fontWeight: '700', color: '#1e3a8a', fontSize: '1rem', marginBottom: '6px' }}>Optioneel: MJOP uploaden voor meerjarenanalyse</h3>
+              <h3 style={{ fontWeight: '700', color: '#1B2F6E', fontSize: '1rem', marginBottom: '6px' }}>Optioneel: MJOP uploaden voor meerjarenanalyse</h3>
               <p style={{ color: '#1e40af', fontSize: '0.88rem', lineHeight: 1.6, marginBottom: '14px' }}>
                 Heeft uw VvE een Meerjarenonderhoudsplan? Upload dit als PDF via de aparte <strong>MJOP-sectie</strong> in uw omgeving (los van de reguliere bestanden). Wij analyseren dan automatisch:
               </p>
@@ -215,8 +215,8 @@ export default function TwinqBron() {
                   'Of de huidige dotaties toereikend zijn',
                   'Met hoeveel de VvE-bijdrage per jaar omhoog moet als er een tekort is',
                 ].map((punt, i) => (
-                  <div key={i} style={{ display: 'flex', gap: '10px', fontSize: '0.85rem', color: '#1e3a8a' }}>
-                    <span style={{ color: '#2563EB', fontWeight: '700', flexShrink: 0 }}>✓</span>
+                  <div key={i} style={{ display: 'flex', gap: '10px', fontSize: '0.85rem', color: '#1B2F6E' }}>
+                    <span style={{ color: '#2F5BFF', fontWeight: '700', flexShrink: 0 }}>✓</span>
                     <span>{punt}</span>
                   </div>
                 ))}
@@ -246,10 +246,10 @@ export default function TwinqBron() {
           </p>
         </div>
         {/* CTA */}
-        <div style={{ background: '#1e3a8a', borderRadius: '16px', padding: '32px', marginTop: '48px', textAlign: 'center' }}>
+        <div style={{ background: '#1B2F6E', borderRadius: '16px', padding: '32px', marginTop: '48px', textAlign: 'center' }}>
           <h2 style={{ color: 'white', fontSize: '1.3rem', fontWeight: '700', marginBottom: '10px' }}>Klaar met downloaden?</h2>
           <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.9rem', marginBottom: '24px' }}>Upload uw bestanden in uw Slimme Kascontrole omgeving en genereer uw rapport.</p>
-          <a href="/mijn-omgeving" style={{ background: '#2563EB', color: 'white', padding: '13px 28px', borderRadius: '8px', textDecoration: 'none', fontWeight: '700', fontSize: '0.95rem' }}>Ga naar mijn omgeving →</a>
+          <a href="/mijn-omgeving" style={{ background: '#2F5BFF', color: 'white', padding: '13px 28px', borderRadius: '8px', textDecoration: 'none', fontWeight: '700', fontSize: '0.95rem' }}>Ga naar mijn omgeving →</a>
         </div>
 
       </div>

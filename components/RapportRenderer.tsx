@@ -74,7 +74,7 @@ export function RapportRenderer({ tekst }: { tekst: string }) {
       <div key={k()} className='rapport-table-wrapper' style={{ overflowX: 'auto', margin: '16px 0' }}>
         <table className="rapport-table" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem', borderRadius: '8px', overflow: 'hidden' }}>
           <thead>
-            <tr style={{ background: '#1e3a8a' }}>
+            <tr style={{ background: '#1B2F6E' }}>
               {headers.map((h, j) => (
                 <th key={j} style={{ padding: '10px 14px', textAlign: colAlign[j] ?? 'left', fontWeight: '600', color: 'white', whiteSpace: 'nowrap', minWidth: colMinWidth[j], fontFamily: 'Outfit, sans-serif' }}
                   dangerouslySetInnerHTML={{ __html: formatInline(h.trim()) }} />
@@ -83,11 +83,11 @@ export function RapportRenderer({ tekst }: { tekst: string }) {
           </thead>
           <tbody>
             {dataRows.map((row, ri) => (
-              <tr key={ri} style={{ background: ri % 2 === 0 ? 'white' : '#f8fafc', borderBottom: '1px solid #e2e8f0' }}>
+              <tr key={ri} style={{ background: ri % 2 === 0 ? 'white' : '#F6F9FF', borderBottom: '1px solid #e2e8f0' }}>
                 {row.map((cell, ci) => {
                   const align = colAlign[ci] ?? 'left'
                   return (
-                    <td key={ci} style={{ padding: '9px 14px', color: '#0f172a', verticalAlign: 'top', textAlign: align, whiteSpace: align === 'right' ? 'nowrap' : 'normal', minWidth: colMinWidth[ci] }}
+                    <td key={ci} style={{ padding: '9px 14px', color: '#10204D', verticalAlign: 'top', textAlign: align, whiteSpace: align === 'right' ? 'nowrap' : 'normal', minWidth: colMinWidth[ci] }}
                       dangerouslySetInnerHTML={{ __html: formatCell(cell.trim()) }} />
                   )
                 })}
@@ -121,7 +121,7 @@ export function RapportRenderer({ tekst }: { tekst: string }) {
       elements.push(
         <div key={k()} className='rapport-box' style={{ background: '#fef2f2', border: '1px solid #fca5a5', borderLeft: '4px solid #dc2626', borderRadius: '0 8px 8px 0', padding: '16px 20px', margin: '16px 0' }}>
           <div style={{ fontWeight: '700', color: '#dc2626', marginBottom: '6px', fontSize: '0.9rem' }}>🚨 Kritisch — vereist actie vóór goedkeuring</div>
-          <div style={{ fontSize: '0.88rem', color: '#0f172a' }} dangerouslySetInnerHTML={{ __html: formatInline(trimmed.replace(/\[KRITISCH\]/gi, '').trim()) }} />
+          <div style={{ fontSize: '0.88rem', color: '#10204D' }} dangerouslySetInnerHTML={{ __html: formatInline(trimmed.replace(/\[KRITISCH\]/gi, '').trim()) }} />
         </div>
       )
       continue
@@ -133,7 +133,7 @@ export function RapportRenderer({ tekst }: { tekst: string }) {
       elements.push(
         <div key={k()} className='rapport-box' style={{ background: '#fffbeb', border: '1px solid #fcd34d', borderLeft: '4px solid #f59e0b', borderRadius: '0 8px 8px 0', padding: '16px 20px', margin: '12px 0' }}>
           <div style={{ fontWeight: '700', color: '#92400e', marginBottom: '6px', fontSize: '0.9rem' }}>⚠️ Aandachtspunt</div>
-          <div style={{ fontSize: '0.88rem', color: '#0f172a' }} dangerouslySetInnerHTML={{ __html: formatInline(text) }} />
+          <div style={{ fontSize: '0.88rem', color: '#10204D' }} dangerouslySetInnerHTML={{ __html: formatInline(text) }} />
         </div>
       )
       continue
@@ -144,7 +144,7 @@ export function RapportRenderer({ tekst }: { tekst: string }) {
       elements.push(
         <div key={k()} className='rapport-box' style={{ background: '#f0fdf4', border: '1px solid #86efac', borderLeft: '4px solid #16a34a', borderRadius: '0 8px 8px 0', padding: '14px 18px', margin: '10px 0' }}>
           <div style={{ fontWeight: '700', color: '#166534', fontSize: '0.9rem' }}>✓ Akkoord</div>
-          <div style={{ fontSize: '0.88rem', color: '#0f172a', marginTop: '4px' }} dangerouslySetInnerHTML={{ __html: formatInline(trimmed.replace(/\[AKKOORD\]/gi, '').trim()) }} />
+          <div style={{ fontSize: '0.88rem', color: '#10204D', marginTop: '4px' }} dangerouslySetInnerHTML={{ __html: formatInline(trimmed.replace(/\[AKKOORD\]/gi, '').trim()) }} />
         </div>
       )
       continue
@@ -153,9 +153,9 @@ export function RapportRenderer({ tekst }: { tekst: string }) {
     // Advies/voorwaardelijk box - alleen als de regel begint met het advies keyword
     if (trimmed.startsWith('📋') || trimmed.startsWith('[ADVIES]') || (trimmed.toUpperCase().startsWith('ADVIES') && trimmed.includes('KASCOMMISSIE'))) {
       elements.push(
-        <div key={k()} className='rapport-box' style={{ background: '#eff6ff', border: '2px solid #2563EB', borderRadius: '8px', padding: '18px 22px', margin: '20px 0' }}>
-          <div style={{ fontWeight: '700', color: '#1D4ED8', fontSize: '0.95rem', marginBottom: '8px' }}>📋 Advies kascommissie</div>
-          <div style={{ fontSize: '0.9rem', color: '#0f172a', lineHeight: 1.7 }} dangerouslySetInnerHTML={{ __html: formatInline(trimmed.replace(/^📋\s*/, '').replace(/^\[ADVIES\]\s*/i, '')) }} />
+        <div key={k()} className='rapport-box' style={{ background: '#EAF1FF', border: '2px solid #2F5BFF', borderRadius: '8px', padding: '18px 22px', margin: '20px 0' }}>
+          <div style={{ fontWeight: '700', color: '#2448D8', fontSize: '0.95rem', marginBottom: '8px' }}>📋 Advies kascommissie</div>
+          <div style={{ fontSize: '0.9rem', color: '#10204D', lineHeight: 1.7 }} dangerouslySetInnerHTML={{ __html: formatInline(trimmed.replace(/^📋\s*/, '').replace(/^\[ADVIES\]\s*/i, '')) }} />
         </div>
       )
       continue
@@ -163,20 +163,20 @@ export function RapportRenderer({ tekst }: { tekst: string }) {
 
     // H1
     if (trimmed.startsWith('# ')) {
-      elements.push(<h1 key={k()} style={{ fontFamily: 'Outfit, sans-serif', fontSize: '1.25rem', fontWeight: '800', color: '#1e3a8a', marginTop: '32px', marginBottom: '12px', borderBottom: '2px solid #2563EB', paddingBottom: '8px' }}>{trimmed.slice(2)}</h1>)
+      elements.push(<h1 key={k()} style={{ fontFamily: 'Outfit, sans-serif', fontSize: '1.25rem', fontWeight: '800', color: '#1B2F6E', marginTop: '32px', marginBottom: '12px', borderBottom: '2px solid #2F5BFF', paddingBottom: '8px' }}>{trimmed.slice(2)}</h1>)
       continue
     }
 
     // H2
     if (trimmed.startsWith('## ')) {
       const isSectionHeading = /^\d+\./.test(trimmed.slice(3).trim())
-      elements.push(<h2 key={k()} className={isSectionHeading ? 'section-break' : ''} style={{ fontFamily: 'Outfit, sans-serif', fontSize: '1.05rem', fontWeight: '700', color: '#1e3a8a', marginTop: '28px', marginBottom: '8px' }}>{trimmed.slice(3)}</h2>)
+      elements.push(<h2 key={k()} className={isSectionHeading ? 'section-break' : ''} style={{ fontFamily: 'Outfit, sans-serif', fontSize: '1.05rem', fontWeight: '700', color: '#1B2F6E', marginTop: '28px', marginBottom: '8px' }}>{trimmed.slice(3)}</h2>)
       continue
     }
 
     // H3
     if (trimmed.startsWith('### ')) {
-      elements.push(<h3 key={k()} style={{ fontFamily: 'Outfit, sans-serif', fontSize: '0.95rem', fontWeight: '700', color: '#0f172a', marginTop: '20px', marginBottom: '6px' }}>{trimmed.slice(4)}</h3>)
+      elements.push(<h3 key={k()} style={{ fontFamily: 'Outfit, sans-serif', fontSize: '0.95rem', fontWeight: '700', color: '#10204D', marginTop: '20px', marginBottom: '6px' }}>{trimmed.slice(4)}</h3>)
       continue
     }
 
@@ -190,7 +190,7 @@ export function RapportRenderer({ tekst }: { tekst: string }) {
     if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
       elements.push(
         <div key={k()} className="rapport-li" style={{ display: 'flex', gap: '8px', margin: '3px 0', paddingLeft: '8px' }}>
-          <span style={{ color: '#2563EB', flexShrink: 0, fontWeight: '700' }}>•</span>
+          <span style={{ color: '#2F5BFF', flexShrink: 0, fontWeight: '700' }}>•</span>
           <span dangerouslySetInnerHTML={{ __html: formatInline(trimmed.slice(2)) }} />
         </div>
       )
@@ -202,7 +202,7 @@ export function RapportRenderer({ tekst }: { tekst: string }) {
       const num = trimmed.match(/^\d+/)?.[0]
       elements.push(
         <div key={k()} className="rapport-li" style={{ display: 'flex', gap: '8px', margin: '3px 0', paddingLeft: '8px' }}>
-          <span style={{ color: '#2563EB', fontWeight: '700', flexShrink: 0, minWidth: '20px' }}>{num}.</span>
+          <span style={{ color: '#2F5BFF', fontWeight: '700', flexShrink: 0, minWidth: '20px' }}>{num}.</span>
           <span dangerouslySetInnerHTML={{ __html: formatInline(trimmed.replace(/^\d+\.\s/, '')) }} />
         </div>
       )
@@ -217,12 +217,12 @@ export function RapportRenderer({ tekst }: { tekst: string }) {
 
     // Italic line
     if (trimmed.startsWith('*') && trimmed.endsWith('*') && !trimmed.startsWith('**')) {
-      elements.push(<p key={k()} style={{ fontStyle: 'italic', color: '#475569', fontSize: '0.85rem', margin: '4px 0' }}>{trimmed.replace(/\*/g, '')}</p>)
+      elements.push(<p key={k()} style={{ fontStyle: 'italic', color: '#475578', fontSize: '0.85rem', margin: '4px 0' }}>{trimmed.replace(/\*/g, '')}</p>)
       continue
     }
 
     // Normal paragraph
-    elements.push(<p key={k()} style={{ margin: '4px 0', color: '#0f172a', lineHeight: 1.7 }} dangerouslySetInnerHTML={{ __html: formatInline(trimmed) }} />)
+    elements.push(<p key={k()} style={{ margin: '4px 0', color: '#10204D', lineHeight: 1.7 }} dangerouslySetInnerHTML={{ __html: formatInline(trimmed) }} />)
   }
 
   if (inTable) flushTable()

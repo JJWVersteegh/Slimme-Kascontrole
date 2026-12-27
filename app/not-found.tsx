@@ -9,17 +9,17 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <>
-      <main style={{ minHeight: '100vh', paddingTop: '72px', background: '#f8fafc', fontFamily: 'Outfit, sans-serif', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '72px 24px 64px' }}>
+      <main style={{ minHeight: '100vh', paddingTop: '72px', background: '#F6F9FF', fontFamily: 'Outfit, sans-serif', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '72px 24px 64px' }}>
         <Navbar />
         <div style={{ maxWidth: '480px' }}>
           <div style={{ fontSize: '4rem', marginBottom: '16px' }}>🔍</div>
-          <h1 style={{ fontFamily: 'Outfit, sans-serif', fontSize: '2rem', fontWeight: '700', color: '#0f172a', marginBottom: '12px' }}>Pagina niet gevonden</h1>
-          <p style={{ color: '#475569', fontSize: '1rem', lineHeight: 1.7, marginBottom: '32px' }}>
+          <h1 style={{ fontFamily: 'Outfit, sans-serif', fontSize: '2rem', fontWeight: '700', color: '#10204D', marginBottom: '12px' }}>Pagina niet gevonden</h1>
+          <p style={{ color: '#475578', fontSize: '1rem', lineHeight: 1.7, marginBottom: '32px' }}>
             De pagina die u zoekt bestaat niet of is verplaatst. Ga terug naar de homepage of log in op uw omgeving.
           </p>
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <a href="/" style={{ background: '#2563EB', color: 'white', padding: '13px 28px', borderRadius: '8px', textDecoration: 'none', fontWeight: '700', fontSize: '0.95rem', fontFamily: 'Outfit, sans-serif' }}>← Terug naar home</a>
-            <a href="/mijn-omgeving" style={{ background: 'white', color: '#1e3a8a', padding: '13px 28px', borderRadius: '8px', textDecoration: 'none', fontWeight: '700', fontSize: '0.95rem', border: '2px solid #bfdbfe', fontFamily: 'Outfit, sans-serif' }}>Mijn omgeving</a>
+            <a href="/" style={{ background: '#2F5BFF', color: 'white', padding: '13px 28px', borderRadius: '8px', textDecoration: 'none', fontWeight: '700', fontSize: '0.95rem', fontFamily: 'Outfit, sans-serif' }}>← Terug naar home</a>
+            <a href="/mijn-omgeving" style={{ background: 'white', color: '#1B2F6E', padding: '13px 28px', borderRadius: '8px', textDecoration: 'none', fontWeight: '700', fontSize: '0.95rem', border: '2px solid #C7D6FF', fontFamily: 'Outfit, sans-serif' }}>Mijn omgeving</a>
           </div>
         </div>
       </main>
