@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { meldFout } from '@/lib/meldFout'
+import Anthropic from '@anthropic-ai/sdk'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 300
@@ -390,6 +391,21 @@ VERPLICHT bij ontbrekende data:
 - Bestand niet uitgelezen of overgeslagen → benoem dit in sectie 1
 
 ═══════════════════════════════════════════
+FEITEN, BEREKENINGEN EN AANNAMES — ALTIJD ONDERSCHEIDEN
+═══════════════════════════════════════════
+Elke uitspraak in het rapport is precies één van deze drie, en de lezer moet kunnen zien welke:
+1. FEIT: staat letterlijk in de uploads.
+2. BEREKENING: door jou uitgerekend uit feiten. Reken elke optelling, elk verschil en elk percentage stap voor stap na. Komt jouw optelling niet overeen met een totaal in de stukken, meld dan beide bedragen en het verschil.
+3. AANNAME: alles wat je interpreteert, afleidt, schat of veronderstelt. Bijvoorbeeld: de betekenis van een onduidelijke kolom of omschrijving, de categorie waarin je een post indeelt als die niet uit de stukken blijkt, een afgeleide of gelijke verdeling over appartementen, het koppelen van twee namen of bedragen aan elkaar, of een vermoedelijke oorzaak van een afwijking.
+
+Regels voor aannames:
+- Markeer elke aanname op de plek zelf met "⚠️ Aanname:" gevolgd door wat je aanneemt en waarom.
+- Zet alle aannames ook bij elkaar in sectie 5.
+- Presenteer een aanname nooit als feit. Weet je iets niet en is een aanname niet nodig, schrijf dan "niet vast te stellen uit de stukken".
+- Geef [AKKOORD] alleen als de stukken dat aantoonbaar onderbouwen zonder aanname. Anders is het een [AANDACHTSPUNT: ...].
+- De wettelijke regels in deze instructie zijn de enige die je noemt. Voeg geen andere wetsartikelen, normen of termijnen toe.
+
+═══════════════════════════════════════════
 TWEE SOORTEN INHOUD
 ═══════════════════════════════════════════
 1. CIJFERS & FEITEN → Gebruik UITSLUITEND bedragen, namen, datums en rekeningen die letterlijk in de uploads staan. Geen enkele uitzondering. Liever een lege tabel of "–" dan een verzonnen getal.
@@ -585,6 +601,7 @@ RAPPORTSTRUCTUUR — GEBRUIK EXACT DEZE OPBOUW
    - 3.7 Wettelijke verplichtingen en voorzieningen
 ${boekjaren.length > 1 ? `   - 3.8 Trendanalyse ${boekjaren.join(' – ')}` : ''}
 4. Advies aan de Algemene Ledenvergadering
+5. Aannames, berekeningen en niet-geverifieerde punten
 
 ---
 
@@ -680,6 +697,12 @@ Alleen invullen met bedragen die voor elk jaar daadwerkelijk beschikbaar zijn. G
 ## 4. ADVIES AAN DE ALGEMENE LEDENVERGADERING
 Alleen adviseren op basis van wat daadwerkelijk geconstateerd is. Geen aanbevelingen doen over zaken waarvoor geen data beschikbaar was. Maximaal 3-5 zinnen: goedkeuring ja/nee/voorwaardelijk, concrete aanbevelingen, formele verklaring.
 
+## 5. AANNAMES, BEREKENINGEN EN NIET-GEVERIFIEERDE PUNTEN
+Altijd opnemen. Deze sectie telt niet mee voor het maximum aantal pagina's.
+**Aannames:** som elke "⚠️ Aanname:" uit het rapport op, met de sectie waar hij staat. Geen aannames gedaan → schrijf: "Er zijn geen aannames gedaan."
+**Berekende bedragen:** noem de belangrijkste zelf berekende totalen, verschillen en percentages met de berekening erbij.
+**Niet te controleren:** wat de kascommissie nog zelf moet opvragen of nakijken.
+
 *De kascommissie*
 *${verenigingNaam || 'Uw vereniging'}, ${new Date().toLocaleDateString('nl-NL', { month: 'long', year: 'numeric' })}*
 
@@ -689,35 +712,32 @@ Alleen adviseren op basis van wat daadwerkelijk geconstateerd is. Geen aanbeveli
     const apiKey = process.env.ANTHROPIC_API_KEY
     if (!apiKey) return NextResponse.json({ error: 'API key niet geconfigureerd' }, { status: 500 })
 
-    const response = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': apiKey,
-        'anthropic-version': '2023-06-01',
-      },
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-6',
-        max_tokens: 16000,
-        messages: [{
-          role: 'user',
-          content: [
-            { type: 'text', text: prompt },
-            ...binaryBlocks
-          ]
-        }],
-      }),
-    })
-
-    if (!response.ok) {
-      const errBody = await response.json().catch(() => ({}))
-      console.error('Claude API fout:', response.status, JSON.stringify(errBody))
-      await meldFout('rapport genereren (AI-dienst)', `${response.status} ${errBody?.error?.message || ''}`)
-      return NextResponse.json({ error: `API fout: ${response.status} — ${errBody?.error?.message || 'onbekend'}` }, { status: 500 })
+    const client = new Anthropic({ apiKey, maxRetries: 1 })
+    let aiData
+    try {
+      // Streamen voorkomt dat de verbinding wegvalt bij een lang rapport.
+      // fallbacks: weigert het model het verzoek, dan neemt een ander Claude-model het over.
+      aiData = await client.beta.messages.stream({
+        model: 'claude-sonnet-5-6',
+        max_tokens: 32000,
+        output_config: { effort: 'medium' },
+        betas: ['server-side-fallback-2026-07-01'],
+        fallbacks: 'default',
+        messages: [{ role: 'user', content: [{ type: 'text', text: prompt }, ...binaryBlocks] }],
+      }, { signal: AbortSignal.timeout(280_000) }).finalMessage()
+    } catch (e: any) {
+      const detail = `${e?.status || ''} ${e?.message || 'onbekend'}`.trim()
+      console.error('Claude API fout:', detail)
+      await meldFout('rapport genereren (AI-dienst)', detail)
+      return NextResponse.json({ error: `API fout: ${detail}` }, { status: 500 })
     }
 
-    const aiData = await response.json()
-    let rapportTekst: string = aiData.content?.[0]?.text || ''
+    if (aiData.stop_reason === 'refusal') {
+      await meldFout('rapport genereren (AI-dienst)', 'het model weigerde dit verzoek')
+      return NextResponse.json({ error: 'De AI-dienst kon dit rapport niet opstellen. Neem contact met ons op.' }, { status: 500 })
+    }
+    // Het antwoord begint met denkblokken; alleen de tekstblokken vormen het rapport
+    let rapportTekst = aiData.content.map(blok => blok.type === 'text' ? blok.text : '').join('')
     if (!rapportTekst) return NextResponse.json({ error: 'Geen rapport ontvangen' }, { status: 500 })
 
     const meldingen: string[] = []
