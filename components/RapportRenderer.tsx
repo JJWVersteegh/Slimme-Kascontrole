@@ -19,7 +19,16 @@ function formatCell(text: string): string {
 function isNumericCell(text: string): boolean {
   const t = text.replace(/\*\*/g, '').trim()
   // Bedragen met €, percentages, of puur numerieke waarden (met punt/komma)
-  return /^[+\-−]?\s*€/.test(t) || /^[+\-−]?\d[\d.,\s]*%?$/.test(t) || t === '–' || t === '-'
+  // De hele cel moet een getal zijn: een berekening of een sectienummer (3.1) blijft links
+  if (/^\d{1,2}\.\d$/.test(t)) return false
+  return /^[+\-−]?\s*(€\s*)?[+\-−]?\d[\d.,]*\s*%?$/.test(t) || t === '–' || t === '-'
+}
+
+// Tekst voor een Kritisch- of Akkoordblok: zonder opsommingsteken, label en losse sterretjes
+function bloktekst(regel: string, label: RegExp): string {
+  let t = regel.replace(/^[-•*]\s+/, '').replace(label, '').replace(/\*{4}/g, '').trim()
+  if ((t.match(/\*\*/g)?.length ?? 0) % 2 === 1) t = t.replace('**', '')
+  return t.trim()
 }
 
 function parseTableRow(line: string): string[] {
@@ -121,7 +130,7 @@ export function RapportRenderer({ tekst }: { tekst: string }) {
       elements.push(
         <div key={k()} className='rapport-box' style={{ background: '#fef2f2', border: '1px solid #fca5a5', borderLeft: '4px solid #dc2626', borderRadius: '0 8px 8px 0', padding: '16px 20px', margin: '16px 0' }}>
           <div style={{ fontWeight: '700', color: '#dc2626', marginBottom: '6px', fontSize: '0.9rem' }}>Kritisch — vereist actie vóór goedkeuring</div>
-          <div style={{ fontSize: '0.88rem', color: '#10204D' }} dangerouslySetInnerHTML={{ __html: formatInline(trimmed.replace(/\[KRITISCH\]/gi, '').trim()) }} />
+          <div style={{ fontSize: '0.88rem', color: '#10204D' }} dangerouslySetInnerHTML={{ __html: formatInline(bloktekst(trimmed, /\[KRITISCH\]/gi)) }} />
         </div>
       )
       continue
@@ -144,7 +153,7 @@ export function RapportRenderer({ tekst }: { tekst: string }) {
       elements.push(
         <div key={k()} className='rapport-box' style={{ background: '#f0fdf4', border: '1px solid #86efac', borderLeft: '4px solid #16a34a', borderRadius: '0 8px 8px 0', padding: '14px 18px', margin: '10px 0' }}>
           <div style={{ fontWeight: '700', color: '#166534', fontSize: '0.9rem' }}>✓ Akkoord</div>
-          <div style={{ fontSize: '0.88rem', color: '#10204D', marginTop: '4px' }} dangerouslySetInnerHTML={{ __html: formatInline(trimmed.replace(/\[AKKOORD\]/gi, '').trim()) }} />
+          <div style={{ fontSize: '0.88rem', color: '#10204D', marginTop: '4px' }} dangerouslySetInnerHTML={{ __html: formatInline(bloktekst(trimmed, /\[AKKOORD\]/gi)) }} />
         </div>
       )
       continue
