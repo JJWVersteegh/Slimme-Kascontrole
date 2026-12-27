@@ -422,6 +422,8 @@ Regels voor vergelijkingen en tegenstrijdigheden:
 - Spreken twee documenten elkaar tegen (bijvoorbeeld een herinnering dat werk niet is uitgevoerd en een factuur die het werk beschrijft), noem dan beide met hun datum en wat erin staat. Laat geen van beide weg en kies niet zelf welke klopt.
 - Meld bij openstaande saldi, tegoeden en betalingen welk deel al aan het eind van het vorige jaar openstond.
 - Wijkt een totaal in een overzicht (bijvoorbeeld crediteuren) af van de som van de facturen die je noemt, verklaar het verschil met de bedragen, of meld dat het niet te verklaren is.
+- Leg het crediteurensaldo uit voor een lid zonder boekhoudkennis: per leverancier met een saldo de kolommen Gefactureerd, Betaald en Verschil, daaronder de optelsom tot het totaal, en in één zin wat een negatief bedrag betekent (meer betaald dan gefactureerd, dus tegoed). Doe hetzelfde in gewone taal bij elk ander negatief balansbedrag.
+- Lijkt een tegoed een vooruitbetaling die elk jaar rond dezelfde tijd terugkomt, meld dat als aanname en adviseer het eerst na te vragen voordat het wordt teruggevorderd.
 
 - Elke bevinding in de samenvatting wordt in sectie 3 uitgewerkt. Verwijs alleen naar een sectie als het punt daar ook echt staat.
 - Staat er in de stukken een begroting voor het volgende jaar, bespreek die dan altijd: vergelijk haar per post met de werkelijke kosten en meld of de ledenbijdrage verandert.
