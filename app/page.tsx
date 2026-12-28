@@ -168,7 +168,7 @@ footer a{color:#9ca3af;text-decoration:none;margin-right:18px}
         <div class="finding aandacht"><b>Aandachtspunt</b>Een factuur is twee keer geboekt.</div>
         <div class="finding akkoord"><b>Akkoord</b>De balans is in evenwicht.</div>
       </div>
-      <p class="caption">Voorbeeld met fictieve gegevens. <a href="/voorbeeld-rapport">Bekijk het hele rapport →</a></p>
+      <p class="caption">Voorbeeld met fictieve gegevens. <a href="/voorbeeld-rapport">Bekijk het hele rapport&nbsp;→</a></p>
     </div>
   </div>
 </section>
