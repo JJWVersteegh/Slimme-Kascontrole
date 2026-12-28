@@ -12,6 +12,9 @@ const status = (t: string) => STATUS.reduce((s, [teken, woord]) => s.replace(tek
 // Tekens die niet in het lettertype van de PDF zitten
 const schoon = (t: string) => status(t).replace(/→/g, '->').replace(/[^\t\n\x20-\x7E\u00A0-\u024F\u2010-\u2027\u2030-\u203A\u20AC\u2122\u2212\u2264\u2265]/gu, '').replace(/ {2,}/g, ' ').trim()
 
+// Hetzelfde logo als op het scherm (zie mijn-omgeving)
+const LOGO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44"><rect width="44" height="44" rx="10" fill="${BLAUW}"/><g transform="translate(10 10) scale(1.0909)"><polyline points="3,12 9,18 19,6" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18.5" cy="17" r="2.4" fill="#5EEAD4"/></g></svg>`
+
 function inline(t: string): any[] {
   return schoon(t).split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).filter(Boolean).map(d =>
     d.startsWith('**') ? { text: d.slice(2, -2), bold: true }
@@ -68,8 +71,16 @@ function tabel(rijen: string[][]): any {
 
 export function rapportDocument(tekst: string, kop: PdfKop): any {
   const inhoud: any[] = [
-    { text: [{ text: 'slimme' }, { text: 'kascontrole.nl', color: BLAUW }], bold: true, fontSize: 13, alignment: 'center' },
-    { text: 'KASCOMMISSIE RAPPORT', fontSize: 18, bold: true, alignment: 'center', margin: [0, 10, 0, 4] },
+    {
+      columns: [
+        { width: '*', text: '' },
+        { width: 30, svg: LOGO, fit: [30, 30] },
+        { width: 'auto', text: [{ text: 'slimme' }, { text: 'kascontrole.nl', color: BLAUW }], bold: true, fontSize: 13, margin: [0, 7, 0, 0] },
+        { width: '*', text: '' },
+      ],
+      columnGap: 8,
+    },
+    { text: 'KASCOMMISSIE RAPPORT', fontSize: 18, bold: true, alignment: 'center', margin: [0, 14, 0, 4] },
     { text: `${kop.vereniging} · Controlejaar ${kop.boekjaar}`, color: GRIJS, alignment: 'center' },
     ...(kop.gegenereerd ? [{ text: kop.gegenereerd, color: GRIJS, fontSize: 8, alignment: 'center', margin: [0, 2, 0, 0] }] : []),
     { canvas: [{ type: 'line', x1: 0, y1: 0, x2: 515, y2: 0, lineWidth: 2, lineColor: BLAUW }], margin: [0, 12, 0, 14] },
