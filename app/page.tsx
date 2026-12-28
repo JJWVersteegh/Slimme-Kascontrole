@@ -240,7 +240,7 @@ footer a{color:#9ca3af;text-decoration:none;margin-right:18px}
   </div>
 </section>
 
-<section class="cta">
+<section class="cta" id="tarieven">
   <div class="wrap">
     <h2>Klaar voor uw volgende ledenvergadering?</h2>
     <p>Eenmalig €59 incl. btw, geen abonnement.</p>
