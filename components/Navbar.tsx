@@ -54,9 +54,9 @@ export default function Navbar({ links = publicLinks, rightContent, mobileExtra,
         .skc-nav-links{display:flex;gap:28px;list-style:none;align-items:center;flex-wrap:nowrap;white-space:nowrap;margin:0;padding:0}
         .skc-nav-links a{font-size:0.92rem;font-weight:400;color:#475578;text-decoration:none;transition:color 0.2s;font-family:Outfit,sans-serif}
         .skc-nav-links a:hover{color:#2F5BFF}
-        .skc-btn-nav{background:#2F5BFF;color:white!important;padding:9px 20px;border-radius:6px;font-weight:600;transition:background 0.2s!important}
+        .skc-btn-nav{background:#2F5BFF;color:white!important;padding:9px 20px;border-radius:12px;font-weight:600;transition:background 0.2s!important}
         .skc-btn-nav:hover{background:#2448D8!important}
-        .skc-btn-nav-outline{background:white;color:#1B2F6E!important;padding:9px 20px;border-radius:6px;font-weight:600;border:2px solid #C7D6FF;transition:all 0.2s!important}
+        .skc-btn-nav-outline{background:white;color:#1B2F6E!important;padding:9px 20px;border-radius:12px;font-weight:600;border:2px solid #C7D6FF;transition:all 0.2s!important}
         .skc-btn-nav-outline:hover{background:#EAF1FF!important;border-color:#9DB6FF!important}
         .skc-hamburger{display:none;background:none;border:1.5px solid #e2e8f0;border-radius:6px;cursor:pointer;padding:7px;flex-direction:column;gap:4px;align-items:center;justify-content:center}
         .skc-ham-bar{display:block;width:20px;height:2px;background:#10204D;border-radius:2px;transition:all 0.3s}
