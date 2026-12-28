@@ -93,6 +93,7 @@ details p{margin-top:8px;font-size:0.94rem}
 .cta p{color:#c7d6ff;margin-bottom:28px}
 footer{background:var(--ink);border-top:1px solid #2a3b6e;padding:28px 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:0.82rem;color:#9ca3af}
 footer a{color:#9ca3af;text-decoration:none;margin-right:18px}
+.footer-meer{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 0;border-top:1px solid #2a3b6e;padding-top:18px}
 
 #video-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:999;align-items:center;justify-content:center;padding:20px}
 
@@ -251,6 +252,15 @@ footer a{color:#9ca3af;text-decoration:none;margin-right:18px}
   <span>© 2026 Slimme Kascontrole · Vertras B.V. · KvK 59010215</span>
   <div>
     <a href="/voorwaarden">Voorwaarden</a><a href="/privacyverklaring">Privacyverklaring</a><a href="/mijn-omgeving">Mijn omgeving</a>
+  </div>
+  <div class="footer-meer">
+    <a href="/vve-kascontrole">VvE-kascontrole</a>
+    <a href="/vve-kascontrole-checklist">Checklist kascontrole</a>
+    <a href="/bronnen/controle-jaarrekening-vve">Jaarrekening VvE controleren</a>
+    <a href="/vve-kascommissie">VvE-kascommissie</a>
+    <a href="/kascommissie-rapport">Kascommissierapport</a>
+    <a href="/sportvereniging-kascontrole">Sportvereniging</a>
+    <a href="/stichting-kascontrole">Stichting</a>
   </div>
 </footer>
 

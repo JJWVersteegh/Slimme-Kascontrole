@@ -7,7 +7,8 @@ export default function Footer() {
         .skc-footer a{color:rgba(255,255,255,0.5);text-decoration:none}
         .skc-footer a:hover{color:#9DB6FF}
         .skc-footer-links{display:flex;gap:20px;flex-wrap:wrap}
-        @media(max-width:900px){.skc-footer{flex-direction:column;text-align:center;padding:32px 20px}.skc-footer-links{justify-content:center}}
+        .skc-footer-meer{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 20px;border-top:1px solid #2a3b6e;padding-top:18px}
+        @media(max-width:900px){.skc-footer{flex-direction:column;text-align:center;padding:32px 20px}.skc-footer-links,.skc-footer-meer{justify-content:center}}
       `}</style>
       <footer className="skc-footer">
         <a href="/" className="skc-footer-logo">
@@ -25,6 +26,15 @@ export default function Footer() {
           <a href="/#contact">Contact</a>
           <a href="/mijn-omgeving">Mijn omgeving</a>
           <a href="/registreer">Account aanmaken</a>
+        </div>
+        <div className="skc-footer-meer">
+          <a href="/vve-kascontrole">VvE-kascontrole</a>
+          <a href="/vve-kascontrole-checklist">Checklist kascontrole</a>
+          <a href="/bronnen/controle-jaarrekening-vve">Jaarrekening VvE controleren</a>
+          <a href="/vve-kascommissie">VvE-kascommissie</a>
+          <a href="/kascommissie-rapport">Kascommissierapport</a>
+          <a href="/sportvereniging-kascontrole">Sportvereniging</a>
+          <a href="/stichting-kascontrole">Stichting</a>
         </div>
       </footer>
     </>
