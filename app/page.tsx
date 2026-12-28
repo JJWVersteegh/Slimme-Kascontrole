@@ -70,10 +70,17 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:72px;background:white
 .sheet .sheet-btn:hover{background:#EAF1FF}
 .sheet small{display:block;text-align:center;color:#C7D6FF;margin-top:10px;font-size:0.82rem}
 
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:44px;counter-reset:stap}
-.step{border-top:3px solid var(--blue);padding-top:18px;counter-increment:stap}
-.step::before{content:counter(stap);font-weight:600;font-size:1.6rem;color:var(--blue)}
-.step p{font-size:0.92rem}
+.midden{text-align:center}
+.eyebrow{font-weight:600;color:var(--blue);margin-bottom:12px}
+.sub{max-width:600px;margin:0 auto 44px}
+.stappenplan{max-width:760px;margin:0 auto;text-align:left}
+.stap{display:flex;gap:22px;position:relative;padding-bottom:32px}
+.stap:last-child{padding-bottom:0}
+.stap-lijn{position:absolute;left:19px;top:40px;bottom:0;width:2px;background:var(--line)}
+.stap:last-child .stap-lijn{display:none}
+.stap-num{width:40px;height:40px;border-radius:12px;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0}
+.stap-content h3{margin-top:7px}
+.stap-content p{font-size:0.92rem}
 
 .rows{list-style:none;border-top:1px solid var(--line)}
 .rows li{border-bottom:1px solid var(--line);padding:14px 0;color:var(--soft)}
@@ -109,11 +116,9 @@ footer a{color:#9ca3af;text-decoration:none;margin-right:18px}
   section{padding:64px 0}
   .hero{padding:112px 0 64px}
   .two{grid-template-columns:1fr;gap:44px}
-  .steps{grid-template-columns:1fr 1fr}
   footer{padding:28px 20px}
 }
 @media(max-width:520px){
-  .steps{grid-template-columns:1fr}
   .sheet{padding:22px}
   .actions .btn{width:100%;text-align:center}
 }
@@ -177,14 +182,43 @@ footer a{color:#9ca3af;text-decoration:none;margin-right:18px}
 </section>
 
 <section id="hoe-het-werkt">
-  <div class="wrap">
-    <h2>Zo werkt het</h2>
-    <p>Boekhoudkundige kennis heeft u niet nodig.</p>
-    <div class="steps">
-      <div class="step"><h3>Vereniging toevoegen</h3><p>Maak gratis een account aan en voeg uw VvE, vereniging of stichting toe.</p></div>
-      <div class="step"><h3>Boekjaar kiezen</h3><p>Kies het jaar waarover u het rapport wilt ontvangen.</p></div>
-      <div class="step"><h3>Stukken uploaden</h3><p>Jaarrekening of financieel overzicht als PDF, Excel of CSV. Een MJOP mag erbij.</p></div>
-      <div class="step"><h3>Betalen en ontvangen</h3><p>Betaal €59 via iDEAL en download uw rapport als PDF.</p></div>
+  <div class="wrap midden">
+    <p class="eyebrow">Hoe het werkt</p>
+    <h2>Kascontrole in vier stappen</h2>
+    <p class="sub">Boekhoudkundige kennis heeft u niet nodig.</p>
+    <div class="stappenplan">
+      <div class="stap">
+        <div class="stap-lijn"></div>
+        <div class="stap-num">1</div>
+        <div class="stap-content">
+          <h3>Vereniging toevoegen</h3>
+          <p>Maak gratis een account aan en voeg uw VvE, vereniging of stichting toe.</p>
+        </div>
+      </div>
+      <div class="stap">
+        <div class="stap-lijn"></div>
+        <div class="stap-num">2</div>
+        <div class="stap-content">
+          <h3>Boekjaar kiezen</h3>
+          <p>Kies het jaar waarover u het rapport wilt ontvangen.</p>
+        </div>
+      </div>
+      <div class="stap">
+        <div class="stap-lijn"></div>
+        <div class="stap-num">3</div>
+        <div class="stap-content">
+          <h3>Stukken uploaden</h3>
+          <p>Jaarrekening of financieel overzicht als PDF, Excel of CSV. Een MJOP mag erbij.</p>
+        </div>
+      </div>
+      <div class="stap">
+        <div class="stap-lijn"></div>
+        <div class="stap-num">4</div>
+        <div class="stap-content">
+          <h3>Betalen en ontvangen</h3>
+          <p>Betaal €59 via iDEAL en download uw rapport als PDF.</p>
+        </div>
+      </div>
     </div>
     <p class="hulp" id="handleidingen">Hulp bij het exporteren van uw gegevens: <a href="/bronnen/twinq">Twinq</a> · <a href="/bronnen/isabel-yuki">Isabel of Yuki</a> · <a href="/bronnen/eigen-excel">Eigen Excel</a></p>
   </div>

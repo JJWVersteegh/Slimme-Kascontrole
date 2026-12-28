@@ -64,26 +64,38 @@ const html = `
     <p class="section-label">Hoe het werkt</p>
     <h2>VvE kascontrole in <em>vier stappen</em></h2>
     <p class="section-sub" style="margin:0 auto 48px">Geen boekhoudkundige kennis vereist. Upload uw stukken en ontvang uw rapport.</p>
-    <div class="steps-grid">
-      <div class="step-card">
-        <div class="step-num">01</div>
-        <h3>Account aanmaken en VvE kiezen</h3>
-        <p>Maak gratis een account aan, voeg uw VvE toe en selecteer het boekjaar waarover u een kascontrolerapport wilt ontvangen.</p>
+    <div class="stappenplan">
+      <div class="stap">
+        <div class="stap-lijn"></div>
+        <div class="stap-num">1</div>
+        <div class="stap-content">
+          <h3>Account aanmaken en VvE kiezen</h3>
+          <p>Maak gratis een account aan, voeg uw VvE toe en selecteer het boekjaar waarover u een kascontrolerapport wilt ontvangen.</p>
+        </div>
       </div>
-      <div class="step-card">
-        <div class="step-num">02</div>
-        <h3>Bestanden downloaden</h3>
-        <p>Download de jaarrekening of het financiële overzicht van uw VvE via uw beheerder of boekhoudprogramma als PDF, Excel of CSV.</p>
+      <div class="stap">
+        <div class="stap-lijn"></div>
+        <div class="stap-num">2</div>
+        <div class="stap-content">
+          <h3>Bestanden downloaden</h3>
+          <p>Download de jaarrekening of het financiële overzicht van uw VvE via uw beheerder of boekhoudprogramma als PDF, Excel of CSV.</p>
+        </div>
       </div>
-      <div class="step-card">
-        <div class="step-num">03</div>
-        <h3>Bestanden uploaden</h3>
-        <p>Upload uw financiële bestanden veilig via onze omgeving. Heeft u ook een MJOP? Upload dat apart — wij analyseren dan ook de geplande onderhoudskosten en of de reserveringen toereikend zijn.</p>
+      <div class="stap">
+        <div class="stap-lijn"></div>
+        <div class="stap-num">3</div>
+        <div class="stap-content">
+          <h3>Bestanden uploaden</h3>
+          <p>Upload uw financiële bestanden veilig via onze omgeving. Heeft u ook een MJOP? Upload dat apart — wij analyseren dan ook de geplande onderhoudskosten en of de reserveringen toereikend zijn.</p>
+        </div>
       </div>
-      <div class="step-card">
-        <div class="step-num">04</div>
-        <h3>Betaal en ontvang uw rapport</h3>
-        <p>Betaal eenmalig €59 via iDEAL en ontvang direct uw professionele kascontrolerapport — klaar voor de ALV van uw VvE.</p>
+      <div class="stap">
+        <div class="stap-lijn"></div>
+        <div class="stap-num">4</div>
+        <div class="stap-content">
+          <h3>Betaal en ontvang uw rapport</h3>
+          <p>Betaal eenmalig €59 via iDEAL en ontvang direct uw professionele kascontrolerapport — klaar voor de ALV van uw VvE.</p>
+        </div>
       </div>
     </div>
   </div>

@@ -61,26 +61,38 @@ const html = `
     <p class="section-label">Hoe het werkt</p>
     <h2>Kascontrole stichting in <em>vier stappen</em></h2>
     <p class="section-sub" style="margin:0 auto 48px">Geen boekhoudkundige kennis vereist. Upload uw stukken en ontvang uw rapport.</p>
-    <div class="steps-grid">
-      <div class="step-card">
-        <div class="step-num">01</div>
-        <h3>Account aanmaken en stichting kiezen</h3>
-        <p>Maak gratis een account aan, voeg uw stichting toe en selecteer het boekjaar.</p>
+    <div class="stappenplan">
+      <div class="stap">
+        <div class="stap-lijn"></div>
+        <div class="stap-num">1</div>
+        <div class="stap-content">
+          <h3>Account aanmaken en stichting kiezen</h3>
+          <p>Maak gratis een account aan, voeg uw stichting toe en selecteer het boekjaar.</p>
+        </div>
       </div>
-      <div class="step-card">
-        <div class="step-num">02</div>
-        <h3>Bestanden downloaden</h3>
-        <p>Download de financiële stukken van uw stichting via uw boekhoudprogramma als PDF, Excel of CSV.</p>
+      <div class="stap">
+        <div class="stap-lijn"></div>
+        <div class="stap-num">2</div>
+        <div class="stap-content">
+          <h3>Bestanden downloaden</h3>
+          <p>Download de financiële stukken van uw stichting via uw boekhoudprogramma als PDF, Excel of CSV.</p>
+        </div>
       </div>
-      <div class="step-card">
-        <div class="step-num">03</div>
-        <h3>Bestanden uploaden</h3>
-        <p>Upload uw bestanden veilig via onze SSL-versleutelde omgeving. Meerdere bestanden tegelijk mogelijk.</p>
+      <div class="stap">
+        <div class="stap-lijn"></div>
+        <div class="stap-num">3</div>
+        <div class="stap-content">
+          <h3>Bestanden uploaden</h3>
+          <p>Upload uw bestanden veilig via onze SSL-versleutelde omgeving. Meerdere bestanden tegelijk mogelijk.</p>
+        </div>
       </div>
-      <div class="step-card">
-        <div class="step-num">04</div>
-        <h3>Betaal en ontvang uw rapport</h3>
-        <p>Betaal eenmalig €59 via iDEAL en ontvang direct uw rapport — klaar voor de bestuursvergadering of subsidieaanvraag.</p>
+      <div class="stap">
+        <div class="stap-lijn"></div>
+        <div class="stap-num">4</div>
+        <div class="stap-content">
+          <h3>Betaal en ontvang uw rapport</h3>
+          <p>Betaal eenmalig €59 via iDEAL en ontvang direct uw rapport — klaar voor de bestuursvergadering of subsidieaanvraag.</p>
+        </div>
       </div>
     </div>
   </div>

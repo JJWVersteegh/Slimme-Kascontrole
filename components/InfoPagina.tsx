@@ -31,10 +31,7 @@ body{margin:0;background:white}
 .info .text-body p{margin-bottom:16px}
 .info .text-body p.section-label{color:#2F5BFF;margin-bottom:12px}
 .info .callout{border-left:3px solid #2F5BFF;background:#EAF1FF;border-radius:0 8px 8px 0;padding:16px 20px;margin:22px 0;font-size:0.94rem;color:#1B2F6E}
-.info .steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;text-align:left}
-.info .step-card{border-top:3px solid #2F5BFF;padding-top:18px}
-.info .step-num{font-weight:600;font-size:1.6rem;color:#2F5BFF}
-.info .step-card p,.info .feature p,.info .onderdeel p,.info .taak p,.info .stap-content p,.info .faq-item p{font-size:0.92rem}
+.info .feature p,.info .onderdeel p,.info .taak p,.info .stap-content p,.info .faq-item p{font-size:0.92rem}
 .info .features-grid,.info .taken-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
 .info .onderdelen-grid,.info .rapport-onderdelen{display:grid;grid-template-columns:1fr 1fr;gap:32px}
 .info .feature,.info .taak,.info .onderdeel{border-top:1px solid #dbe3f5;padding-top:18px}
@@ -79,11 +76,10 @@ body{margin:0;background:white}
   .info section{padding:64px 20px}
   .info .hero{padding:48px 20px 56px}
   .info .two-col{grid-template-columns:1fr;gap:40px}
-  .info .steps-grid{grid-template-columns:1fr 1fr}
   .info .features-grid,.info .taken-grid,.info .checklist-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:600px){
-  .info .steps-grid,.info .features-grid,.info .taken-grid,.info .checklist-grid,.info .onderdelen-grid,.info .rapport-onderdelen{grid-template-columns:1fr}
+  .info .features-grid,.info .taken-grid,.info .checklist-grid,.info .onderdelen-grid,.info .rapport-onderdelen{grid-template-columns:1fr}
   .info .vs-header,.info .vs-row{padding:12px;font-size:0.8rem}
   .info .sheet{padding:22px}
   .info .btn-primary{width:100%;text-align:center;margin:0 0 14px}
