@@ -122,7 +122,7 @@ footer a:hover{color:white}
   <ul class="nav-links">
     <li><a href="/#hoe-het-werkt">Hoe het werkt</a></li>
     <li><a href="/#waarom">Waarom</a></li>
-    <li><a href="/#tarieven">Tarieven</a></li>
+    <li><a href="/tarieven">Tarieven</a></li>
     <li><a href="/mijn-omgeving">Mijn omgeving</a></li>
     <li><a href="/registreer" class="btn-nav">Account aanmaken</a></li>
   </ul>
@@ -133,7 +133,7 @@ footer a:hover{color:white}
 <div class="mobile-menu" id="mob">
   <a href="/#hoe-het-werkt">Hoe het werkt</a>
   <a href="/#waarom">Waarom kascontrole?</a>
-  <a href="/#tarieven">Tarieven</a>
+  <a href="/tarieven">Tarieven</a>
   <a href="/mijn-omgeving">Mijn omgeving</a>
   <a href="/registreer" class="mobile-btn">Account aanmaken</a>
 </div>
@@ -165,10 +165,10 @@ footer a:hover{color:white}
     </div>
     <div>
       <div style="background:white;border:1px solid #dbe3f5;border-radius:16px;padding:28px;box-shadow:0 24px 60px rgba(47,91,255,.14);font-size:0.86rem;color:#475578;line-height:1.6">
-          <div style="border-bottom:2px solid #10204D;padding-bottom:10px;margin-bottom:6px;color:#10204D"><strong style="display:block">Kascommissierapport</strong>VvE De Zonnehoek · Boekjaar 2025</div>
+          <div style="border-bottom:2px solid #10204D;padding-bottom:10px;margin-bottom:6px;color:#10204D"><strong style="display:block">Kascommissierapport</strong>VvE De Zonnehoek · Boekjaar 2026</div>
           <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e2e8f0"><span>Banksaldi sluiten aan op de boekhouding</span><strong style="color:#166534">Akkoord</strong></div>
-          <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e2e8f0"><span>Tuinonderhoud: € 412,50 tegen € 3.200,00 begroot</span><strong style="color:#92400e">Bespreken</strong></div>
-          <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0"><span>Openstaande vordering van € 1.084,20</span><strong style="color:#92400e">Bespreken</strong></div>
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e2e8f0"><span>Klein onderhoud: € 7.410,60 tegen € 1.700,00 begroot</span><strong style="color:#92400e">Bespreken</strong></div>
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0"><span>Openstaande bijdragen: € 1.855,15</span><strong style="color:#92400e">Bespreken</strong></div>
           <div style="font-size:0.78rem;margin-top:10px">Uit het voorbeeldrapport, met fictieve gegevens</div>
         </div>
     </div>
