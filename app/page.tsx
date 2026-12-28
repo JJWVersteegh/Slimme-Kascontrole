@@ -161,10 +161,12 @@ footer a{color:#9ca3af;text-decoration:none;margin-right:18px}
         <h2>Geen avonden meer door mappen bladeren</h2>
         <p>U uploadt, wij controleren.</p>
         <ul>
-          <li>Facturen en boekingen nagelopen</li>
-          <li>Begroting naast werkelijkheid</li>
-          <li>Vragen voor het bestuur</li>
-          <li>Advies voor de ledenvergadering</li>
+          <li>Analyse van inkomsten en uitgaven</li>
+          <li>Controle van banksaldi en transacties</li>
+          <li>Analyse van openstaande posten</li>
+          <li>Inzichtelijke tabellen en bevindingen</li>
+          <li>Risico-indeling per aandachtspunt</li>
+          <li>Advies voor de Algemene Ledenvergadering</li>
         </ul>
         <a href="/registreer" class="sheet-btn">Upload uw stukken</a>
         <small>Eenmalig €59 incl. btw, geen abonnement</small>
