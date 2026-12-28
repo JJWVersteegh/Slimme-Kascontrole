@@ -162,7 +162,7 @@ footer a{color:#9ca3af;text-decoration:none;margin-right:18px}
         <p>U uploadt, wij controleren.</p>
         <ul>
           <li>Analyse van inkomsten en uitgaven</li>
-          <li>Controle van banksaldi en transacties</li>
+          <li>Controle van banksaldi en boekingen</li>
           <li>Analyse van openstaande posten</li>
           <li>Inzichtelijke tabellen en bevindingen</li>
           <li>Risico-indeling per aandachtspunt</li>

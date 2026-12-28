@@ -62,7 +62,7 @@ export default function VoorbeeldRapportPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             {[
               '✓ Analyse van inkomsten en uitgaven',
-              '✓ Controle van banksaldi en transacties',
+              '✓ Controle van banksaldi en boekingen',
               '✓ Analyse van openstaande posten',
               '✓ Inzichtelijke tabellen en bevindingen',
               '✓ Risico-indeling per aandachtspunt',
