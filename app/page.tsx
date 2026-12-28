@@ -34,8 +34,6 @@ p{color:var(--soft)}
 section{padding:96px 0;scroll-margin-top:72px}
 .alt{background:var(--paper)}
 .seizoen{font-weight:600;color:var(--blue);margin-bottom:12px}
-.punten{list-style:none;margin-top:20px;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:0.95rem;color:var(--soft)}
-.punten li::before{content:'✓';color:var(--blue);font-weight:700;margin-right:7px}
 .snel{display:block;font-size:0.55em;margin-top:12px;letter-spacing:-0.01em}
 .hulp{margin-top:36px;font-size:0.94rem;scroll-margin-top:96px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
@@ -62,16 +60,15 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:72px;background:white
 .textlink{background:none;border:none;padding:0;color:var(--blue);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
 
 .hero{padding:150px 0 96px;background:var(--paper)}
-.sheet{background:white;border:1px solid var(--line);border-radius:16px;padding:30px;box-shadow:0 24px 60px rgba(47,91,255,.14);font-size:0.86rem}
-.sheet header{border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:8px}
-.sheet strong{display:block}
-.sheet header strong{font-size:1rem}
-.finding{border-left:4px solid;border-radius:0 8px 8px 0;padding:10px 14px;margin-top:12px;line-height:1.5}
-.finding b{display:block;font-size:0.78rem;margin-bottom:2px}
-.finding.kritisch{border-color:#dc2626;background:#fef2f2}.finding.kritisch b{color:#b91c1c}
-.finding.aandacht{border-color:#d97706;background:#fffbeb}.finding.aandacht b{color:#92400e}
-.finding.akkoord{border-color:#16a34a;background:#f0fdf4}.finding.akkoord b{color:#166534}
-.caption{font-size:0.82rem;margin-top:12px;text-align:center}
+.sheet{background:#1B2F6E;color:white;border-radius:16px;padding:34px;box-shadow:0 24px 60px rgba(27,47,110,.25)}
+.sheet h2{font-size:1.45rem;line-height:1.3;margin:0 0 6px;color:white}
+.sheet p{color:#C7D6FF;margin:0 0 18px}
+.sheet ul{list-style:none;margin:0 0 22px;padding:0}
+.sheet li{padding:6px 0 6px 28px;position:relative}
+.sheet li::before{content:'✓';position:absolute;left:0;color:#5EEAD4;font-weight:700}
+.sheet .sheet-btn{display:block;background:white;color:#1B2F6E;text-align:center;border-radius:10px;padding:14px;font-weight:700;text-decoration:none}
+.sheet .sheet-btn:hover{background:#EAF1FF}
+.sheet small{display:block;text-align:center;color:#C7D6FF;margin-top:10px;font-size:0.82rem}
 
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:44px;counter-reset:stap}
 .step{border-top:3px solid var(--blue);padding-top:18px;counter-increment:stap}
@@ -116,7 +113,7 @@ footer a{color:#9ca3af;text-decoration:none;margin-right:18px}
 }
 @media(max-width:520px){
   .steps{grid-template-columns:1fr}
-  .sheet{padding:20px;font-size:0.78rem}
+  .sheet{padding:22px}
   .actions .btn{width:100%;text-align:center}
 }
 </style>
@@ -153,7 +150,6 @@ footer a{color:#9ca3af;text-decoration:none;margin-right:18px}
       <p class="seizoen">2027: weer tijd voor de ledenvergadering</p>
       <h1>Kascontrole voor uw <em>VvE of vereniging</em><span class="snel">Klaar in een paar minuten</span></h1>
       <p class="lead">Upload de financiële stukken. Wij doen het handmatige controlewerk, u voert het gesprek over de inhoud.</p>
-      <ul class="punten"><li>Eenmalig €59 incl. btw</li><li>Geen abonnement</li></ul>
       <div class="actions">
         <a href="/registreer" class="btn">Account aanmaken</a>
         <a href="/voorbeeld-rapport" class="btn btn-line">Voorbeeldrapport bekijken</a>
@@ -162,13 +158,17 @@ footer a{color:#9ca3af;text-decoration:none;margin-right:18px}
     </div>
     <div>
       <div class="sheet">
-        <header><strong>Dit vindt u terug in uw rapport</strong></header>
-        <div class="finding kritisch"><b>Actie nodig</b>Het reservefonds staat niet volledig op de bank.</div>
-        <div class="finding aandacht"><b>Aandachtspunt</b>Klein onderhoud kost ruim vier keer zoveel als begroot.</div>
-        <div class="finding aandacht"><b>Aandachtspunt</b>Een factuur is twee keer geboekt.</div>
-        <div class="finding akkoord"><b>Akkoord</b>De balans is in evenwicht.</div>
+        <h2>Geen avonden meer door mappen bladeren</h2>
+        <p>U uploadt, wij controleren.</p>
+        <ul>
+          <li>Facturen en boekingen nagelopen</li>
+          <li>Begroting naast werkelijkheid</li>
+          <li>Vragen voor het bestuur</li>
+          <li>Advies voor de ledenvergadering</li>
+        </ul>
+        <a href="/registreer" class="sheet-btn">Upload uw stukken</a>
+        <small>Eenmalig €59 incl. btw, geen abonnement</small>
       </div>
-      <p class="caption">Voorbeeld met fictieve gegevens. <a href="/voorbeeld-rapport">Bekijk het hele rapport&nbsp;→</a></p>
     </div>
   </div>
 </section>
