@@ -1,12 +1,16 @@
 // Bouwt van de rapporttekst een echt PDF-bestand (pdfmake)
 import { voegLabelsSamen, bloktekst, aandachtstekst, isNumericCell } from './rapportTekst'
 
-export type PdfKop = { vereniging: string; boekjaar: string; gegenereerd?: string }
+export type PdfKop = { vereniging: string; boekjaar: string; gegenereerd?: string; voorbeeld?: boolean }
 
 const DONKER = '#10204D', MARINE = '#1B2F6E', BLAUW = '#2F5BFF', GRIJS = '#64748b'
 
+// Een statuscel met alleen een vinkje of kruisje zou leeg worden: dan schrijven we het woord uit
+const STATUS: [RegExp, string][] = [[/^[✓✔✅]\uFE0F?(?=\s*(\(|$))/u, 'In orde'], [/^[✗✘❌]\uFE0F?(?=\s*(\(|$))/u, 'Niet in orde'], [/^⚠\uFE0F?(?=\s*(\(|$))/u, 'Let op']]
+const status = (t: string) => STATUS.reduce((s, [teken, woord]) => s.replace(teken, woord), t.trim())
+
 // Tekens die niet in het lettertype van de PDF zitten
-const schoon = (t: string) => t.replace(/→/g, '->').replace(/[^\t\n\x20-\x7E\u00A0-\u024F\u2010-\u2027\u2030-\u203A\u20AC\u2122\u2212\u2264\u2265]/gu, '').replace(/ {2,}/g, ' ').trim()
+const schoon = (t: string) => status(t).replace(/→/g, '->').replace(/[^\t\n\x20-\x7E\u00A0-\u024F\u2010-\u2027\u2030-\u203A\u20AC\u2122\u2212\u2264\u2265]/gu, '').replace(/ {2,}/g, ' ').trim()
 
 function inline(t: string): any[] {
   return schoon(t).split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).filter(Boolean).map(d =>
@@ -110,7 +114,7 @@ export function rapportDocument(tekst: string, kop: PdfKop): any {
     // Een kopje nooit los onderaan een pagina
     pageBreakBefore: (node: any, hulp: any) => node.headlineLevel === 1 && node.startPosition.top > node.startPosition.pageInnerHeight * 0.85 && hulp.getFollowingNodesOnPage().length < 12,
     footer: (pagina: number, totaal: number) => ({
-      columns: [{ text: 'Vertrouwelijk · slimmekascontrole.nl' }, { text: `Pagina ${pagina} van ${totaal}`, alignment: 'right' }],
+      columns: [{ text: kop.voorbeeld ? 'Voorbeeldrapport met fictieve gegevens · slimmekascontrole.nl' : 'Vertrouwelijk · slimmekascontrole.nl' }, { text: `Pagina ${pagina} van ${totaal}`, alignment: 'right' }],
       color: GRIJS, fontSize: 8, margin: [40, 18, 40, 0],
     }),
   }

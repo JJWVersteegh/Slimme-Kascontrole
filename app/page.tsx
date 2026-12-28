@@ -161,17 +161,17 @@ footer a{color:#9ca3af;text-decoration:none;margin-right:18px}
     </div>
     <div>
       <div class="sheet">
-        <header><strong>Kascommissierapport</strong>VvE De Zonnehoek · Boekjaar 2025</header>
+        <header><strong>Kascommissierapport</strong>VvE De Zonnehoek · Boekjaar 2026</header>
         <strong>Banksaldi</strong>
         <table>
-          <tr><th>Rekening</th><th>1 januari</th><th>31 december</th></tr>
-          <tr><td>Betaalrekening</td><td>€ 612,40</td><td>€ 584,17</td></tr>
-          <tr><td>Spaarrekening</td><td>€ 13.240,80</td><td>€ 11.087,55</td></tr>
-          <tr><td><b>Totaal</b></td><td><b>€ 13.853,20</b></td><td><b>€ 11.671,72</b></td></tr>
+          <tr><th>Rekening</th><th>1 januari</th><th>22 december</th></tr>
+          <tr><td>Betaalrekening</td><td>€ 409,20</td><td>€ 702,05</td></tr>
+          <tr><td>Spaarrekening</td><td>€ 11.248,60</td><td>€ 10.318,40</td></tr>
+          <tr><td><b>Totaal</b></td><td><b>€ 11.657,80</b></td><td><b>€ 11.020,45</b></td></tr>
         </table>
         <strong>Ter bespreking in de vergadering</strong>
-        <p class="finding">Tuinonderhoud: € 412,50 uitgegeven tegen € 3.200,00 begroot. Het bestuur wordt om toelichting gevraagd.</p>
-        <p class="finding">Openstaande vordering van € 1.084,20 bij één debiteur.</p>
+        <p class="finding">Klein onderhoud: € 7.410,60 uitgegeven tegen € 1.700,00 begroot.</p>
+        <p class="finding">Het reservefonds is niet volledig gedekt door geld op de bank.</p>
       </div>
       <p class="caption">Uit het voorbeeldrapport, met fictieve gegevens</p>
     </div>
