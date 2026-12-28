@@ -152,7 +152,7 @@ footer a{color:#9ca3af;text-decoration:none;margin-right:18px}
       <p class="lead">Upload de financiële stukken. Wij doen het handmatige controlewerk, u voert het gesprek over de inhoud.</p>
       <div class="actions">
         <a href="/registreer" class="btn">Account aanmaken</a>
-        <a href="/voorbeeld-rapport" class="btn btn-line">Voorbeeldrapport bekijken</a>
+        <a href="/voorbeeldrapport-slimme-kascontrole.pdf" target="_blank" rel="noopener" class="btn btn-line">Voorbeeldrapport bekijken</a>
       </div>
       <p class="note">Liever eerst kijken? <button class="textlink" onclick="document.getElementById('video-modal').style.display='flex'">Bekijk de instructievideo</button></p>
     </div>
