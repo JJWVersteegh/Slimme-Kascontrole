@@ -63,13 +63,14 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:72px;background:white
 
 .hero{padding:150px 0 96px;background:var(--paper)}
 .sheet{background:white;border:1px solid var(--line);border-radius:16px;padding:30px;box-shadow:0 24px 60px rgba(47,91,255,.14);font-size:0.86rem}
-.sheet header{border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:18px}
+.sheet header{border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:8px}
 .sheet strong{display:block}
-.sheet table{width:100%;border-collapse:collapse;margin-bottom:22px}
-.sheet th,.sheet td{text-align:right;padding:7px 0;border-bottom:1px solid var(--line);white-space:nowrap}
-.sheet th:first-child,.sheet td:first-child{text-align:left}
-.sheet th{font-weight:500;color:var(--soft)}
-.finding{border-left:3px solid #d97706;padding-left:12px;margin-top:12px}
+.sheet header strong{font-size:1rem}
+.finding{border-left:4px solid;border-radius:0 8px 8px 0;padding:10px 14px;margin-top:12px;line-height:1.5}
+.finding b{display:block;font-size:0.78rem;margin-bottom:2px}
+.finding.kritisch{border-color:#dc2626;background:#fef2f2}.finding.kritisch b{color:#b91c1c}
+.finding.aandacht{border-color:#d97706;background:#fffbeb}.finding.aandacht b{color:#92400e}
+.finding.akkoord{border-color:#16a34a;background:#f0fdf4}.finding.akkoord b{color:#166534}
 .caption{font-size:0.82rem;margin-top:12px;text-align:center}
 
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:44px;counter-reset:stap}
@@ -161,19 +162,13 @@ footer a{color:#9ca3af;text-decoration:none;margin-right:18px}
     </div>
     <div>
       <div class="sheet">
-        <header><strong>Kascommissierapport</strong>VvE De Zonnehoek · Boekjaar 2026</header>
-        <strong>Banksaldi</strong>
-        <table>
-          <tr><th>Rekening</th><th>1 januari</th><th>22 december</th></tr>
-          <tr><td>Betaalrekening</td><td>€ 409,20</td><td>€ 702,05</td></tr>
-          <tr><td>Spaarrekening</td><td>€ 11.248,60</td><td>€ 10.318,40</td></tr>
-          <tr><td><b>Totaal</b></td><td><b>€ 11.657,80</b></td><td><b>€ 11.020,45</b></td></tr>
-        </table>
-        <strong>Ter bespreking in de vergadering</strong>
-        <p class="finding">Klein onderhoud: € 7.410,60 uitgegeven tegen € 1.700,00 begroot.</p>
-        <p class="finding">Het reservefonds is niet volledig gedekt door geld op de bank.</p>
+        <header><strong>Dit vindt u terug in uw rapport</strong></header>
+        <div class="finding kritisch"><b>Actie nodig</b>Het reservefonds staat niet volledig op de bank.</div>
+        <div class="finding aandacht"><b>Aandachtspunt</b>Klein onderhoud kost ruim vier keer zoveel als begroot.</div>
+        <div class="finding aandacht"><b>Aandachtspunt</b>Een factuur is twee keer geboekt.</div>
+        <div class="finding akkoord"><b>Akkoord</b>De balans is in evenwicht.</div>
       </div>
-      <p class="caption">Uit het voorbeeldrapport, met fictieve gegevens</p>
+      <p class="caption">Voorbeeld met fictieve gegevens. <a href="/voorbeeld-rapport">Bekijk het hele rapport →</a></p>
     </div>
   </div>
 </section>
