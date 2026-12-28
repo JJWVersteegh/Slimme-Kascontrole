@@ -38,13 +38,20 @@ const html = `
       <p>Of u nu een voetbalclub, tennisvereniging, zwemclub of een andere sportvereniging bent — Slimme Kascontrole werkt voor elke Nederlandse sportvereniging.</p>
     </div>
     <div>
-      <div style="background:white;border:1px solid #dbe3f5;border-radius:16px;padding:28px;box-shadow:0 24px 60px rgba(47,91,255,.14);font-size:0.86rem;color:#475578;line-height:1.6">
-          <div style="border-bottom:2px solid #10204D;padding-bottom:10px;margin-bottom:6px;color:#10204D"><strong style="display:block">Kascommissierapport</strong>VvE De Zonnehoek · Boekjaar 2026</div>
-          <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e2e8f0"><span>Banksaldi sluiten aan op de boekhouding</span><strong style="color:#166534">Akkoord</strong></div>
-          <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e2e8f0"><span>Klein onderhoud: € 7.410,60 tegen € 1.700,00 begroot</span><strong style="color:#92400e">Bespreken</strong></div>
-          <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0"><span>Openstaande bijdragen: € 1.855,15</span><strong style="color:#92400e">Bespreken</strong></div>
-          <div style="font-size:0.78rem;margin-top:10px">Uit het voorbeeldrapport, met fictieve gegevens</div>
-        </div>
+      <div class="sheet">
+        <h2>Geen avonden meer door mappen bladeren</h2>
+        <p>U uploadt, wij controleren.</p>
+        <ul>
+          <li>Analyse van inkomsten en uitgaven</li>
+          <li>Controle van banksaldi en boekingen</li>
+          <li>Analyse van openstaande posten</li>
+          <li>Inzichtelijke tabellen en bevindingen</li>
+          <li>Risico-indeling per aandachtspunt</li>
+          <li>Advies voor de Algemene Ledenvergadering</li>
+        </ul>
+        <a href="/registreer" class="sheet-btn">Upload uw stukken</a>
+        <small>Eenmalig €59 incl. btw, geen abonnement</small>
+      </div>
     </div>
   </div>
 </section>

@@ -66,6 +66,15 @@ body{margin:0;background:white}
 .info .cta-section .section-sub{margin:0 auto 28px}
 .info .cta-section .btn-primary{margin:0}
 .info .cta-section a:not(.btn-primary){color:#c7d6ff}
+.info .sheet{background:#1B2F6E;color:white;border-radius:16px;padding:34px;box-shadow:0 24px 60px rgba(27,47,110,.25)}
+.info .sheet h2{font-size:1.45rem;line-height:1.3;margin:0 0 6px;color:white}
+.info .sheet p{color:#C7D6FF;margin:0 0 18px}
+.info .sheet ul{list-style:none;margin:0 0 22px}
+.info .sheet li{padding:6px 0 6px 28px;position:relative}
+.info .sheet li::before{content:'✓';position:absolute;left:0;color:#5EEAD4;font-weight:700}
+.info .sheet .sheet-btn{display:block;background:white;color:#1B2F6E;text-align:center;border-radius:10px;padding:14px;font-weight:700;text-decoration:none}
+.info .sheet .sheet-btn:hover{background:#EAF1FF}
+.info .sheet small{display:block;text-align:center;color:#C7D6FF;margin-top:10px;font-size:0.82rem}
 @media(max-width:900px){
   .info section{padding:64px 20px}
   .info .hero{padding:48px 20px 56px}
@@ -76,6 +85,7 @@ body{margin:0;background:white}
 @media(max-width:600px){
   .info .steps-grid,.info .features-grid,.info .taken-grid,.info .checklist-grid,.info .onderdelen-grid,.info .rapport-onderdelen{grid-template-columns:1fr}
   .info .vs-header,.info .vs-row{padding:12px;font-size:0.8rem}
+  .info .sheet{padding:22px}
   .info .btn-primary{width:100%;text-align:center;margin:0 0 14px}
 }
 `
