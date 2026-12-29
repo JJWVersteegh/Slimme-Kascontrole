@@ -82,6 +82,12 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:72px;background:white
 .stap-content h3{margin-top:7px}
 .stap-content p{font-size:0.92rem}
 
+@media(min-width:901px){
+  .stappenplan{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:1032px}
+  .stap{flex-direction:column;align-items:center;text-align:center;gap:14px;padding-bottom:0}
+  .stap-lijn{left:calc(50% + 28px);top:19px;bottom:auto;width:calc(100% - 32px);height:2px}
+  .stap-content h3{margin-top:0}
+}
 .rows{list-style:none;border-top:1px solid var(--line)}
 .rows li{border-bottom:1px solid var(--line);padding:14px 0;color:var(--soft)}
 .rows h3{color:var(--ink)}

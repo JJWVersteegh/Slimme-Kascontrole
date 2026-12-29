@@ -55,6 +55,12 @@ body{margin:0;background:white}
 .info .vs-check{color:#16a34a;font-weight:700}
 .info .vs-cross{color:#dc2626;font-weight:700}
 .info .vs-label{color:#475578}
+@media(min-width:901px){
+  .info .stappenplan{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:1032px}
+  .info .stap{flex-direction:column;align-items:center;text-align:center;gap:14px;padding-bottom:0}
+  .info .stap-lijn{left:calc(50% + 28px);top:19px;bottom:auto;width:calc(100% - 32px);height:2px}
+  .info .stap-content h3{margin-top:0}
+}
 .info .faq-list{max-width:760px;margin:0 auto}
 .info .faq-item{border-bottom:1px solid #dbe3f5;padding:18px 0}
 .info .cta-section{background:#10204D;text-align:center}
